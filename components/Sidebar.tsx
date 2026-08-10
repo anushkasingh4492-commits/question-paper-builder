@@ -82,9 +82,9 @@ export default function Sidebar() {
               key={item.title}
               href={item.href}
               className={`flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-sm transition-colors duration-150 ${
-                active
-                  ? "bg-[var(--color-brand)] text-white"
-                  : "text-[var(--color-text)] hover:bg-[var(--color-paper-50)]"
+              active
+  ? "bg-white text-[#7b2140] border border-[#d8cbb8]"
+  : "text-[#4b4b4b] hover:bg-[#f5eee4]"
               }`}
             >
               <Icon size={18} strokeWidth={1.7} />

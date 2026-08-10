@@ -9,28 +9,28 @@ const subscriptionData = [
   {
     title: "CBSE",
     items: [
-      "CBSE Class 9",
-      "CBSE Class 10",
-      "CBSE Class 11",
-      "CBSE Class 12",
+      " Class 9",
+      " Class 10",
+      " Class 11",
+      " Class 12",
     ],
   },
   {
     title: "ICSE",
     items: [
-      "ICSE Class 9",
-      "ICSE Class 10",
-      "ICSE Class 11",
-      "ICSE Class 12",
+      " Class 9",
+      " Class 10",
+      " Class 11",
+      " Class 12",
     ],
   },
   {
     title: "Maharashtra Board",
     items: [
-      "Maharashtra Class 9",
-      "Maharashtra Class 10",
-      "Maharashtra Class 11",
-      "Maharashtra Class 12",
+      " Class 9",
+      " Class 10",
+      " Class 11",
+      " Class 12",
     ],
   },
   {

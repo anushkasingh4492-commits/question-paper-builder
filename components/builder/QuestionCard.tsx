@@ -1,23 +1,22 @@
 "use client";
 
+import React from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
-import { Question } from "@/types/question";
+
+import type { Question } from "@/types/question";
 
 interface Props {
-  question: any;
-  addQuestion?: (question: Question) => void;
+  question: Question;
 }
 
-export default function QuestionCard({
-  question,
-  addQuestion,
-}: Props) {
+export default function QuestionCard({ question }: Props) {
   const {
     attributes,
     listeners,
     setNodeRef,
     transform,
+    isDragging,
   } = useDraggable({
     id: question.id,
     data: {
@@ -25,68 +24,82 @@ export default function QuestionCard({
     },
   });
 
-  const style = {
-    transform: CSS.Transform.toString(transform),
+  const style: React.CSSProperties = {
+    transform: CSS.Translate.toString(transform),
+    opacity: isDragging ? 0.5 : 1,
   };
 
-  const title =
-    question.stem ||
-    question.question ||
-    question.assertion ||
-    "Question";
-
-  const options =
-    question.options ||
-    question.choices ||
-    [];
-
   return (
-    <div
+    <article
       ref={setNodeRef}
       style={style}
       {...listeners}
       {...attributes}
-      className="border rounded-xl bg-white p-4 shadow-sm cursor-grab active:cursor-grabbing hover:shadow-md transition"
+      className="bg-white border border-[var(--color-border)] rounded-xl p-4 cursor-grab active:cursor-grabbing hover:shadow-md transition-shadow"
     >
-      <div className="flex justify-between items-center">
-        <div className="text-xs var(--color-text-muted)500">
-          {question.subject || "Unknown"} •{" "}
-          Chapter {question.chapter?.number ?? "-"}
-        </div>
+      {/* Question header */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex-1">
+          <p className="text-sm font-semibold text-[var(--color-brand)]">
+            {question.type || "Question"}
+          </p>
 
-        <div className="flex items-center gap-2">
-          {addQuestion && (
-            <button
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={(e) => {
-                e.stopPropagation();
-                addQuestion(question);
-              }}
-              className="w-8 h-8 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold"
-            >
-              +
-            </button>
-          )}
-
-          <span className="text-lg cursor-grab">☰</span>
+          <p className="mt-2 text-sm font-medium text-[var(--color-text)] leading-6">
+            {question.stem}
+          </p>
         </div>
       </div>
 
-      <h3 className="font-semibold mt-3">
-        {title}
-      </h3>
+      {/* Question information */}
+      <div className="mt-4 space-y-2">
+        {question.subject && (
+          <div className="flex gap-2 text-sm text-[var(--color-text)]">
+            <span className="font-semibold">Subject:</span>
+            <span>{question.subject}</span>
+          </div>
+        )}
 
-      {options.length > 0 && (
-        <div className="mt-3 space-y-1">
-          {options.map((option: any, index: number) => (
-            <p key={index}>
-              {(option.id || option.label || String.fromCharCode(65 + index))}.
-              {" "}
-              {option.text || option}
-            </p>
-          ))}
-        </div>
-      )}
-    </div>
+        {question.chapter?.title && (
+          <div className="flex gap-2 text-sm text-[var(--color-text)]">
+            <span className="font-semibold">Chapter:</span>
+            <span>{question.chapter.title}</span>
+          </div>
+        )}
+
+        {question.difficulty && (
+          <div className="flex gap-2 text-sm text-[var(--color-text)]">
+            <span className="font-semibold">Difficulty:</span>
+            <span>{question.difficulty}</span>
+          </div>
+        )}
+      </div>
+
+      {/* Options */}
+      {Array.isArray(question.options) &&
+        question.options.length > 0 && (
+          <div className="mt-4 space-y-2">
+            {question.options.map((option, index) => {
+              const optionId =
+                option?.id ?? `${question.id}-option-${index}`;
+
+              const optionText = option.text;
+                "";
+
+              return (
+                <div
+                  key={optionId}
+                  className="flex items-start gap-2 text-sm text-[var(--color-text)]"
+                >
+                  <span className="font-semibold">
+                    {String.fromCharCode(65 + index)}.
+                  </span>
+
+                  <span>{optionText}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+    </article>
   );
 }

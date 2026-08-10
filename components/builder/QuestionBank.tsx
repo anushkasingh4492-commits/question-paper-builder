@@ -20,11 +20,10 @@ export default function QuestionBank({
 
       <div className="space-y-4">
         {questions.map((question) => (
-          <QuestionCard
-            key={question.id}
-            question={question}
-            addQuestion={addQuestion}
-          />
+         <QuestionCard
+  key={question.id}
+  question={question}
+/>
         ))}
       </div>
     </div>

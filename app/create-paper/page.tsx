@@ -33,9 +33,8 @@ export default function CreatePaper() {
   const [mode, setMode] = useState<"manual" | "auto">("manual");
   const [count, setCount] = useState(10);
 
-  const [selectedChapters, setSelectedChapters] = useState<string[]>(
-    []
-  );
+  const [selectedChapters, setSelectedChapters] = useState<string[]>([]);
+  const [marksPerQuestion, setMarksPerQuestion] = useState(1);
 
   const [showChapters, setShowChapters] = useState(false);
 
@@ -70,6 +69,16 @@ export default function CreatePaper() {
         setCount(value);
       }
     }
+    const savedMarksPerQuestion =
+  localStorage.getItem("marksPerQuestion");
+
+if (savedMarksPerQuestion) {
+  const value = Number(savedMarksPerQuestion);
+
+  if (!Number.isNaN(value) && value > 0) {
+    setMarksPerQuestion(value);
+  }
+}
   }, []);
 
   // --------------------------------------------------
@@ -147,6 +156,12 @@ export default function CreatePaper() {
     );
   };
 
+  const allChaptersSelected =
+    [...new Set(chapters)].length > 0 &&
+    [...new Set(chapters)].every((chapter) =>
+      selectedChapters.includes(chapter)
+    );
+
   // --------------------------------------------------
   // Question generation
   // --------------------------------------------------
@@ -221,6 +236,15 @@ export default function CreatePaper() {
     localStorage.setItem("questionType", questionType);
     localStorage.setItem("mode", mode);
     localStorage.setItem("count", String(count));
+    localStorage.setItem(
+  "marksPerQuestion",
+  String(marksPerQuestion)
+);
+
+localStorage.setItem(
+  "totalMarks",
+  String(count * marksPerQuestion)
+);
 
     if (mode === "auto") {
       const filtered = getFilteredQuestions();
@@ -451,7 +475,31 @@ export default function CreatePaper() {
               className="w-32 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-colors duration-150 focus:border-[var(--color-brand)]"
             />
           </section>
+<div className="mb-6">
+  <label className="font-medium block mb-2">
+    Marks Per Question
+  </label>
 
+  <input
+    type="number"
+    min={1}
+    max={100}
+    value={marksPerQuestion}
+    onChange={(e) =>
+      setMarksPerQuestion(
+        Math.max(1, Number(e.target.value))
+      )
+    }
+    className="w-32 border rounded-lg p-3"
+  />
+
+  <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+    Total Marks:{" "}
+    <strong>
+      {count * marksPerQuestion}
+    </strong>
+  </p>
+</div>
           {/* ----------------------------------------
               Paper details
           ----------------------------------------- */}
@@ -759,6 +807,30 @@ export default function CreatePaper() {
               </button>
             ) : (
               <>
+              <div className="mb-4 flex items-center gap-3">
+  <input
+    id="select-all-chapters"
+    type="checkbox"
+   checked={allChaptersSelected}
+    onChange={(e) => {
+      if (e.target.checked) {
+        setSelectedChapters(
+          [...new Set(chapters)].map(String)
+        );
+      } else {
+        setSelectedChapters([]);
+      }
+    }}
+    className="h-4 w-4"
+  />
+
+  <label
+    htmlFor="select-all-chapters"
+    className="font-medium cursor-pointer"
+  >
+    Select All Chapters
+  </label>
+</div>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {[...new Set(chapters)].map(
                     (chapter: any) => {

@@ -146,13 +146,13 @@ export default function PreviewPage() {
 
     const pdf = new jsPDF();
     const left =
-  template.margin === "small"
-    ? 10
-    : template.margin === "medium"
-    ? 20
-    : 30;
+      template.margin === "24"
+        ? 10
+        : template.margin === "medium"
+        ? 20
+        : 30;
 
-let headerY = 20;
+    let headerY = 20;
 
 pdf.setFont("times", "bold");
 
@@ -492,7 +492,7 @@ const downloadDOCX = async () => {
       className="max-w-4xl mx-auto bg-white shadow-lg rounded-xl"
       style={{
         padding:
-          template.margin === "small"
+          template.margin === "24"
             ? "20px"
             : template.margin === "medium"
             ? "40px"

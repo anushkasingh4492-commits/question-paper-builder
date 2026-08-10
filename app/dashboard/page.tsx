@@ -168,27 +168,29 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <Link
-            href="/create-paper"
-            className="
-              inline-flex
-              items-center
-              justify-center
-              gap-2
-              h-11
-              px-5
-              rounded-[8px]
-              bg-[var(--color-brand)]
-              text-white
-              text-sm
-              font-medium
-              hover:brightness-95
-              transition
-            "
-          >
-            <Plus size={18} />
-            Create paper
-          </Link>
+      <Link
+  href="/create-paper"
+  className="
+    inline-flex
+    items-center
+    justify-center
+    gap-2
+    h-11
+    px-5
+    rounded-[8px]
+    bg-white
+    border
+    border-[var(--color-border)]
+    text-[var(--color-brand)]
+    text-sm
+    font-medium
+    hover:bg-[var(--color-surface-muted)]
+    transition
+  "
+>
+  <Plus size={18} />
+  Create paper
+</Link>
         </div>
 
         {/* Stats */}
@@ -368,8 +370,9 @@ export default function Dashboard() {
                     px-4
                     py-2.5
                     rounded-[8px]
-                    bg-[var(--color-brand)]
-                    text-white
+                   bg-white
+text-[var(--color-brand)]
+border border-[var(--color-border)]
                     text-sm
                     font-medium
                   "

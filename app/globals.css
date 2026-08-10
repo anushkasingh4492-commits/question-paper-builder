@@ -13,3 +13,32 @@ body {
   background: var(--color-paper-50);
   color: var(--color-text);
 }
+/* Interaction / focus states */
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Click/tap state */
+button:active,
+a:active {
+  outline: none;
+}
+
+/* Text selection */
+::selection {
+  background: #ffffff;
+  color: var(--color-brand);
+}

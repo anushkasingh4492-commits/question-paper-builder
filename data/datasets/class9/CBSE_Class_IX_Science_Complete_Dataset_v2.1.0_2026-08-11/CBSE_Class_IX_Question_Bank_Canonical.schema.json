@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "CBSE_Class_IX_Question_Bank_Canonical.schema.json",
+  "title": "CBSE Class IX Canonical Complete Question Bank",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "release_id",
+    "bank_id",
+    "board",
+    "class",
+    "subject",
+    "record_count",
+    "coverage",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.1.0"
+    },
+    "release_id": {
+      "const": "CBSE-IX-CANONICAL-2026-08-05-v2.1.0"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "subject": {
+      "enum": [
+        "Mathematics",
+        "Science",
+        "Social Science"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "chapter",
+          "question_type",
+          "question_number",
+          "marks",
+          "difficulty",
+          "question",
+          "solution",
+          "figures",
+          "source",
+          "source_documents",
+          "assets",
+          "metadata"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chapter": {
+            "type": "object",
+            "required": [
+              "number",
+              "title",
+              "filename_alias"
+            ],
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filename_alias": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "question_type": {
+            "enum": [
+              "MCQ",
+              "Assertion-Reason",
+              "2 Mark",
+              "3 Mark",
+              "5 Mark",
+              "Case Study"
+            ]
+          },
+          "question_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "marks": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "difficulty": {
+            "enum": [
+              "Easy",
+              "Medium",
+              "Hard"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "solution": {
+            "type": "object",
+            "required": [
+              "format",
+              "student_response"
+            ],
+            "properties": {
+              "student_response": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "figures": {
+            "type": "array"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "question_type": {
+                  "enum": [
+                    "MCQ",
+                    "Assertion-Reason"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "options"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_type": {
+                  "const": "Case Study"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "passage",
+                "subquestions",
+                "or_question",
+                "choice_structure"
+              ]
+            }
+          }
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

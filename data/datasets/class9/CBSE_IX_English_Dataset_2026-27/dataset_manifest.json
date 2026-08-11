@@ -1,0 +1,1204 @@
+{
+  "package_id": "CBSE_IX_English_Dataset_2026-27",
+  "created_on": "2026-08-11",
+  "purpose": "Developer runtime dataset for Question Bank and Paper Builder",
+  "source_bank_id": "CBSE-IX-ENG-FULL-CONSOLIDATED-2026-27",
+  "schema_version": "1.0.0",
+  "subject": "English",
+  "academic_session": "2026-27",
+  "coverage_status": "Complete for all applicable Class IX English components in the current Kaveri-based project.",
+  "canonical_json": {
+    "path": "CBSE_Class_IX_English_Full_Consolidated_Question_Bank_With_Solutions.json",
+    "bytes": 7807852,
+    "sha256": "030252478b91f2b4f86c0a02307373ded4aa2ddd67a54264b64698c566f3e83c",
+    "source_sha256": "030252478b91f2b4f86c0a02307373ded4aa2ddd67a54264b64698c566f3e83c",
+    "byte_identical_to_source": true
+  },
+  "section_count": 5,
+  "section_record_counts": {
+    "Reading Skills": 60,
+    "Grammar": 600,
+    "Creative Writing": 200,
+    "Kaveri Prose and Drama": 160,
+    "Kaveri Poetry": 128
+  },
+  "record_count": 1148,
+  "question_count": 1724,
+  "total_practice_marks": 3424,
+  "embedded_image_reference_count": 130,
+  "unique_runtime_asset_count": 130,
+  "asset_creation": "Extracted byte-for-byte from the JSON data URIs",
+  "runtime_asset_root": "Assets",
+  "assets": [
+    {
+      "path": "Assets/analytical_001.png",
+      "bytes": 26728,
+      "sha256": "b28caf6ea954882308e21870dfe46baf1a3454a9dbb75968c8a4726a6b69475b",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-001"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_002.png",
+      "bytes": 27167,
+      "sha256": "f22d61e6048081e537c90d6d46aec68819f6fec09a514b6f7112783414f332a1",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-002"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_003.png",
+      "bytes": 27541,
+      "sha256": "9ea75cef1d00b054f8ea0ea3f217147581c679abde463a51196ac35c8a5de504",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-003"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_004.png",
+      "bytes": 26505,
+      "sha256": "d4009d4685fa850b7770b71989433778cb73a3a78645c906267263a57ea6ee2d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-004"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_005.png",
+      "bytes": 25846,
+      "sha256": "a6e1e0fae8680f5b883bab5c6f136dde43a7463acd57fc204975960b6987009e",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-005"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_006.png",
+      "bytes": 24559,
+      "sha256": "1d85abe222a1c93223af16eac631c2ef1fe477ba2197016af02050aa0b42b280",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-006"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_007.png",
+      "bytes": 23199,
+      "sha256": "a4d36458dc6d86ff76308ecdf514a6c3fd24e0a6bf8c211dd98ce6eef03c0e97",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-007"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_008.png",
+      "bytes": 27342,
+      "sha256": "b4a3da6d3d49df93147fc769e381b1d37dd89617935787e9c3256e557ee50d40",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-008"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_009.png",
+      "bytes": 25764,
+      "sha256": "aabe8352ca5c9722885411cf034866b7504f58d036cc794850215bf8d4a2f6b7",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-009"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_010.png",
+      "bytes": 23401,
+      "sha256": "8845e1b4c61bac2828cc199e30359800e3eb834a7df01961a84b9125d100b072",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-010"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_011.png",
+      "bytes": 25143,
+      "sha256": "856df92f801ec2ee637062895672e4c817862c8490c2a8a40fb9bc34673d4993",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-011"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_012.png",
+      "bytes": 23366,
+      "sha256": "d7a36a2adb6042802669f6f7b79ee4fd1e76409d9df93cd74ef98535d494e66d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-012"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_013.png",
+      "bytes": 26064,
+      "sha256": "aa914d74d45ed2925b89586ec1b9f575b0024e5f7594508a9e8029081dc314b1",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-013"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_014.png",
+      "bytes": 25709,
+      "sha256": "3f828f9270495af0a0d0ec4aa2e29ff9e2a97298d872984948cf1d60141892a3",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-014"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_015.png",
+      "bytes": 27898,
+      "sha256": "c1dae67edb59b4b66022fb403a4d3757eb3bcafba5366d52885600cc09aacc28",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-015"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_016.png",
+      "bytes": 25659,
+      "sha256": "87f2bc9654e592ee6293c01247f03d44d6b61e002b781825e04da0c8953eec7e",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-016"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_017.png",
+      "bytes": 25139,
+      "sha256": "a8fe7538034618ecfafe9d8d0fac6ee2cc7f3927bfd0b5b415880879c19f8b0a",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-017"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_018.png",
+      "bytes": 26226,
+      "sha256": "7e9acde6d1d0cd0fa81adf6154ac479f2e2221dca51a08e343b95d465c89dd0f",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-018"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_019.png",
+      "bytes": 27909,
+      "sha256": "e5e54ad44c363956dfcbfa3cbc2876b509832458c073e639a90860b53c6914ce",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-019"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_020.png",
+      "bytes": 26523,
+      "sha256": "ce2f94e8b627b09911d813e9c2250242d006e09046112da1bbfd8cc914dd6de3",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-020"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_021.png",
+      "bytes": 27904,
+      "sha256": "b830e84077ec3aee3d9986a05bfba3280fae0637a25efb12113de290c801ab03",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-021"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_022.png",
+      "bytes": 24680,
+      "sha256": "9125e64eb6db7454f7bb8ad91eefebf62badb0c53cbc194b536956696fcb0294",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-022"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_023.png",
+      "bytes": 25978,
+      "sha256": "ad93760e9e82e179284c403dbfd6ed386f85b4a99bbfd7cceb7c20769ad96a92",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-023"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_024.png",
+      "bytes": 26332,
+      "sha256": "537450fc48590a2af0fb99e40425c3a7cc32ec85ce7bac4ccdf47b1a799aede9",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-024"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_025.png",
+      "bytes": 29881,
+      "sha256": "90ff078c0c1744878dc6e438634704da32f6a715c46ba7a55981d9526bbc2775",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-025"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_026.png",
+      "bytes": 27245,
+      "sha256": "01efb90781f2d3756294066d9eddead5e15de1ef7d80d9ae473848bdd1bbe37a",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-026"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_027.png",
+      "bytes": 27279,
+      "sha256": "b6b3067416342792dfebdbae7e0d582a407c185b099ba4fb48fb209a5bec48f2",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-027"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_028.png",
+      "bytes": 26923,
+      "sha256": "3d22a44c8d3114b864714ad6ef29d671c1dc751c6d1ca3473882f312a190cb00",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-028"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_029.png",
+      "bytes": 25537,
+      "sha256": "03ca867d822f3af251cf70483b41ec1e7c6794fdd745757add855f283be8e009",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-029"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_030.png",
+      "bytes": 22796,
+      "sha256": "bfd4c1e5a57e56c1eb126b3871886965bf5254481844502af02c3df4f0f10711",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-030"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_031.png",
+      "bytes": 24893,
+      "sha256": "795f31b4460c1bf1adf41af5cbb28ed5499ef3038fa9b7cc1806da7e7d97849d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-031"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_032.png",
+      "bytes": 24830,
+      "sha256": "9623715f980d9dabea5b0452bf97899aead7615718a6e37a1ac827e5d0ce97da",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-032"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_033.png",
+      "bytes": 25655,
+      "sha256": "0b28fef801cdb6652e6a5fcc0bf887e6395e45354189db7037a249b6aa5ac562",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-033"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_034.png",
+      "bytes": 23675,
+      "sha256": "ae623d5a88d1584f86f3dc7d38ad8876770a1d008ba1b29ea1af21ee18255280",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-034"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_035.png",
+      "bytes": 29054,
+      "sha256": "09911c3033a59cf56c8dbf62778773aeeb949af0edddd0c80003a8bd12243f52",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-035"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_036.png",
+      "bytes": 26815,
+      "sha256": "b41ae31e9afd59557175e4d68bdcc6a3e2d320bfb50c63fc527638e7a5f6e85b",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-036"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_037.png",
+      "bytes": 26551,
+      "sha256": "790fe6952dcc90bf947d01a463050bab5321d27f4e445eb47b48e93c3945a636",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-037"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_038.png",
+      "bytes": 26210,
+      "sha256": "d1e91d49793c48aaa9e63c764c62412ae7724bc6670508e017ce89012c6fea71",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-038"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_039.png",
+      "bytes": 25200,
+      "sha256": "a2e7f2984352f72a665d214403b7a7a85bfbc036e4a456749d00d963d7991ef9",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-039"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_040.png",
+      "bytes": 26399,
+      "sha256": "58f021d5e0d5033b84dac2a525811ce8d83dde83429135b30fda3b8a40efc89f",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-040"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_041.png",
+      "bytes": 25440,
+      "sha256": "8e22f50affb33f77c36ec61822f665f4ef7f7407a90ffccd2d377ed27ab8c5cd",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-041"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_042.png",
+      "bytes": 22969,
+      "sha256": "9e9e4a2abf737ecce49c81687e7a7069bb4ed8531807e10dd4e6fc825a295ec3",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-042"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_043.png",
+      "bytes": 23462,
+      "sha256": "eebcc21335b6077f03a9bdea4d8ea586daef30e1b34560d7a9c59c003423729d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-043"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_044.png",
+      "bytes": 25063,
+      "sha256": "bd06b6d75d7721ae4e6f4aaffb0a9add560823945f0bbe097cd5ca928328fc78",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-044"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_045.png",
+      "bytes": 24933,
+      "sha256": "72d2091ca5cc25d08330a694f68e95076fb49570ef132d12b171baf9294314aa",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-045"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_046.png",
+      "bytes": 26401,
+      "sha256": "f66674ea5eb439d17567a882069ab8d1d8f80f72a681bf48d8089311123d779a",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-046"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_047.png",
+      "bytes": 25574,
+      "sha256": "f08e1b567fd50579dec5a4c21f1a819c9fb5d62418ec45073f2667b50be9d638",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-047"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_048.png",
+      "bytes": 27235,
+      "sha256": "6bb948e426ee4770683ca00f5133eb56fac4cf93d31e7c8645f8bf26d7419078",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-048"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_049.png",
+      "bytes": 26700,
+      "sha256": "41f39023b7eb9049e2a1c904e28efc51d14c14246691b931d0c3a9aca7fac22d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-049"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_050.png",
+      "bytes": 29483,
+      "sha256": "b9d11354c72146a3d0d621af5ffb2825d750068938e3d3dfd8642c5879be7ab3",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-050"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_051.png",
+      "bytes": 34768,
+      "sha256": "9ccdf126661ca4a8e27856e60f1f9818e8db4b280f3d8373fffc92e4fbe969eb",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-051"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_052.png",
+      "bytes": 36028,
+      "sha256": "6f8e25ec7571ffbdf7a00d8619742a01ef50c775597499724bee4a999b1e3aaa",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-052"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_053.png",
+      "bytes": 34814,
+      "sha256": "e8d7679ce0ff94f60481297dddad496741d908e0ff90f54293bc706385a8ab21",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-053"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_054.png",
+      "bytes": 35290,
+      "sha256": "8d645d004e2a2f12c446ad2c28da3e7e7936dc406aea456f664f3d2b7b90e431",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-054"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_055.png",
+      "bytes": 35514,
+      "sha256": "2bf1ff2bfd3f5b72399ac716ef65739e6d4d8cb89bf129655def9efa4b834015",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-055"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_056.png",
+      "bytes": 36367,
+      "sha256": "177f6aeb37fa3af991cadcf732a7ec92caac6116271971c0d377db5c04d070ca",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-056"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_057.png",
+      "bytes": 32260,
+      "sha256": "2c9937e86e821dc10eb61f96917ffde320ce95e6298c93b0893a34710404b12d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-057"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_058.png",
+      "bytes": 35324,
+      "sha256": "f1cc26184f8999b90c565dbfa0354562018a7c6b34a767dce1db47cd5e17e6b1",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-058"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_059.png",
+      "bytes": 34730,
+      "sha256": "901d3fa4e6ee1b916ccba2f2037f6ff1382092c4569ce18de02107eb0472adb3",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-059"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_060.png",
+      "bytes": 35131,
+      "sha256": "fe4353cf24a4c9bb6e195ea08afea6bbb04b16aba142b9f757af8b624acd05e3",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-060"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_061.png",
+      "bytes": 36968,
+      "sha256": "c7b468298d92d4ad2780702b68c1bd4785cb0d4c7cb99824d8ea0713fe264508",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-061"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_062.png",
+      "bytes": 38020,
+      "sha256": "695160e402f6c1755138a9242cd1ae1794fb9b2a7ebff04edcf5e20b787a66a3",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-062"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_063.png",
+      "bytes": 33561,
+      "sha256": "a587a53ba67054704805fee92d45c804e6b36d022c646b6805e1c7bd115e249b",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-063"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_064.png",
+      "bytes": 37565,
+      "sha256": "f9d23d10274aec64a63ba38c967cf8af60d57460886f0318ef8bc3ec2c9d1de5",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-064"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_065.png",
+      "bytes": 39583,
+      "sha256": "c8a863b915f4547fbf5ba9db720fb7ee9247b25f85967e7d88985f0576007a72",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-065"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_066.png",
+      "bytes": 35969,
+      "sha256": "b20e0d10bbe52d07e5b3dbdbb51825925e5c5ba1121a9d3331d6043350121649",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-066"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_067.png",
+      "bytes": 35414,
+      "sha256": "55cce624b9faa2bbfc69876b9721d0dd0ccf828c1d25409f510208d76e9bdddc",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-067"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_068.png",
+      "bytes": 34648,
+      "sha256": "9ccb58e747d98b5cdebb98dce51c42b6b39a74532a0dc6fcc82ad1e7e5618059",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-068"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_069.png",
+      "bytes": 35569,
+      "sha256": "48f9cf20e9231fce510f852fffcf852ef41753905aaa3e3bce5d102c79180db7",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-069"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_070.png",
+      "bytes": 34809,
+      "sha256": "47d4bb3a5a8cb37bf7eb555cac8d236fd0888b75d9abf5a77476ccd62cf30302",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-070"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_071.png",
+      "bytes": 35522,
+      "sha256": "8b1241f2943036bfbf440a77d7b2c525f17e81f00e164bf588ed250126ffc5d4",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-071"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_072.png",
+      "bytes": 36461,
+      "sha256": "ac9efca7c8b543dad7434b8e2ef78ef376a788e9efafd5a2cb5adccf2302bec7",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-072"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_073.png",
+      "bytes": 36307,
+      "sha256": "f2fc0fabdd1ba34f83c171eae25080cd12a249d95036e1e96abc7f17f8f6303c",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-073"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_074.png",
+      "bytes": 33099,
+      "sha256": "525ec61e95df4aa3499dbfdf4530d804d07da3f80308bfd51b48ce492944733d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-074"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_075.png",
+      "bytes": 37228,
+      "sha256": "b172f613550e844e7b7beadc7318080f5f2ceee2feeface07263976d592c7dbb",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-075"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_076.png",
+      "bytes": 29222,
+      "sha256": "c3b1f90c1165165499fb26fb7c18043f547e901e808aa76de8e01ee7c4669345",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-076"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_077.png",
+      "bytes": 29439,
+      "sha256": "117a08dfe216a37ad99c79cfb730613ef68efa83600442867a9d5e7915eae45d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-077"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_078.png",
+      "bytes": 28103,
+      "sha256": "5ab2515193ef5350f8ba1346498d0a582c7af80d79042c1eb412aa125f7c6d6d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-078"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_079.png",
+      "bytes": 25935,
+      "sha256": "9f77f4f0075d7ef1283d691b12f3e1382e90b27dc5b40e056b9bb80961ac08d2",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-079"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_080.png",
+      "bytes": 27140,
+      "sha256": "5262136fef8f4115cf904a2a88d39a6cf6663a73f27dd54e76f2fe8ba952c59b",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-080"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_081.png",
+      "bytes": 30910,
+      "sha256": "edfd1370aef5c8a9609750b768595a71943da478b7e7d03d53133d0d224e913c",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-081"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_082.png",
+      "bytes": 24401,
+      "sha256": "bc73747ada0eac36c796815e0634bb899e8302c90988e192c1031ee4d412e703",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-082"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_083.png",
+      "bytes": 31026,
+      "sha256": "5d676f04ef4b0c2e1d7d92411074417cd947dec2357bfbea1462076623d6bd45",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-083"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_084.png",
+      "bytes": 28779,
+      "sha256": "354c6e0ffa564e90bb85e20c1800177647808e8d56aca39bd11dca80cbb3a136",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-084"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_085.png",
+      "bytes": 28454,
+      "sha256": "fc4ed5b2fc1d6b5d6fc9c598606a9fddf80c250ba4d5914991f6903dbf530420",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-085"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_086.png",
+      "bytes": 27509,
+      "sha256": "2f971e0f9131a88e51ec3f6c9ed13e921080628e1ac9acc1816d432a5ac9d23d",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-086"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_087.png",
+      "bytes": 29730,
+      "sha256": "6913edecd43d41db55cc4c5fb68c2c98c163c0fc4e307ab2d0937d7d0c48b311",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-087"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_088.png",
+      "bytes": 31345,
+      "sha256": "ea60a2344d8bd1260f60c0e95056b82b1723ebf84d6b071ccc0fee07443f4d16",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-088"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_089.png",
+      "bytes": 27154,
+      "sha256": "a98b0f1cad83000f24d4bf317519ceb73ebb6ab84696beecd5dd38172835717e",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-089"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_090.png",
+      "bytes": 25555,
+      "sha256": "b3edba747feb8db72612c36bbb418255584e97e33fdc5a0e0289206309b6f621",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-090"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_091.png",
+      "bytes": 26504,
+      "sha256": "4052a5de8874d539f563586a79ddbaeef9937de588e354b98c73e7ebce286fe8",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-091"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_092.png",
+      "bytes": 30292,
+      "sha256": "c612029dcafc3186546db0683d092c8f46c5ad619299002b405d55c3cca7d9ac",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-092"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_093.png",
+      "bytes": 27300,
+      "sha256": "6f1c11262d94a4464a82df2fb7b314158f88b740d745890391328a289f6aa59a",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-093"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_094.png",
+      "bytes": 28626,
+      "sha256": "5db6f2df969078ed03c1db3d02a5afe01d4d449a41098299160c3791e0bc5790",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-094"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_095.png",
+      "bytes": 30609,
+      "sha256": "624586782111c0b58ad019fa5dcdeeac7af4f3589365fe871f1bde281594ddad",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-095"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_096.png",
+      "bytes": 28049,
+      "sha256": "47b1d5fcbec6d80fa1d5bb6a613bc0832b7ab39d4f3209dada4de7df94543c4b",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-096"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_097.png",
+      "bytes": 30914,
+      "sha256": "62d49a1ce5c1a1535c57b0bf581cc3dbc664fcf59e9bda031eaff36c677b9fbb",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-097"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_098.png",
+      "bytes": 29189,
+      "sha256": "dbe3ec80b9dc91b03bb82957793f9932f9e2f1b27838758468d20e2969bc46e2",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-098"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_099.png",
+      "bytes": 25695,
+      "sha256": "07bd28a4c0407321b21bfb62f58422a46ab9abe7188ff8a8177fab89746b47d2",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-099"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/analytical_100.png",
+      "bytes": 29604,
+      "sha256": "1582cebaaa9f431f8a64043bce96d5a6ac5d750020feee5f724861e7ba899e67",
+      "figure_ids": [
+        "CBSE-IX-ENG-WR-FIG-100"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_01.png",
+      "bytes": 14831,
+      "sha256": "411afc408a7b07afc944430f5d281e96cec332f9a8fd0ea37203a23f7f08229e",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-001-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_02.png",
+      "bytes": 13738,
+      "sha256": "f23eb6324e4b25a62cf151b6d74963acc85761d46d350539d1d8063e1e7af422",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-002-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_03.png",
+      "bytes": 15734,
+      "sha256": "f987af989bacde47770734958e98cc1d0fc91238e0fd1f4c7244a1f7702b370e",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-003-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_04.png",
+      "bytes": 14486,
+      "sha256": "d4291f1c548be5bb6dc52227f37e8a36c5b71c6e8796dc83f5e8a15350528353",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-004-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_05.png",
+      "bytes": 14636,
+      "sha256": "547b75a7d8cf4812642afa5cc9335d50b865514b1fe7ccc3a6e5434334d4db1c",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-005-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_06.png",
+      "bytes": 13330,
+      "sha256": "a592e910e9b24d49f589eb528c3ad871205a9fa0f67884bcdb266cfbc7d479f0",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-006-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_07.png",
+      "bytes": 15223,
+      "sha256": "03c868309bea565ba6f951c52274cccae5d2d54d3866bb83925ad36873481607",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-007-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_08.png",
+      "bytes": 13767,
+      "sha256": "3fd2ae0479d70d0eb05f78038dfbafd345b3590b72779ef07fa23bb7495e5e25",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-008-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_09.png",
+      "bytes": 14575,
+      "sha256": "ae1a5e8bc48a16e71edfb822895de376b96572543e7d9e9825443a9bb763e03e",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-009-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_10.png",
+      "bytes": 13890,
+      "sha256": "516eb330efd600dd2472e492fa69d04bd19961513e265cf65e95709fbcde5c2c",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-010-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_11.png",
+      "bytes": 15972,
+      "sha256": "1bb48d8967fff078175cba9a07a36bf31c4807ebf59c78aecffafbb44072cb72",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-011-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_12.png",
+      "bytes": 14932,
+      "sha256": "1d40192d354f80a73f987c331d4256aab8fa15a5b4f41946823fbc324d3876c1",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-012-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_13.png",
+      "bytes": 15238,
+      "sha256": "db6d66f0d4ed42ac8c2b46a7484fbfad282488d22ebe995738625249610f0c3a",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-013-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_14.png",
+      "bytes": 15508,
+      "sha256": "5b55558ab1fb9cb4fc328a67266e771be7c3d285b489698175b4a35ca68dc2f8",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-014-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_15.png",
+      "bytes": 14531,
+      "sha256": "653153abadc69d5e388d711feca8ea836ad91bca16e93b255805d004c2e1379a",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-015-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_16.png",
+      "bytes": 15953,
+      "sha256": "dbff40d7543308592b79895aa5024c0b43059ad56619ea33152670db220b7e16",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-016-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_17.png",
+      "bytes": 15172,
+      "sha256": "426420058e8985e206e9d31abbf8daefea3f71472d5a217b3817938eada5d82d",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-017-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_18.png",
+      "bytes": 15454,
+      "sha256": "c8abb506668ffcb48c490e33edb78ec88cba22594280c9d6b38b03bd317da0bf",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-018-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_19.png",
+      "bytes": 15244,
+      "sha256": "5e3bfaaced18cd1a3845541994238b254a339580ac42d7fe9fc5a046fe20caef",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-019-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_20.png",
+      "bytes": 13977,
+      "sha256": "1fd6a245ef13e0c8e0c08c053fbb12379937a4beb322d5a025e4bcc7e46656fb",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-020-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_21.png",
+      "bytes": 16304,
+      "sha256": "1b32646947381857c9f761546dfc7b67b5cd76240d39779d7c3c770df39a017a",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-021-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_22.png",
+      "bytes": 14981,
+      "sha256": "41fbc46f83a2bc69c83227d6f270a481152e193f22e0f6adf968b29e6d1a75b7",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-022-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_23.png",
+      "bytes": 15788,
+      "sha256": "6003d0c4e4afd4d7f6a7d5f0238af4d8b460cea224a1f2647e0ed65f193bdb3b",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-023-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_24.png",
+      "bytes": 15778,
+      "sha256": "62403f376a2ec97fbd3a8f7596d678067db0cc4abdb1939deedb9bd99f8ac8e6",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-024-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_25.png",
+      "bytes": 16266,
+      "sha256": "6f93cdfd628031e56320c473af9b9bf94d9a952b530d223dab9bf3671ad53496",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-025-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_26.png",
+      "bytes": 15211,
+      "sha256": "90a4c7a4d1dcfeb92d37787b8bedcfa7483e99d2e3b74ee621cd29f17c5923b2",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-026-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_27.png",
+      "bytes": 15495,
+      "sha256": "cc0f12519de24d2ba6dcf34cc66ed5e7a72526b45df20f1708d9bfab4688c9f1",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-027-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_28.png",
+      "bytes": 16312,
+      "sha256": "3631c4e582582f08b037f87f4baa37b032966b84e1e564fed92610838a13bd2c",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-028-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_29.png",
+      "bytes": 15012,
+      "sha256": "f97ab2d37ae0a88c37a39fb0ac20f1202df685763d96428008dbae6f2bb4847b",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-029-FIG-01"
+      ],
+      "json_reference_count": 1
+    },
+    {
+      "path": "Assets/case_30.png",
+      "bytes": 15924,
+      "sha256": "c65e8744892b13e8f0de6c2078aab9d58983b8a85780bd43f7e34b5968457190",
+      "figure_ids": [
+        "CBSE-IX-ENG-READ-CASE-030-FIG-01"
+      ],
+      "json_reference_count": 1
+    }
+  ]
+}

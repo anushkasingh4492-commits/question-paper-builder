@@ -1,0 +1,101 @@
+{
+  "dataset": "Geometry",
+  "status": "passed",
+  "summary": {
+    "checks_run": 17,
+    "checks_passed": 17,
+    "checks_failed": 0,
+    "json_files": 7,
+    "records": 1785,
+    "figure_bearing_questions": 632,
+    "figure_references": 632,
+    "unique_assets": 179
+  },
+  "checks": [
+    {
+      "check": "json_file_count",
+      "status": "passed",
+      "detail": "found 7"
+    },
+    {
+      "check": "json_exact_filename_set",
+      "status": "passed",
+      "detail": "dataset JSON filenames match the combined release subset"
+    },
+    {
+      "check": "json_domain_isolation",
+      "status": "passed",
+      "detail": "all JSON files belong to M2"
+    },
+    {
+      "check": "json_parse",
+      "status": "passed",
+      "detail": "all chapter JSON files parse"
+    },
+    {
+      "check": "record_count",
+      "status": "passed",
+      "detail": "found 1785"
+    },
+    {
+      "check": "question_domain_isolation",
+      "status": "passed",
+      "detail": "all question IDs belong to M2"
+    },
+    {
+      "check": "combined_release_json_parity",
+      "status": "passed",
+      "detail": "JSON files are byte-identical to source release files"
+    },
+    {
+      "check": "all_figure_paths_resolve",
+      "status": "passed",
+      "detail": "checked 632 figure references"
+    },
+    {
+      "check": "image_exact_set",
+      "status": "passed",
+      "detail": "179 images and 179 unique referenced paths"
+    },
+    {
+      "check": "image_domain_isolation",
+      "status": "passed",
+      "detail": "all images belong to M2"
+    },
+    {
+      "check": "asset_manifest_exact_set",
+      "status": "passed",
+      "detail": "manifest contains 179 unique assets"
+    },
+    {
+      "check": "asset_manifest_counts",
+      "status": "passed",
+      "detail": "asset manifest counts match JSON references"
+    },
+    {
+      "check": "image_hashes",
+      "status": "passed",
+      "detail": "all image hashes match both manifests"
+    },
+    {
+      "check": "image_dimensions",
+      "status": "passed",
+      "detail": "all images are 1600 x 1000 pixels"
+    },
+    {
+      "check": "question_asset_index_exact",
+      "status": "passed",
+      "detail": "index contains 632 exact links"
+    },
+    {
+      "check": "question_asset_index_counts",
+      "status": "passed",
+      "detail": "question and link counts match JSON"
+    },
+    {
+      "check": "package_manifest_counts",
+      "status": "passed",
+      "detail": "package manifest matches validated content"
+    }
+  ]
+}

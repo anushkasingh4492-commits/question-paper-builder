@@ -1,0 +1,582 @@
+{
+  "asset_count": 32,
+  "figure_reference_count": 32,
+  "assets": [
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-ACT2-HIST",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Histogram with four continuous classes and frequencies 3, 8, 11, and 6.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-ACT2-HIST.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q2A-0017"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "66D7EC5527EBB17B5DE67A4A636B7EBB87A13A0136F5351AEB4D2995096224AD",
+      "size_bytes": 29045
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-ACT2-POLY",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "graph_paper_required",
+      "alt_text": "Axes for plotting a frequency polygon through the stated class-mark and frequency coordinates.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-ACT2-POLY.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q2A-0018"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "8DBF7CB1675B5EB367877A23CFF6AEF29AD651233B7213AE17612A6936CCA6F2",
+      "size_bytes": 28843
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-ACT3-HIST",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "construction_target",
+      "alt_text": "Blank histogram axes for four continuous class intervals with frequencies 5, 9, 12, and 4.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-ACT3-HIST.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q3A-0012"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "5243D42A6F3F7360F222ED327C3B24DA25880D20FABFF5955155D88AD49F1D8E",
+      "size_bytes": 29639
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-ACT3-PIE-01",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "construction_target",
+      "alt_text": "Blank circle for constructing the household budget pie diagram from four computed sector angles.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-ACT3-PIE-01.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q3A-0014"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "AF6AE96F03C368EE16BA5FF0C9E5AA581CA09F3A00D8E8F5190D268C7ACF0CE1",
+      "size_bytes": 29441
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-ACT3-PIE-02",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "construction_target",
+      "alt_text": "Blank circle for constructing the school club membership pie diagram from four computed sector angles.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-ACT3-PIE-02.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q3A-0015"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "989F7F774600501F168989196E64D2CD4E94A959CC7593FF7CE413A2A5BE6850",
+      "size_bytes": 29892
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-ACT3-POLY",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "construction_target",
+      "alt_text": "Blank coordinate axes for plotting and closing a frequency polygon with the supplied class marks.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-ACT3-POLY.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q3A-0013"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "BB2114545A6A7F9395B08E2525BA495CCF3F49867BFEE5662B89862BE9A20CDF",
+      "size_bytes": 30705
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-MCQ-01",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Schematic histogram or frequency-polygon information described in the question stem for item 1.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-MCQ-01.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q1A-0086"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "E341C0DCA3C399741113D0DF3373BE0568FFAD3390D3336BA0B241C0D8874F40",
+      "size_bytes": 28964
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-MCQ-02",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Schematic histogram or frequency-polygon information described in the question stem for item 2.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-MCQ-02.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q1A-0087"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "2CD14D819D7B2FA9EED63D51853B774FDD99853AB5FC4589039C75BA182E7A6C",
+      "size_bytes": 30094
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-MCQ-03",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Schematic histogram or frequency-polygon information described in the question stem for item 3.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-MCQ-03.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q1A-0088"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "1FCFE01DADAD997344B5D08B3AAA358A92475DD7419E35952C80BA2A4A44A464",
+      "size_bytes": 30024
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-MCQ-04",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Schematic histogram or frequency-polygon information described in the question stem for item 4.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-MCQ-04.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q1A-0089"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "9644E94F977C0C5C58674D6CA473B3E59461CF290F9724088A830C134C0CD652",
+      "size_bytes": 27904
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-MCQ-05",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Schematic histogram or frequency-polygon information described in the question stem for item 5.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-MCQ-05.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q1A-0090"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "75F80A4DA40E9AAC32922FC1AEE40EE5F8942F6B7F2B9B15B7561AA59BFAB343",
+      "size_bytes": 31363
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-MCQ-06",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Schematic histogram or frequency-polygon information described in the question stem for item 6.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-MCQ-06.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q1A-0091"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "1E0C79341954DD192A04FFEFAC64055A6D9330658518A067094282930332D19B",
+      "size_bytes": 30108
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-MCQ-07",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Schematic histogram or frequency-polygon information described in the question stem for item 7.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-MCQ-07.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q1A-0092"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "003D486B9E2DA033B61C4DAA1270AF466142E2B198CEE0BFFBBFDC1D0A5EB70D",
+      "size_bytes": 27035
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-MCQ-08",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Schematic histogram or frequency-polygon information described in the question stem for item 8.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-MCQ-08.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q1A-0093"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "DD51796DB63B844BE0EE03E3C68082887345F2A6E9394ED71C68767C635B6941",
+      "size_bytes": 32146
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-Q4-HIST-CONSTRUCT",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "construction_target",
+      "alt_text": "Blank axes for drawing a histogram with classes 10-20 through 40-50 and frequencies 5, 9, 14, and 7.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-Q4-HIST-CONSTRUCT.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q4-0012"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "8562C464FF6F81E47CF11BD8EEB46B535B971E3D6059B697F54059F8D9FB0980",
+      "size_bytes": 32822
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-Q4-HIST-RECOVER",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Histogram with five continuous classes and respective heights 2, 7, 12, 8, and 3.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-Q4-HIST-RECOVER.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q4-0011"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "91D6D6B8BFEFB03566611EB6B63F49066B166A53A5A9864EC41A2EF590F0FB61",
+      "size_bytes": 31725
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-Q4-POLY-COMPARE",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Two frequency polygons over common class marks with frequency sets A: 3,8,12,5 and B: 6,10,7,5.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-Q4-POLY-COMPARE.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q4-0014"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "78C933ED830EF372322E0E191051415B44ADAF7AE3998C58D89A40CBB5EAAB7B",
+      "size_bytes": 39738
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-Q4-POLY-TABLE",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "construction_target",
+      "alt_text": "Coordinate axes for plotting a frequency polygon through four class-mark points and two closing points.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-Q4-POLY-TABLE.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q4-0013"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "69B84CE6C9C3C691A7C13BCC0B92263C40F5C66B906F04871B870E53C5E41F90",
+      "size_bytes": 32850
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-Q5-LIB-HIST",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Histogram plan for weekly borrowing classes with heights 3, 8, 12, and 7.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-Q5-LIB-HIST.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q5-0007"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "7D06D21AEBD732919A6CAC1715DE2A64D2984273060E01FC54992B2B143C7434",
+      "size_bytes": 30068
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-Q5-RAIN-POLY",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Frequency polygon points at class marks 5, 15, 25, 35 with frequencies 2, 6, 9, 3.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-Q5-RAIN-POLY.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q5-0008"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "E59B1DEE1435BF89F308A245141E063102B31756C214B7EA3D5640D0796DA65C",
+      "size_bytes": 37399
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-STD2-01",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Graphical statistics prompt 1 with the class intervals and frequencies stated in the question.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-STD2-01.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q2B-0027"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "7DAB22059FCFFE9AC9E48F3F3BE0C92AC5A035AC6D8F401E69D02A641E43B7BC",
+      "size_bytes": 27339
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-STD2-02",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Graphical statistics prompt 2 with the class intervals and frequencies stated in the question.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-STD2-02.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q2B-0028"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "6C787D25D2B067A4DD8B80C829899ED4C6D39107479176D87DA028B4BCDD98C2",
+      "size_bytes": 31456
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-STD2-03",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Graphical statistics prompt 3 with the class intervals and frequencies stated in the question.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-STD2-03.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q2B-0029"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "D9C5B33A01C8EF79BAFC5C726731564DDF5F51A4313E2F0913BEA929EB9CB83B",
+      "size_bytes": 32862
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-STD2-04",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Graphical statistics prompt 4 with the class intervals and frequencies stated in the question.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-STD2-04.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q2B-0030"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "8D5E5202A92CF1AED74CCA4CAC4B0DCBECC17F3EA930688D28E7BC2951BE8308",
+      "size_bytes": 31490
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-STD3-01",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Statistical graph described by coordinates or bar heights in three-mark graph item 1.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-STD3-01.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q3B-0020"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "6B72B3D30E54D3123C3A2675F32408FE2D787A94616121D17B0F57DDF8225815",
+      "size_bytes": 29076
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-STD3-02",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Statistical graph described by coordinates or bar heights in three-mark graph item 2.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-STD3-02.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q3B-0021"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "4F36706279E911AF6C6A322F91C32EAA7D0A25F0F2A6F7FACD4016DB86BB945C",
+      "size_bytes": 34863
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-CH06-FIG-STD3-03",
+      "paper_code": "M1",
+      "chapter_no": 6,
+      "chapter_title": "Statistics",
+      "role": "reference_graph",
+      "alt_text": "Statistical graph described by coordinates or bar heights in three-mark graph item 3.",
+      "file": "Images/PNG/MH-SSC-X-M1-CH06-FIG-STD3-03.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH06-Q3B-0022"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "341536E12EEFF0018651855DBA9D3D14B4495177945CABB9F4DF03CDCFB271E2",
+      "size_bytes": 31326
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-FIG-GRAPH-GRID-CH01-03",
+      "paper_code": "M1",
+      "chapter_no": 1,
+      "chapter_title": "Linear Equations in Two Variables",
+      "role": "graph_paper_required",
+      "alt_text": "Coordinate grid for plotting two lines and identifying their intersection.",
+      "file": "Images/PNG/MH-SSC-X-M1-FIG-GRAPH-GRID-CH01-03.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH01-Q3A-0007"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "4EC5EF25BDCF413F6D37552C39B2ADD35F71218FD652E6CC1BE8037CEA4B9C51",
+      "size_bytes": 25824
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-FIG-GRAPH-GRID-CH01-04",
+      "paper_code": "M1",
+      "chapter_no": 1,
+      "chapter_title": "Linear Equations in Two Variables",
+      "role": "graph_paper_required",
+      "alt_text": "Coordinate grid for plotting the pair of straight lines and reading the solution.",
+      "file": "Images/PNG/MH-SSC-X-M1-FIG-GRAPH-GRID-CH01-04.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH01-Q3B-0011"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "67E1071E729A79CE55380F30E9961C688D0AF025A91C5BC506D4CF8049E368E1",
+      "size_bytes": 24888
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-FIG-GRAPH-GRID-CH01-05",
+      "paper_code": "M1",
+      "chapter_no": 1,
+      "chapter_title": "Linear Equations in Two Variables",
+      "role": "graph_paper_required",
+      "alt_text": "Coordinate grid for an accurate graphical solution and intersection check.",
+      "file": "Images/PNG/MH-SSC-X-M1-FIG-GRAPH-GRID-CH01-05.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH01-Q4-0006"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "EC6A3955990298328469DEB35E93D4EA8130201020D46F0887F007CBCCC9AE23",
+      "size_bytes": 25360
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-FIG-GRAPH-GRID-PILOT-01",
+      "paper_code": "M1",
+      "chapter_no": 1,
+      "chapter_title": "Linear Equations in Two Variables",
+      "role": "graph_paper_required",
+      "alt_text": "Coordinate grid for plotting the two lines and marking their intersection.",
+      "file": "Images/PNG/MH-SSC-X-M1-FIG-GRAPH-GRID-PILOT-01.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH01-Q3A-0002"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "A798D7D13544733EF4D9F413E5DB6351081547B1E2358E0EF725254D7FDEB83C",
+      "size_bytes": 25969
+    },
+    {
+      "asset_id": "MH-SSC-X-M1-FIG-GRAPH-GRID-PILOT-02",
+      "paper_code": "M1",
+      "chapter_no": 1,
+      "chapter_title": "Linear Equations in Two Variables",
+      "role": "graph_paper_required",
+      "alt_text": "Coordinate grid on which the two straight lines are to be drawn.",
+      "file": "Images/PNG/MH-SSC-X-M1-FIG-GRAPH-GRID-PILOT-02.png",
+      "question_count": 1,
+      "question_ids": [
+        "MH-SSC-X-M1-CH01-Q3B-0003"
+      ],
+      "width_px": 1600,
+      "height_px": 1000,
+      "dpi": 300,
+      "sha256": "8A48786BC09CA646DA8B1967FD38F3031DFFA7E57E0ACF8A8EFA5D05341875F6",
+      "size_bytes": 25627
+    }
+  ]
+}

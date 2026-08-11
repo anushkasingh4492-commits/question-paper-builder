@@ -1,0 +1,199 @@
+{
+  "package_id": "CBSE_Class_IX_Mathematics_Complete_Dataset_v2.1.0_2026-08-11",
+  "created_on": "2026-08-11",
+  "purpose": "Developer runtime dataset for Question Bank and Paper Builder",
+  "source_release_id": "CBSE-IX-CANONICAL-2026-08-05-v2.1.0",
+  "schema_version": "2.1.0",
+  "subject": "Mathematics",
+  "volume_status": "Part 1 complete for the available source; Part 2 is awaited and is not represented",
+  "canonical_json": {
+    "path": "CBSE_Class_IX_Mathematics_Canonical_Complete_Bank_v2.1.0.json",
+    "bytes": 6140027,
+    "sha256": "abbe6449734e96adbb07e12abac28cbd013ac13bb863d474db9b0aaa3a1dc859",
+    "source_sha256": "abbe6449734e96adbb07e12abac28cbd013ac13bb863d474db9b0aaa3a1dc859",
+    "byte_identical_to_source": true
+  },
+  "schema": {
+    "path": "CBSE_Class_IX_Question_Bank_Canonical.schema.json",
+    "bytes": 3983,
+    "sha256": "65b00e80a50042ecabeb5c525b37b6c80100355ee7cfe8628ae880bf9aeb0abd"
+  },
+  "record_count": 1626,
+  "question_type_counts": {
+    "2 Mark": 200,
+    "3 Mark": 136,
+    "5 Mark": 72,
+    "Assertion-Reason": 226,
+    "Case Study": 32,
+    "MCQ": 960
+  },
+  "unique_runtime_asset_count": 18,
+  "embedded_data_uri_reference_count": 18,
+  "runtime_asset_root": "Assets",
+  "source_documents_included": false,
+  "source_documents_note": "Provenance-only DOCX and PDF paths are not runtime image dependencies.",
+  "assets": [
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch01_case01_coordinate_map.png",
+      "bytes": 35955,
+      "sha256": "661fc9cc956a3a2ee6ee449a9477658b695b7f69be17b5086a92bbed1f89f282",
+      "referenced_by": [
+        "MATH9-C01-CS-01"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch01_case02_robot_route.png",
+      "bytes": 41128,
+      "sha256": "e79bdeaaf9b7d38a414752c5d144bf326486d1b835c925f513cf4af14959ba1d",
+      "referenced_by": [
+        "MATH9-C01-CS-02"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch01_case03_drone_route.png",
+      "bytes": 35796,
+      "sha256": "14ebc54d24a7e9ccab7cda981f19da4b34c5c6708b8952905baf78c5e9504c8e",
+      "referenced_by": [
+        "MATH9-C01-CS-03"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch02_case01_mosaic_border.png",
+      "bytes": 30739,
+      "sha256": "56cca764de4925ec10755f504ff3eb0730be468456e8846234faeba813fbcf1b",
+      "referenced_by": [
+        "MATH9-C02-CS-01"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch02_case03_taxi_graph.png",
+      "bytes": 48078,
+      "sha256": "aacfd4238344cceee4114a27b00ce39429f0668364b6fe9b2fee80316f757390",
+      "referenced_by": [
+        "MATH9-C02-CS-03"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch04_case01_area_model.png",
+      "bytes": 20897,
+      "sha256": "e59506c6afdd8d3ba23a792ba3541733e5128a07f41dec776b2610a53bc4bed2",
+      "referenced_by": [
+        "MATH9-C04-CS-01"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch04_case03_square_frame.png",
+      "bytes": 27168,
+      "sha256": "f59aa508fbb0c0e1d5a226ade1edcd902e759f424c43427dfa5f294b46b0cd0b",
+      "referenced_by": [
+        "MATH9-C04-CS-03"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch05_case01_chord.png",
+      "bytes": 25646,
+      "sha256": "bf9a313a040e02c2ec619887e401b828b80568c9d82f93ea35847f3f5b67b6bc",
+      "referenced_by": [
+        "MATH9-C05-CS-01"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch05_case02_equal_chords.png",
+      "bytes": 39944,
+      "sha256": "5996a18ce6dd78cf7e61171239f70e03f8fa3264b1f15478c2a40324bb0ecf59",
+      "referenced_by": [
+        "MATH9-C05-CS-02"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch05_case03_cyclic_quadrilateral.png",
+      "bytes": 27380,
+      "sha256": "9810d276f8e7371235dbce97414bbb63d9b19510cd6adb9f979c1c421c025e97",
+      "referenced_by": [
+        "MATH9-C05-CS-03"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch06_case01_sector.png",
+      "bytes": 20794,
+      "sha256": "1f24370163af755d26132d07570dbaeecca5494956cf871e9bd8fc15aaed515e",
+      "referenced_by": [
+        "MATH9-C06-CS-01"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch06_case02_triangular_plot.png",
+      "bytes": 28345,
+      "sha256": "e91a91a61d246a96a69b1824c55069fd2a31f8a808e62d8b6fdf4773eb430362",
+      "referenced_by": [
+        "MATH9-C06-CS-02"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch06_case03_stadium.png",
+      "bytes": 19940,
+      "sha256": "0d9ce9265a82d93aaa8629f663b39001e234c4d2b795aef3ab6f2ac06a963ab6",
+      "referenced_by": [
+        "MATH9-C06-CS-03"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch07_case01_die_frequency_table.png",
+      "bytes": 47357,
+      "sha256": "1a7271e23db095fde81650149a58b82912ebe93ceabefd003ddbd9a1786f0724",
+      "referenced_by": [
+        "MATH9-C07-CS-01"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch07_case02_spinner.png",
+      "bytes": 30933,
+      "sha256": "8e063927464d4f4935b480424872508263776d8274e6ce2a62abf59afab8019b",
+      "referenced_by": [
+        "MATH9-C07-CS-02"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch07_case03_coin_tree.png",
+      "bytes": 32090,
+      "sha256": "d8319b2afe65f5d0edca18194c9025a111e0900eaec891c6d79aa8a14a095f73",
+      "referenced_by": [
+        "MATH9-C07-CS-03"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch08_case02_branching_pattern.png",
+      "bytes": 37033,
+      "sha256": "dbbf31cbba4fbc3b5421cfee8aeee03c90fcd1bd04640c983a0cf580b1428802",
+      "referenced_by": [
+        "MATH9-C08-CS-02"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Mathematics/Case Study/Assets/ch08_case03_triangular_tiles.png",
+      "bytes": 21705,
+      "sha256": "5a5083f1344df2acaec946de64495b81b438ee169a4db40891d58066824db7cd",
+      "referenced_by": [
+        "MATH9-C08-CS-03"
+      ],
+      "json_reference_count": 2
+    }
+  ]
+}

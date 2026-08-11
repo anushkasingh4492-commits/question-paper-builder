@@ -1,0 +1,84 @@
+{
+  "validation_date": "2026-08-05",
+  "bank_id": "CBSE-IX-ENG-FULL-CONSOLIDATED-2026-27",
+  "status": "PASS",
+  "validation_basis": "Independent local validation of JSON parsing, metadata, scope, counts, stable IDs, source-file hashes, exact section embedding, student-response presence, Section 5 answer lengths, embedded image data and hashes, prescribed-poem coverage, manifest integrity, and character integrity.",
+  "review_boundary": "Existing Sections 1-4 retained their prior validated content. Section 5 was newly generated from the supplied NCERT Kaveri unit PDFs. This report is a structural and source-inventory validation, not an official CBSE endorsement.",
+  "summary": {
+    "section_count": 5,
+    "record_count": 1148,
+    "question_count": 1724,
+    "total_practice_marks": 3424,
+    "student_responses_checked": 1724,
+    "embedded_figure_count": 130,
+    "embedded_image_bytes_decoded": 3354480,
+    "record_id_count": 1148,
+    "nested_question_id_count": 420,
+    "poem_count": 8
+  },
+  "checks": [
+    {
+      "check": "JSON parsing",
+      "status": "PASS"
+    },
+    {
+      "check": "Master metadata and paper-format reference",
+      "status": "PASS"
+    },
+    {
+      "check": "All five applicable sections are present in order",
+      "status": "PASS"
+    },
+    {
+      "check": "Section 6 scope decision documented",
+      "status": "PASS"
+    },
+    {
+      "check": "Section 1 source hash and exact master embedding",
+      "status": "PASS"
+    },
+    {
+      "check": "Section 2 source hash and exact master embedding",
+      "status": "PASS"
+    },
+    {
+      "check": "Section 3 source hash and exact master embedding",
+      "status": "PASS"
+    },
+    {
+      "check": "Section 4 source hash and exact master embedding",
+      "status": "PASS"
+    },
+    {
+      "check": "Section 5 source hash and exact master embedding",
+      "status": "PASS"
+    },
+    {
+      "check": "Every question has a student-style response",
+      "status": "PASS",
+      "questions_checked": 1724
+    },
+    {
+      "check": "Stable unique record and nested-question IDs",
+      "status": "PASS"
+    },
+    {
+      "check": "All eight prescribed Kaveri poems covered",
+      "status": "PASS"
+    },
+    {
+      "check": "Master counts reconcile from records",
+      "status": "PASS"
+    },
+    {
+      "check": "Release manifest hashes and byte sizes",
+      "status": "PASS"
+    },
+    {
+      "check": "Character integrity",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

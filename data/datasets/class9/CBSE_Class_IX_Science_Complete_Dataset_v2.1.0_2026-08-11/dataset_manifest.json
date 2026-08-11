@@ -1,0 +1,919 @@
+{
+  "package_id": "CBSE_Class_IX_Science_Complete_Dataset_v2.1.0_2026-08-11",
+  "created_on": "2026-08-11",
+  "purpose": "Developer runtime dataset for Question Bank and Paper Builder",
+  "source_release_id": "CBSE-IX-CANONICAL-2026-08-05-v2.1.0",
+  "schema_version": "2.1.0",
+  "subject": "Science",
+  "volume_status": "Complete for the currently published Chapters 1 to 13",
+  "canonical_json": {
+    "path": "CBSE_Class_IX_Science_Canonical_Complete_Bank_v2.1.0.json",
+    "bytes": 14733389,
+    "sha256": "ea8931cce7e418bb7c73d3dce403449e8264479903b2e0596c2725a36532b788",
+    "source_sha256": "ea8931cce7e418bb7c73d3dce403449e8264479903b2e0596c2725a36532b788",
+    "byte_identical_to_source": true
+  },
+  "schema": {
+    "path": "CBSE_Class_IX_Question_Bank_Canonical.schema.json",
+    "bytes": 3983,
+    "sha256": "65b00e80a50042ecabeb5c525b37b6c80100355ee7cfe8628ae880bf9aeb0abd"
+  },
+  "record_count": 3317,
+  "question_type_counts": {
+    "2 Mark": 518,
+    "3 Mark": 408,
+    "5 Mark": 485,
+    "Assertion-Reason": 201,
+    "Case Study": 55,
+    "MCQ": 1650
+  },
+  "unique_runtime_asset_count": 98,
+  "embedded_data_uri_reference_count": 98,
+  "runtime_asset_root": "Assets",
+  "source_documents_included": false,
+  "source_documents_note": "Provenance-only DOCX and PDF paths are not runtime image dependencies.",
+  "assets": [
+    {
+      "path": "Assets/Science/Assets/Grayscale Diagrams/q111_flower_label_x_grayscale.png",
+      "bytes": 18518,
+      "sha256": "2c7bd6ea711b5347290f912717ab5d0ad6bff9351545b64536ff51eea3d85b75",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-MCQ-111"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Grayscale Diagrams/q112_stamen_label_y_grayscale.png",
+      "bytes": 9290,
+      "sha256": "2cac5eb97a1e090c6ddffb072dcc5bb58557bd3062415f3715615d93aee9ad4a",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-MCQ-112"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Grayscale Diagrams/q127_energy_pyramid_label_x_grayscale.png",
+      "bytes": 12316,
+      "sha256": "58ad11517c75b12341fb21e9734c6ba21c1a8cae048d816bf4d90debc3e98e8c",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-MCQ-127"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch02_la5_013.png",
+      "bytes": 21201,
+      "sha256": "b5a4919f60f7fc8ae621fa7760627d7e263918822f6226265747c19ccdaa8016",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH02-LA5-013"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch02_la5_026.png",
+      "bytes": 19740,
+      "sha256": "5bee53dbf218b529b6ea0537774191f4fac5ab438aa4635ae81380c79e0bdf4b",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH02-LA5-026"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch03_la5_014.png",
+      "bytes": 16728,
+      "sha256": "9abbec626345c431c397661a97e4ab563e4a982b66a5d6b0edba07edb4f202ce",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH03-LA5-014"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch03_la5_021.png",
+      "bytes": 13908,
+      "sha256": "5f776852628d8dfcb4f4919b1efedccddc5b8ab461bd6171da7ac504da81d8ef",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH03-LA5-021"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch03_la5_031.png",
+      "bytes": 17217,
+      "sha256": "f21a25c2d76a9dd989e646673b00307e9ac2daadfc26d0e8cfff990480eea130",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH03-LA5-031"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch03_la5_032.png",
+      "bytes": 20835,
+      "sha256": "94fc2a6d3fd3643cbb698075a6cefd730d997ed8cc43f3f8725affc95c32067d",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH03-LA5-032"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch04_la5_012.png",
+      "bytes": 19068,
+      "sha256": "c3fd8d54473b15cd2c114577c31ab3fd35d5bfc522efa61b28c6e93684cca66a",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH04-LA5-012"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch04_la5_034.png",
+      "bytes": 22053,
+      "sha256": "c3323f64dde84c63c0a19fa97789b5b58e71cb815a6b50c8e18fe26993e5335b",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH04-LA5-034"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch05_la5_026.png",
+      "bytes": 16954,
+      "sha256": "b4660550bfbf758da5bf9caa1f91f06c5098c8cbaebc25b7209e44bb55a0e35f",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-LA5-026"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch05_la5_027.png",
+      "bytes": 18473,
+      "sha256": "c45d07db6c468debfe900d9ec22aa863293932bd2b7a539223e2036e876340d8",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-LA5-027"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch05_la5_028.png",
+      "bytes": 18586,
+      "sha256": "c06f3be0607879c06a01625b64a822f9f084a5d2f44ac69ef3807888967c0129",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-LA5-028"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch05_la5_029.png",
+      "bytes": 23479,
+      "sha256": "e4b83c36c9c746f0a3b7d68644e01d717e63ff1c1e70a36c7dff5caa415a6436",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-LA5-029"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch05_la5_030.png",
+      "bytes": 18348,
+      "sha256": "3a9541806250d1558763c43a8d95b5406c0545f6bfbb8da10d82bb3aeb096584",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-LA5-030"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch05_la5_033.png",
+      "bytes": 20629,
+      "sha256": "76b7f8681a1603552eda209ad723aecfdf75abcbd6c3ae2d0172c2bafa2076ac",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-LA5-033"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch05_la5_038.png",
+      "bytes": 22594,
+      "sha256": "cf9f9432d393e8a524d05b0cf839e342d46ecc52855ce3c4c60a2cf79e2d876a",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-LA5-038"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch08_la5_006.png",
+      "bytes": 24510,
+      "sha256": "ecccca7077e0160a2c7fecc3fd4bae8f4d03c75ddc5d53bdecc57a90666c0fe5",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-LA5-006"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch08_la5_008.png",
+      "bytes": 20528,
+      "sha256": "99c59a37eab40994633ef40b7659020d8a52dd9a8ae4083e24a97628da042482",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-LA5-008"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch08_la5_010.png",
+      "bytes": 25941,
+      "sha256": "f9e47d362e08e3b4a3222e75d69a6dda931cd3e139629e6bf3dd52aaebbaf895",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-LA5-010"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch08_la5_013.png",
+      "bytes": 22586,
+      "sha256": "18af908cf4418c069e02e5c2fd58ea5b49bbacf64a442df766fa0cd37d2b6fbb",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-LA5-013"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch08_la5_022.png",
+      "bytes": 17991,
+      "sha256": "3d7135d37b3cea1cc10cefad5f2d81a4bdc0b1714f97e04a16c97bd8e1d43d12",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-LA5-022"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch08_la5_023.png",
+      "bytes": 25302,
+      "sha256": "c1402a2f9b937da81c207f3345804d43805d1452b70c08df51c181f1423d4bdb",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-LA5-023"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch09_la5_036.png",
+      "bytes": 20688,
+      "sha256": "460541d3f93a378fa31069ee3eec1cb1b81cc89f0d85ab8efe373e0653ab9791",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH09-LA5-036"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch10_la5_005.png",
+      "bytes": 19944,
+      "sha256": "aa5c367c18eb07a9c6d96ba39c38775546dc2c65d6f9da1f01e3300031878cae",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-LA5-005"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch10_la5_008.png",
+      "bytes": 17986,
+      "sha256": "a337608051b61f05b638713fd063c9f70d90ad8ac7a22d8da3af4862c6e19eb7",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-LA5-008"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch10_la5_026.png",
+      "bytes": 18848,
+      "sha256": "e10c022f4af97ea6aea5552df71c6759fc0a267307d0020ce8c2c368d4523c32",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-LA5-026"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch10_la5_033.png",
+      "bytes": 21307,
+      "sha256": "7550a8bb219d39075b3716f13e1528210813701e200fd8abfe42037312394722",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-LA5-033"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch10_la5_039.png",
+      "bytes": 24066,
+      "sha256": "b91df8b7c5e544054948e8c7b0761bd5c0b03aadce1d16b954399d7dc2f3a81c",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-LA5-039"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch10_sa3_011.png",
+      "bytes": 23082,
+      "sha256": "f0a91083cdcfcdcd2dc38fa902962494dd203df34d9a19913a908bae15b7573a",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-SA3-011"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch11_la5_006.png",
+      "bytes": 19236,
+      "sha256": "86a82af5407e39e9f837bcce13477103dd1b72696425e4778d6938c19df52b7e",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-LA5-006"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch11_la5_008.png",
+      "bytes": 16720,
+      "sha256": "35e196c8597a145c32cb9f66951630669df24013944475682c834b7ceeea8b42",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-LA5-008"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch11_la5_010.png",
+      "bytes": 17886,
+      "sha256": "1297caaa0260b0e1edcb9a66da1ccdf540bee6b787d69313a3f771cb732afcf0",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-LA5-010"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch11_la5_012.png",
+      "bytes": 17945,
+      "sha256": "8ff46ed4a392e7c87927598368a58ab98d9a8fe8c02e02085f1e3031ebcf0729",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-LA5-012"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch11_la5_021.png",
+      "bytes": 24584,
+      "sha256": "606a2995f72eb408f9eeb8a08a0908205925e9f4c5f7ee642bf46ea6f9fe4304",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-LA5-021"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch11_la5_028.png",
+      "bytes": 21899,
+      "sha256": "c5b74b9864014f95a6c5f0896a63a1f593a1d7a4d4b895733a0b79b7a82b58b7",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-LA5-028"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch11_la5_032.png",
+      "bytes": 23512,
+      "sha256": "150ba03f47c5f188fb064fdfd53b937701d36539662e1f8137485f25558a86ea",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-LA5-032"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch11_la5_033.png",
+      "bytes": 20393,
+      "sha256": "3f00c62cce5598d240c4c0b51825fab261fef56222590a7b0c7128827601d693",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-LA5-033"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch13_la5_001.png",
+      "bytes": 18604,
+      "sha256": "8b9f17ed16789aca296f865596846c4d4ed05bdaa441f9cb6aee22f1e6316be0",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-LA5-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch13_la5_008.png",
+      "bytes": 17673,
+      "sha256": "47fbf2b755c7e9c2f10b682ad37fe2a1f619179dc9451b6b0bd935dc89b9e045",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-LA5-008"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch13_la5_016.png",
+      "bytes": 19421,
+      "sha256": "3c652c4bcf5b9876a264c51d1ac9f4a64e216df3484b628b3d1ee3291d4a3b6a",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-LA5-016"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch13_la5_018.png",
+      "bytes": 22993,
+      "sha256": "bf00cb08f979c82a5038d018c8655330c0fc541c8df905297878e29917b2c383",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-LA5-018"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch13_la5_020.png",
+      "bytes": 18842,
+      "sha256": "4ce241867da2b967ee869a033a59bb7b7d20ee85d1e5481b88bbe89ccc7759d9",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-LA5-020"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Answer Diagrams/ch13_la5_024.png",
+      "bytes": 20760,
+      "sha256": "f7f3052fa15232536cf1e7da4fc7ca320c63c08eb96b16df4dc430d825d02f17",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-LA5-024"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch02_case_001.png",
+      "bytes": 20987,
+      "sha256": "fef433bf8c8138e676ac2562d755b7242f543b521e354a41071c5c0b6ffb6406",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH02-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch02_case_002.png",
+      "bytes": 19322,
+      "sha256": "e01c2a30ebedbe5d6314f010c8f48175dfac1c0bf8cc27831189dc824c5113e1",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH02-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch02_case_003.png",
+      "bytes": 21880,
+      "sha256": "3f6c832c3380c846ef548943b8f83f79e6113dc247ec64d9e53b06c2f775312d",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH02-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch02_case_004.png",
+      "bytes": 23334,
+      "sha256": "99b317681b1dc118db4f0320b29c48769e47663a194cfb10901e3405685ac4cd",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH02-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch03_case_001.png",
+      "bytes": 20029,
+      "sha256": "657ff39568892667bae71ecb3c4b7963b119b5de9d0d3f493073d968d8e2caf6",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH03-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch03_case_002.png",
+      "bytes": 19823,
+      "sha256": "ba21af7ebcc31abd04eb4be034b29a054a40b8c990c10a383c26348d9cbea6a9",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH03-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch03_case_003.png",
+      "bytes": 20120,
+      "sha256": "f4bd92c005fe395de6a09d6521de3ec8d1509a91511892b0a918dfa0d1fb07f2",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH03-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch03_case_004.png",
+      "bytes": 22174,
+      "sha256": "5c02ed7e38aa08077c4f6bd208e0b54292397e5cd60109ce3af812be45be075a",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH03-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch04_case_001.png",
+      "bytes": 17971,
+      "sha256": "2d67dd34094d7610217bf76a42bed16bae43631d71cca4dd562f628f6e5824e1",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH04-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch04_case_002.png",
+      "bytes": 25203,
+      "sha256": "b564cdf2da5554e4b4dd2617f0a3b8dab10af402669fb6e9260af08003dcc12c",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH04-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch04_case_003.png",
+      "bytes": 20712,
+      "sha256": "baf623f3e74035a12463e2182d10c7db8bc3055eaa1136fb3562a186330cf079",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH04-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch04_case_004.png",
+      "bytes": 20609,
+      "sha256": "1d8832d8b41d26fb45d7667ae3a8215c7273edbfb77dba9b4629ea25480ce50d",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH04-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch04_case_005.png",
+      "bytes": 20543,
+      "sha256": "3863f825ab91c7a5b7c754dc672ef1a0e9ddb7b06d7950570e1d27ffe0fc3225",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH04-CASE-005"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch05_case_001.png",
+      "bytes": 17919,
+      "sha256": "b2ababb57b0887cb131ed3ff0ce3d8ed17d52031294e7805e4b46b09823d9e23",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch05_case_002.png",
+      "bytes": 20176,
+      "sha256": "a175d12c5da7af60d599e6b6b49207b5324eb960a5f075aec4a4a5c572745a1c",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch05_case_003.png",
+      "bytes": 27903,
+      "sha256": "1050f42f25942dc8e4533f983967cc128d7723c061d6ba670c483c2c86ce3bfb",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch05_case_004.png",
+      "bytes": 24362,
+      "sha256": "ef74196eb4db29b832efbe697628529abea077d6943799dcd151fe593835fa24",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH05-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch06_case_001.png",
+      "bytes": 19056,
+      "sha256": "6f1cbc5c2ed57127b9f9cb4b336d835502cc601a28e57705d55e76bba23cf3c3",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH06-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch06_case_002.png",
+      "bytes": 20159,
+      "sha256": "8890fdf878b04adb66832abbd0c73795b433d0352384192965ea134acdbc34c7",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH06-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch06_case_003.png",
+      "bytes": 19023,
+      "sha256": "82d74ba6b4bf25eb66422a8d5d1d8a4d75386f73a838b2d52030fef1743b0314",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH06-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch06_case_004.png",
+      "bytes": 20231,
+      "sha256": "9c022da305b32cb68e1868583641e949fdd11a60a9093aa0e84019fb7cde8f60",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH06-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch07_case_001.png",
+      "bytes": 17535,
+      "sha256": "a5cb9d12be965fb087c147da96ff15396fe06dbc9cf1dd813ebc145cf01eca40",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH07-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch07_case_002.png",
+      "bytes": 20855,
+      "sha256": "1ab552392afdd9d0e4cfdc3541e0deb93cb40920950de150f013f8a4fa3e4406",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH07-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch07_case_003.png",
+      "bytes": 20633,
+      "sha256": "8ef935ce75be8a16e95f5a26bfc3a586f3eb94acb5fa7603bc7b37aecaebee37",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH07-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch07_case_004.png",
+      "bytes": 16673,
+      "sha256": "5165a7547e01d2e5b6d1cc142785a81d54a5e193be0cd336300a9e578580d333",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH07-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch07_case_005.png",
+      "bytes": 23072,
+      "sha256": "77a3f91e1230d0ac42b11a297f2302415f38d661764591aefd6f763515da2a10",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH07-CASE-005"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch08_case_001.png",
+      "bytes": 21477,
+      "sha256": "54f755a904201fdb528d3b592e370b58824922a94f58dbc72784ce9ee384dda7",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch08_case_002.png",
+      "bytes": 19279,
+      "sha256": "8f379b6900ac16433f790c74c8158dd57ec0c35750de341571ac3250e1c8bd96",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch08_case_003.png",
+      "bytes": 20555,
+      "sha256": "8c50fefb1ec6afb282e47728692368a1c3c062a25b5241f8723fd460eca13e82",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch08_case_004.png",
+      "bytes": 23989,
+      "sha256": "5aa420c7f4632b7b7cdf6f34209eb0c93e111e96447cbe7e553d230ac1671e17",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch08_case_005.png",
+      "bytes": 20836,
+      "sha256": "473e06e9e442d90e54a6dcb88e1e23b335ef35c9c63f81f05c66bf12d7eb0cf5",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH08-CASE-005"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch09_case_001.png",
+      "bytes": 21817,
+      "sha256": "96e1da1dfe62ec72dfd8ae641df421c68c530d21bc79e3f16e43b4e7aeda5556",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH09-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch09_case_002.png",
+      "bytes": 21799,
+      "sha256": "afe3a624169d9db1263691b90eba8d166356bef5514b49f5bfdb12c63929287d",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH09-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch09_case_003.png",
+      "bytes": 20465,
+      "sha256": "f45454d8dd5dfe9750c28749dbd5586adcdf111a82709092d560ff4cfaf8f78d",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH09-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch09_case_004.png",
+      "bytes": 19898,
+      "sha256": "845444d9919009a9cca2d30c1bdb7f9cf2d6b6302254c73700264f2f482ba4b3",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH09-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch10_case_001.png",
+      "bytes": 18969,
+      "sha256": "d055a74d40d734bea525e76f1edde848403e00172695cd6f6a5b492971e29085",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch10_case_002.png",
+      "bytes": 21388,
+      "sha256": "439d90cc7953a6140f85d8fa244dbf1dac9d54f65454402d2b5135ab69efc7c1",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch10_case_003.png",
+      "bytes": 20666,
+      "sha256": "6fd438c6276106c9789639fa7fcb4e544167e0b1b752581b7becf344a3e64458",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch10_case_004.png",
+      "bytes": 17678,
+      "sha256": "05e60020c14ffc95175bc50c3a31ebe8db9a2dbfe1054d08c6bd9dd05e2865bc",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch10_case_005.png",
+      "bytes": 18911,
+      "sha256": "59cea35150fcacbb3f9fb2f5d440f6695deaa14b3e1beafcdb29f0ddfc5596c0",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH10-CASE-005"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch11_case_001.png",
+      "bytes": 21088,
+      "sha256": "a0f70b239c529d235719ab2bb51b115e2e434c55262c523dd89491479796269d",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch11_case_002.png",
+      "bytes": 21214,
+      "sha256": "5368e24f16e521b5344c5f1f0960cd32a72b8a459186964b8963dc4ea327000a",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch11_case_003.png",
+      "bytes": 20775,
+      "sha256": "b515ee9afbe622ee9d2484b9c5cb2459703344f20d9d7a600bfa9a1c29408d46",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch11_case_004.png",
+      "bytes": 19132,
+      "sha256": "ab0136703cef3422c921ce9371b11021687d3dd98f02f73abcd143073d4c855b",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH11-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch12_case_001.png",
+      "bytes": 21186,
+      "sha256": "11cf641aa6f4cdccf88b58faa6a435e57ade5825bb9fc4f94541478061518d88",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH12-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch12_case_002.png",
+      "bytes": 19539,
+      "sha256": "a64fb4ea8e3974c5c897007491e4e4b1d9861c5e707a48edaa71541a122c281f",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH12-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch12_case_003.png",
+      "bytes": 17652,
+      "sha256": "04b39bf0beb37dc7e5d6769119be73fe1f3a449bfe9975eebc9bca7487cbc088",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH12-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch12_case_004.png",
+      "bytes": 21944,
+      "sha256": "cf580d684cca402ebe090b29b9356690723f8159d9aa7a2d49aa700c40c4f8d2",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH12-CASE-004"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch12_case_005.png",
+      "bytes": 17875,
+      "sha256": "0b0b3b1641f6c02e7504ff68cb9f2b005e144d20433f9eeee0207c31b04466e7",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH12-CASE-005"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch13_case_001.png",
+      "bytes": 18635,
+      "sha256": "c27699e0e87342f20f71af8356428d0e8438943f40fb1aeeaed30a9e2b71fc4b",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-CASE-001"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch13_case_002.png",
+      "bytes": 25714,
+      "sha256": "f65e4624f45ee4b9d630a328d820863c9c651560e5eb75738badca3e40011709",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-CASE-002"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch13_case_003.png",
+      "bytes": 18196,
+      "sha256": "fd25d2c2b246002d3c3474e4c0bdc3be9458867a4217ac6858ac1e7fb29ca0e4",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-CASE-003"
+      ],
+      "json_reference_count": 2
+    },
+    {
+      "path": "Assets/Science/Assets/Non-Objective Bank/Case Study Figures/ch13_case_004.png",
+      "bytes": 19149,
+      "sha256": "87216a73dc9e132b7341b9ca328f22c5957cfbcc01e74f704dc9f1422f36c554",
+      "referenced_by": [
+        "CBSE-IX-SCI-CH13-CASE-004"
+      ],
+      "json_reference_count": 2
+    }
+  ]
+}

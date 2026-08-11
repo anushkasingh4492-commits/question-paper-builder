@@ -38,6 +38,14 @@ import geometryCh5 from "@/data/datasets/maharashtra/class 10/geometry/M2_CH05_C
 import geometryCh6 from "@/data/datasets/maharashtra/class 10/geometry/M2_CH06_Complete_Question_Bank_With_Images.json";
 import geometryCh7 from "@/data/datasets/maharashtra/class 10/geometry/M2_CH07_Complete_Question_Bank_With_Images.json";
 
+// --------------------------------------------------
+// MAHARASHTRA ASSET MANIFESTS
+// --------------------------------------------------
+
+import algebraAssetManifest from "@/data/datasets/maharashtra/class 10/algebra/asset_manifest (1).json";
+
+import geometryAssetManifest from "@/data/datasets/maharashtra/class 10/geometry/asset_manifest.json";
+
 // ==================================================
 // HELPERS
 // ==================================================
@@ -81,9 +89,523 @@ function normalizeClass(value: any): number | string | undefined {
   return text;
 }
 
+// ==================================================
+// ASSET HELPERS
+// ==================================================
+
+type NormalizedAsset = {
+  id?: string;
+  asset_id?: string;
+  role?: string;
+  alt?: string;
+  alt_text?: string;
+  path?: string;
+  file?: string;
+  url?: string;
+  src?: string;
+  data?: string;
+  dataUrl?: string;
+  type?: string;
+  [key: string]: any;
+};
+
+function cleanAssetPath(value: any): string {
+  return String(value ?? "")
+    .replace(/\\/g, "/")
+    .replace(/^\/+/, "")
+    .replace(/^public\//i, "")
+    .replace(/^assets\//i, "");
+}
+
+function encodeAssetPath(path: string): string {
+  return path
+    .split("/")
+    .map((part) => encodeURIComponent(part))
+    .join("/");
+}
+
 // --------------------------------------------------
-// Extract questions from different dataset formats
+// MAHARASHTRA PUBLIC ASSET PATH FIX
 // --------------------------------------------------
+// Maharashtra manifests store image files like:
+//   Images/PNG/MH-SSC-X-M1-CH06-FIG-....png
+//
+// The actual files used by Next.js live under:
+//   public/assets/maharashtra/class-10/algebra/...
+//   public/assets/maharashtra/class-10/geometry/...
+//
+// Keep every other asset path untouched. Only convert
+// Maharashtra manifest-style Images/PNG paths.
+function resolveMaharashtraPublicAssetPath(
+  value: any,
+  manifestAsset?: any
+): string {
+  const cleaned = cleanAssetPath(value);
+
+  if (!cleaned) {
+    return cleaned;
+  }
+
+  if (!/^Images\/PNG\//i.test(cleaned)) {
+    return cleaned;
+  }
+
+  const fileName = cleaned.replace(/^Images\/PNG\//i, "");
+
+  const paperCode = String(
+    manifestAsset?.paper_code ??
+    manifestAsset?.paperCode ??
+    ""
+  ).toUpperCase();
+
+  if (paperCode === "M1") {
+    return `maharashtra/class-10/algebra/${fileName}`;
+  }
+
+  if (paperCode === "M2") {
+    return `maharashtra/class-10/geometry/${fileName}`;
+  }
+
+  return cleaned;
+}
+
+function getManifestAssets(manifest: any): any[] {
+  return Array.isArray(manifest?.assets)
+    ? manifest.assets
+    : [];
+}
+
+const algebraAssets = getManifestAssets(
+  algebraAssetManifest
+);
+
+const geometryAssets = getManifestAssets(
+  geometryAssetManifest
+);
+
+const assetManifestMap = new Map<string, any>();
+
+for (const asset of [
+  ...algebraAssets,
+  ...geometryAssets,
+]) {
+  if (asset?.asset_id) {
+    assetManifestMap.set(
+      String(asset.asset_id),
+      asset
+    );
+  }
+}
+
+function getAssetFromManifest(
+  assetId: any
+): any | null {
+  if (!assetId) {
+    return null;
+  }
+
+  return (
+    assetManifestMap.get(String(assetId)) ??
+    null
+  );
+}
+
+/**
+ * Converts a dataset asset into something the UI can render.
+ *
+ * Supports:
+ * - data:image/... base64
+ * - direct URL
+ * - src
+ * - path
+ * - file
+ * - asset_id resolved through Maharashtra manifests
+ */
+function resolveAsset(
+  asset: any,
+  question?: any
+): NormalizedAsset | null {
+  if (!asset) {
+    return null;
+  }
+
+  // -----------------------------------------------
+  // String asset
+  // -----------------------------------------------
+
+  if (typeof asset === "string") {
+    const value = asset.trim();
+
+    if (!value) {
+      return null;
+    }
+
+    // Embedded image
+    if (
+      value.startsWith("data:image/")
+    ) {
+      return {
+        id: `${question?.id ?? "question"}-image`,
+        url: value,
+        src: value,
+        data: value,
+        type: "embedded",
+      };
+    }
+
+    // Already a web URL
+    if (
+      value.startsWith("http://") ||
+      value.startsWith("https://") ||
+      value.startsWith("/")
+    ) {
+      return {
+        id: `${question?.id ?? "question"}-image`,
+        url: value,
+        src: value,
+        path: value,
+      };
+    }
+
+    // Normal local asset path
+    return {
+      id: `${question?.id ?? "question"}-image`,
+      path: value,
+      url: `/assets/${encodeAssetPath(
+        cleanAssetPath(value)
+      )}`,
+      src: `/assets/${encodeAssetPath(
+        cleanAssetPath(value)
+      )}`,
+    };
+  }
+
+  // -----------------------------------------------
+  // Object asset
+  // -----------------------------------------------
+
+  if (typeof asset === "object") {
+    const assetId =
+      asset.asset_id ??
+      asset.id ??
+      asset.assetId;
+
+    // ---------------------------------------------
+    // If only asset_id exists, resolve manifest
+    // ---------------------------------------------
+
+    const manifestAsset =
+      assetId
+        ? getAssetFromManifest(assetId)
+        : null;
+
+    const merged = {
+      ...(manifestAsset ?? {}),
+      ...asset,
+    };
+
+    // ---------------------------------------------
+    // Embedded image data
+    // ---------------------------------------------
+
+    const embeddedData =
+      merged.dataUrl ??
+      merged.data_uri ??
+      merged.dataURI ??
+      merged.image_data ??
+      merged.imageData ??
+      merged.base64 ??
+      merged.src;
+
+    if (
+      typeof embeddedData === "string" &&
+      embeddedData.startsWith("data:image/")
+    ) {
+      return {
+        ...merged,
+        id:
+          merged.id ??
+          merged.asset_id,
+        asset_id:
+          merged.asset_id ??
+          merged.id,
+        url: embeddedData,
+        src: embeddedData,
+        data: embeddedData,
+      };
+    }
+
+    // ---------------------------------------------
+    // Direct URL
+    // ---------------------------------------------
+
+    const directUrl =
+      merged.url ??
+      merged.image_url ??
+      merged.imageUrl;
+
+    if (
+      typeof directUrl === "string" &&
+      directUrl.length > 0
+    ) {
+      if (
+        directUrl.startsWith("data:image/")
+      ) {
+        return {
+          ...merged,
+          url: directUrl,
+          src: directUrl,
+        };
+      }
+
+      if (
+        directUrl.startsWith("http://") ||
+        directUrl.startsWith("https://") ||
+        directUrl.startsWith("/")
+      ) {
+        return {
+          ...merged,
+          url: directUrl,
+          src: directUrl,
+        };
+      }
+    }
+
+    // ---------------------------------------------
+    // Local file/path
+    // ---------------------------------------------
+
+    const file =
+      merged.file ??
+      merged.path ??
+      merged.file_path ??
+      merged.filePath ??
+      merged.filename ??
+      merged.file_name;
+
+    if (
+      typeof file === "string" &&
+      file.length > 0
+    ) {
+      const cleaned = resolveMaharashtraPublicAssetPath(
+        file,
+        manifestAsset
+      );
+
+      return {
+        ...merged,
+        id:
+          merged.id ??
+          merged.asset_id,
+        asset_id:
+          merged.asset_id ??
+          merged.id,
+        path: cleaned,
+        file: cleaned,
+        url: `/assets/${encodeAssetPath(
+          cleaned
+        )}`,
+        src: `/assets/${encodeAssetPath(
+          cleaned
+        )}`,
+      };
+    }
+
+    // ---------------------------------------------
+    // Asset ID from Maharashtra manifest
+    // ---------------------------------------------
+
+    if (assetId && manifestAsset) {
+      const manifestFile =
+        manifestAsset.file ??
+        manifestAsset.path;
+
+      if (
+        typeof manifestFile === "string" &&
+        manifestFile.length > 0
+      ) {
+        const cleaned =
+          resolveMaharashtraPublicAssetPath(
+            manifestFile,
+            manifestAsset
+          );
+
+        return {
+          ...merged,
+          id:
+            merged.id ??
+            assetId,
+          asset_id: assetId,
+          path: cleaned,
+          file: cleaned,
+          url: `/assets/${encodeAssetPath(
+            cleaned
+          )}`,
+          src: `/assets/${encodeAssetPath(
+            cleaned
+          )}`,
+          alt:
+            merged.alt ??
+            manifestAsset.alt_text ??
+            `Question figure ${assetId}`,
+          alt_text:
+            merged.alt_text ??
+            manifestAsset.alt_text,
+        };
+      }
+    }
+
+    return merged;
+  }
+
+  return null;
+}
+
+function extractAssets(q: any): NormalizedAsset[] {
+  if (!q) {
+    return [];
+  }
+
+  const candidates: any[] = [];
+
+  // Main asset fields
+  const fields = [
+    q.assets,
+    q.question?.assets,
+    q.embedded_assets,
+    q.embeddedAssets,
+    q.images,
+    q.image,
+    q.question?.images,
+    q.question?.image,
+    q.figures,
+    q.figure,
+    q.diagrams,
+    q.diagram,
+    q.media,
+    q.attachments,
+  ];
+
+  for (const value of fields) {
+    if (Array.isArray(value)) {
+      candidates.push(...value);
+    } else if (value) {
+      candidates.push(value);
+    }
+  }
+
+  // -----------------------------------------------
+  // Direct image strings
+  // -----------------------------------------------
+
+  const possibleImageStrings = [
+    q.image_data,
+    q.imageData,
+    q.image_url,
+    q.imageUrl,
+    q.question?.image_data,
+    q.question?.imageData,
+    q.question?.image_url,
+    q.question?.imageUrl,
+  ];
+
+  for (const value of possibleImageStrings) {
+    if (value) {
+      candidates.push(value);
+    }
+  }
+
+  // -----------------------------------------------
+  // Resolve all assets
+  // -----------------------------------------------
+
+  const resolved = candidates
+    .map((asset) =>
+      resolveAsset(asset, q)
+    )
+    .filter(Boolean) as NormalizedAsset[];
+
+  // -----------------------------------------------
+  // Maharashtra asset index fallback
+  //
+  // Some Maharashtra questions don't put the
+  // asset object inside the question. They only
+  // have question_id -> asset_id in the index.
+  // The manifest is therefore also checked by
+  // question ID.
+  // -----------------------------------------------
+
+  const questionId =
+    q.id ??
+    q.question_id ??
+    q.questionId;
+
+  if (
+    questionId &&
+    typeof questionId === "string"
+  ) {
+    for (const manifestAsset of [
+      ...algebraAssets,
+      ...geometryAssets,
+    ]) {
+      const questionIds =
+        Array.isArray(
+          manifestAsset?.question_ids
+        )
+          ? manifestAsset.question_ids
+          : [];
+
+      if (
+        questionIds.includes(questionId)
+      ) {
+        const resolvedManifest =
+          resolveAsset(
+            manifestAsset,
+            q
+          );
+
+        if (resolvedManifest) {
+          resolved.push(
+            resolvedManifest
+          );
+        }
+      }
+    }
+  }
+
+  // -----------------------------------------------
+  // Remove duplicate assets
+  // -----------------------------------------------
+
+  const seen = new Set<string>();
+
+  return resolved.filter((asset) => {
+    const key =
+      asset.url ??
+      asset.src ??
+      asset.asset_id ??
+      asset.id ??
+      asset.path ??
+      asset.file ??
+      "";
+
+    if (!key) {
+      return true;
+    }
+
+    if (seen.has(key)) {
+      return false;
+    }
+
+    seen.add(key);
+
+    return true;
+  });
+}
+
+// ==================================================
+// EXTRACT QUESTIONS FROM DIFFERENT DATASET FORMATS
+// ==================================================
 
 function extractQuestions(data: any): any[] {
   if (!data) {
@@ -108,7 +630,10 @@ function extractQuestions(data: any): any[] {
   const results: any[] = [];
 
   function walk(value: any) {
-    if (!value || typeof value !== "object") {
+    if (
+      !value ||
+      typeof value !== "object"
+    ) {
       return;
     }
 
@@ -151,7 +676,9 @@ function extractQuestions(data: any): any[] {
         key === "sections"
       ) {
         walk(child);
-      } else if (typeof child === "object") {
+      } else if (
+        typeof child === "object"
+      ) {
         walk(child);
       }
     }
@@ -166,40 +693,51 @@ function extractQuestions(data: any): any[] {
 // OPTIONS
 // ==================================================
 
-function normalizeOptions(options: any): any[] {
+function normalizeOptions(
+  options: any
+): any[] {
   if (!options) {
     return [];
   }
 
   if (Array.isArray(options)) {
-    return options.map((option: any, index: number) => {
-      if (typeof option === "string") {
+    return options.map(
+      (option: any, index: number) => {
+        if (typeof option === "string") {
+          return {
+            id: String.fromCharCode(
+              65 + index
+            ),
+            text: option,
+          };
+        }
+
         return {
-          id: String.fromCharCode(65 + index),
-          text: option,
+          id:
+            option?.id ??
+            option?.key ??
+            option?.label ??
+            String.fromCharCode(
+              65 + index
+            ),
+
+          text:
+            option?.text ??
+            option?.value ??
+            option?.label ??
+            "",
         };
       }
-
-      return {
-        id:
-          option?.id ??
-          option?.key ??
-          option?.label ??
-          String.fromCharCode(65 + index),
-
-        text:
-          option?.text ??
-          option?.value ??
-          option?.label ??
-          "",
-      };
-    });
+    );
   }
 
-  if (typeof options === "object") {
+  if (
+    typeof options === "object"
+  ) {
     return Object.entries(options).map(
       ([id, value]: [string, any]) => ({
         id,
+
         text:
           typeof value === "string"
             ? value
@@ -219,19 +757,27 @@ function normalizeOptions(options: any): any[] {
 // ==================================================
 
 function getStem(q: any): string {
-  if (typeof q.stem === "string") {
+  if (
+    typeof q.stem === "string"
+  ) {
     return q.stem;
   }
 
-  if (typeof q.question_text === "string") {
+  if (
+    typeof q.question_text === "string"
+  ) {
     return q.question_text;
   }
 
-  if (typeof q.questionText === "string") {
+  if (
+    typeof q.questionText === "string"
+  ) {
     return q.questionText;
   }
 
-  if (typeof q.question === "string") {
+  if (
+    typeof q.question === "string"
+  ) {
     return q.question;
   }
 
@@ -254,7 +800,10 @@ function getStem(q: any): string {
 // CHAPTER
 // ==================================================
 
-function getChapter(q: any, fallback?: any) {
+function getChapter(
+  q: any,
+  fallback?: any
+) {
   const chapterNumber =
     q.chapter?.number ??
     q.chapter_no ??
@@ -341,18 +890,16 @@ function normalizeQuestion(
     Number(q.mark) ||
     1;
 
-  const options = normalizeOptions(
-    q.options ??
-      q.choices ??
-      q.answer_options
-  );
+  const options =
+    normalizeOptions(
+      q.options ??
+        q.choices ??
+        q.answer_options
+    );
 
+  // NEW IMAGE RESOLUTION
   const assets =
-    q.assets ??
-    q.question?.assets ??
-    q.embedded_assets ??
-    q.images ??
-    [];
+    extractAssets(q);
 
   const answer =
     q.answer ??
@@ -366,6 +913,8 @@ function normalizeQuestion(
 
     id:
       q.id ??
+      q.question_id ??
+      q.questionId ??
       `Q-${Math.random()
         .toString(36)
         .slice(2)}`,
@@ -392,9 +941,11 @@ function normalizeQuestion(
 
     type: questionType,
 
-    question_type: questionType,
+    question_type:
+      questionType,
 
-    source_type: sourceType,
+    source_type:
+      sourceType,
 
     marks,
 
@@ -425,10 +976,14 @@ function normalizeDataset(
     medium?: string;
   }
 ) {
-  const rawQuestions = extractQuestions(data);
+  const rawQuestions =
+    extractQuestions(data);
 
   return rawQuestions.map((q) =>
-    normalizeQuestion(q, defaults)
+    normalizeQuestion(
+      q,
+      defaults
+    )
   );
 }
 
@@ -444,17 +999,20 @@ function normalizeMaharashtraDataset(
       ? data.questions
       : [];
 
-  return rawQuestions.map((q: any) =>
-    normalizeQuestion(q, {
-      board: "Maharashtra",
-      class: 10,
-      subject:
-        data.subject ??
-        "Mathematics",
-      medium:
-        data.medium ??
-        "English",
-    })
+  return rawQuestions.map(
+    (q: any) =>
+      normalizeQuestion(q, {
+        board: "Maharashtra",
+        class: 10,
+
+        subject:
+          data.subject ??
+          "Mathematics",
+
+        medium:
+          data.medium ??
+          "English",
+      })
   );
 }
 
@@ -467,48 +1025,54 @@ export function getQuestions() {
   // OLD CBSE
   // ------------------------------------------------
 
-  const oldMcqs = normalizeDataset(
-    mcqData,
-    {
-      board: "CBSE",
-      class: 9,
-    }
-  );
+  const oldMcqs =
+    normalizeDataset(
+      mcqData,
+      {
+        board: "CBSE",
+        class: 9,
+      }
+    );
 
-  const assertions = normalizeDataset(
-    assertionData,
-    {
-      board: "CBSE",
-      class: 9,
-    }
-  );
+  const assertions =
+    normalizeDataset(
+      assertionData,
+      {
+        board: "CBSE",
+        class: 9,
+      }
+    );
 
-  const oldMaths = normalizeDataset(
-    oldMathsData,
-    {
-      board: "CBSE",
-      class: 9,
-      subject: "Mathematics",
-    }
-  );
+  const oldMaths =
+    normalizeDataset(
+      oldMathsData,
+      {
+        board: "CBSE",
+        class: 9,
+        subject: "Mathematics",
+      }
+    );
 
-  const oldScience = normalizeDataset(
-    oldScienceData,
-    {
-      board: "CBSE",
-      class: 9,
-      subject: "Science",
-    }
-  );
+  const oldScience =
+    normalizeDataset(
+      oldScienceData,
+      {
+        board: "CBSE",
+        class: 9,
+        subject: "Science",
+      }
+    );
 
-  const socialScience = normalizeDataset(
-    socialScienceData,
-    {
-      board: "CBSE",
-      class: 9,
-      subject: "Social Science",
-    }
-  );
+  const socialScience =
+    normalizeDataset(
+      socialScienceData,
+      {
+        board: "CBSE",
+        class: 9,
+        subject:
+          "Social Science",
+      }
+    );
 
   // ------------------------------------------------
   // NEW CBSE CANONICAL DATASETS
@@ -520,7 +1084,8 @@ export function getQuestions() {
       {
         board: "CBSE",
         class: 9,
-        subject: "Mathematics",
+        subject:
+          "Mathematics",
         medium: "English",
       }
     );
@@ -562,32 +1127,40 @@ export function getQuestions() {
   // MAHARASHTRA ALGEBRA
   // ------------------------------------------------
 
-  const maharashtraAlgebra = [
-    algebraCh1,
-    algebraCh2,
-    algebraCh3,
-    algebraCh4,
-    algebraCh5,
-    algebraCh6,
-  ].flatMap((data: any) =>
-    normalizeMaharashtraDataset(data)
-  );
+  const maharashtraAlgebra =
+    [
+      algebraCh1,
+      algebraCh2,
+      algebraCh3,
+      algebraCh4,
+      algebraCh5,
+      algebraCh6,
+    ].flatMap(
+      (data: any) =>
+        normalizeMaharashtraDataset(
+          data
+        )
+    );
 
   // ------------------------------------------------
   // MAHARASHTRA GEOMETRY
   // ------------------------------------------------
 
-  const maharashtraGeometry = [
-    geometryCh1,
-    geometryCh2,
-    geometryCh3,
-    geometryCh4,
-    geometryCh5,
-    geometryCh6,
-    geometryCh7,
-  ].flatMap((data: any) =>
-    normalizeMaharashtraDataset(data)
-  );
+  const maharashtraGeometry =
+    [
+      geometryCh1,
+      geometryCh2,
+      geometryCh3,
+      geometryCh4,
+      geometryCh5,
+      geometryCh6,
+      geometryCh7,
+    ].flatMap(
+      (data: any) =>
+        normalizeMaharashtraDataset(
+          data
+        )
+    );
 
   // ------------------------------------------------
   // COMBINE EVERYTHING
@@ -615,14 +1188,17 @@ export function getQuestions() {
   // REMOVE DUPLICATES
   // ------------------------------------------------
 
-  const uniqueQuestions = Array.from(
-    new Map(
-      allQuestions.map((q: any) => [
-        q.id,
-        q,
-      ])
-    ).values()
-  );
+  const uniqueQuestions =
+    Array.from(
+      new Map(
+        allQuestions.map(
+          (q: any) => [
+            q.id,
+            q,
+          ]
+        )
+      ).values()
+    );
 
   return uniqueQuestions;
 }

@@ -3,30 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-type RegisteredUser = {
-  name: string;
-  instituteCode: string;
-};
-
 export default function LoginPage() {
   const router = useRouter();
 
   const [name, setName] = useState("");
   const [instituteCode, setInstituteCode] = useState("");
 
-  const getRegisteredUsers = (): RegisteredUser[] => {
-    try {
-      return JSON.parse(
-        localStorage.getItem("registeredUsers") || "[]"
-      );
-    } catch {
-      return [];
-    }
-  };
-
-  // -----------------------------
-  // SIGN IN
-  // -----------------------------
   const handleLogin = () => {
     const cleanName = name.trim();
     const cleanInstituteCode = instituteCode.trim();
@@ -41,100 +23,24 @@ export default function LoginPage() {
       return;
     }
 
-    const registeredUsers = getRegisteredUsers();
+    // Master login credentials
+    const masterName = process.env.NEXT_PUBLIC_MASTER_NAME;
+    const masterInstituteCode =
+      process.env.NEXT_PUBLIC_MASTER_INSTITUTE_CODE;
 
-    const existingUser = registeredUsers.find(
-      (user) =>
-        user.name.toLowerCase() === cleanName.toLowerCase() &&
-        user.instituteCode.toLowerCase() ===
-          cleanInstituteCode.toLowerCase()
-    );
-
-    // --------------------------------
-    // Backward compatibility:
-    // If an older user already has
-    // username + instituteCode saved,
-    // allow them to continue.
-    // --------------------------------
-    const savedName = localStorage.getItem("username");
-    const savedInstituteCode =
-      localStorage.getItem("instituteCode");
-
-    const isExistingSavedUser =
-      savedName?.toLowerCase() === cleanName.toLowerCase() &&
-      savedInstituteCode?.toLowerCase() ===
-        cleanInstituteCode.toLowerCase();
-
-    if (!existingUser && !isExistingSavedUser) {
-      alert(
-        "No account found with these details. Please use Register now to create your account."
-      );
+    if (
+      cleanName.toLowerCase() !== masterName?.toLowerCase() ||
+      cleanInstituteCode.toLowerCase() !==
+        masterInstituteCode?.toLowerCase()
+    ) {
+      alert("Invalid login details.");
       return;
     }
 
     localStorage.setItem("username", cleanName);
-    localStorage.setItem(
-      "instituteCode",
-      cleanInstituteCode
-    );
+    localStorage.setItem("instituteCode", cleanInstituteCode);
 
-    // Existing users go directly to dashboard.
     router.push("/dashboard");
-  };
-
-  // -----------------------------
-  // REGISTER
-  // -----------------------------
-  const handleRegister = () => {
-    const cleanName = name.trim();
-    const cleanInstituteCode = instituteCode.trim();
-
-    if (!cleanInstituteCode) {
-      alert("Please enter your institute code.");
-      return;
-    }
-
-    if (!cleanName) {
-      alert("Please enter your name.");
-      return;
-    }
-
-    const registeredUsers = getRegisteredUsers();
-
-    const alreadyRegistered = registeredUsers.some(
-      (user) =>
-        user.instituteCode.toLowerCase() ===
-        cleanInstituteCode.toLowerCase()
-    );
-
-    if (alreadyRegistered) {
-      alert(
-        "An account with this institute code already exists. Please sign in."
-      );
-      return;
-    }
-
-    const newUser: RegisteredUser = {
-      name: cleanName,
-      instituteCode: cleanInstituteCode,
-    };
-
-    localStorage.setItem(
-      "registeredUsers",
-      JSON.stringify([
-        ...registeredUsers,
-        newUser,
-      ])
-    );
-
-    localStorage.setItem("username", cleanName);
-    localStorage.setItem(
-      "instituteCode",
-      cleanInstituteCode
-    );
-
-    // New users must select their subscription.
-    router.push("/subscription");
   };
 
   return (
@@ -143,9 +49,7 @@ export default function LoginPage() {
 
         {/* LEFT BRAND PANEL */}
         <section className="bg-[#7a233b] text-white px-14 py-14 flex flex-col justify-between">
-
           <div>
-            {/* Logo */}
             <div className="w-[68px] h-[68px] rounded-[9px] bg-white flex items-center justify-center overflow-hidden mb-12">
               <img
                 src="/assets/logo.png"
@@ -154,23 +58,19 @@ export default function LoginPage() {
               />
             </div>
 
-            {/* Heading */}
             <h1
               className="text-[42px] leading-tight font-semibold"
               style={{
-                fontFamily:
-                  "Source Serif 4, Georgia, serif",
+                fontFamily: "Source Serif 4, Georgia, serif",
               }}
             >
               Test Generator
             </h1>
 
-            {/* Description */}
             <p
               className="mt-5 max-w-[470px] text-[19px] leading-[1.55] text-white"
               style={{
-                fontFamily:
-                  "Source Serif 4, Georgia, serif",
+                fontFamily: "Source Serif 4, Georgia, serif",
               }}
             >
               Build board-pattern papers from your
@@ -180,12 +80,10 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {/* Footer */}
           <p
             className="text-[14px] text-white/90"
             style={{
-              fontFamily:
-                "Source Serif 4, Georgia, serif",
+              fontFamily: "Source Serif 4, Georgia, serif",
             }}
           >
             Paper Tree Educational Studio
@@ -199,8 +97,7 @@ export default function LoginPage() {
             <h2
               className="text-[42px] leading-tight font-semibold text-[#2f261f]"
               style={{
-                fontFamily:
-                  "Source Serif 4, Georgia, serif",
+                fontFamily: "Source Serif 4, Georgia, serif",
               }}
             >
               Sign in
@@ -209,8 +106,7 @@ export default function LoginPage() {
             <p
               className="mt-2 text-[14px] text-[#6f6257]"
               style={{
-                fontFamily:
-                  "Source Serif 4, Georgia, serif",
+                fontFamily: "Source Serif 4, Georgia, serif",
               }}
             >
               Use your institute details to access Test
@@ -272,20 +168,6 @@ export default function LoginPage() {
               Continue
             </button>
 
-            {/* Register */}
-            <div className="mt-5 text-center">
-              <p className="text-[13px] text-[#6f6257]">
-                New user?
-              </p>
-
-              <button
-                onClick={handleRegister}
-                className="mt-2 text-[14px] font-semibold text-[#7a233b] underline underline-offset-4 transition hover:text-[#5d182d]"
-              >
-                Register now
-              </button>
-            </div>
-
             <p
               className="mt-7 text-[12px] leading-5 text-[#6f6257]"
               style={{
@@ -293,14 +175,12 @@ export default function LoginPage() {
                   "Source Serif 4, Georgia, serif",
               }}
             >
-              Existing users will be taken directly to
-              their dashboard. New users will select their
-              subscription after registration.
+              This application uses a master institute
+              account. Registration is disabled.
             </p>
 
           </div>
         </section>
-
       </div>
     </main>
   );

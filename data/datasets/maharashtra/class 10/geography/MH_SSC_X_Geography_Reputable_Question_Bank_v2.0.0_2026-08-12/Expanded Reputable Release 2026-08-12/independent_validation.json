@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "checks_passed": 23,
+  "checks_total": 23,
+  "checks": {
+    "complete_record_count_1268": true,
+    "source_class_counts": true,
+    "five_pyq_year_counts": true,
+    "unique_ids": true,
+    "all_nine_chapters": true,
+    "every_chapter_above_100": true,
+    "required_generator_tags": true,
+    "valid_difficulties": true,
+    "authored_answers": true,
+    "authored_disclosure": true,
+    "twelve_authored_formats_per_chapter": true,
+    "official_never_pyq": true,
+    "pyq_provenance": true,
+    "figure_references_resolve": true,
+    "source_pdf_references_resolve": true,
+    "official_pages_valid": true,
+    "pyq_pages_valid": true,
+    "no_exact_authored_duplicates": true,
+    "no_empty_or_fragmentary_questions": true,
+    "separate_json_layers": true,
+    "zip_crc": true,
+    "zip_contains_complete_json": true,
+    "zip_contains_all_six_source_pdfs": true
+  },
+  "counts": {
+    "complete": 1268,
+    "official_practice": 262,
+    "verified_pyq": 142,
+    "authored_with_answers": 864
+  },
+  "chapter_minimum": 114,
+  "pyq_year_counts": {
+    "2019": 30,
+    "2022": 29,
+    "2023": 27,
+    "2024": 27,
+    "2025": 29
+  },
+  "zip_bytes": 19199348,
+  "zip_sha256_before_embedding_validation_report": "ad0727d14d455e7f5f93671ea935a6d3e43694c2de1502ee058befa655193293"
+}

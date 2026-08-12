@@ -34,6 +34,20 @@ interface Question {
     text: string;
   }[];
 
+  assets?: {
+    id?: string;
+    path?: string;
+    file?: string;
+    url?: string;
+    src?: string;
+    role?: string;
+    alt?: string;
+    alt_text?: string;
+  }[];
+
+  figure_required?: boolean;
+  figure_count?: number;
+
   orQuestions?: Question[];
 
   answer?: {
@@ -42,7 +56,6 @@ interface Question {
     explanation?: string;
   };
 }
-
 interface PaperData {
   schoolName: string;
   examName: string;
@@ -140,8 +153,78 @@ export default function PreviewPage() {
       setPaper(JSON.parse(data));
     }
   }, []);
+function getQuestionImages(question: Question) {
+  if (!question.assets || !Array.isArray(question.assets)) {
+    return [];
+  }
 
-  const downloadPDF = () => {
+  return question.assets.filter((asset) => {
+    const imagePath =
+      asset.url ||
+      asset.src ||
+      asset.path ||
+      asset.file;
+
+    if (!imagePath) {
+      return false;
+    }
+
+    /*
+     * Do NOT put source-page screenshots into the generated paper
+     * unless the dataset explicitly says the figure is required.
+     *
+     * Real question figures are kept.
+     */
+    if (
+      asset.role === "source_page" &&
+      !question.figure_required
+    ) {
+      return false;
+    }
+
+    return true;
+  });
+}
+async function imageToDataURL(
+  src: string
+): Promise<string | null> {
+  try {
+    const response = await fetch(src);
+
+    if (!response.ok) {
+      throw new Error(
+        `Image request failed: ${response.status}`
+      );
+    }
+
+    const blob = await response.blob();
+
+    return await new Promise((resolve) => {
+      const reader = new FileReader();
+
+      reader.onloadend = () => {
+        resolve(
+          typeof reader.result === "string"
+            ? reader.result
+            : null
+        );
+      };
+
+      reader.onerror = () => resolve(null);
+
+      reader.readAsDataURL(blob);
+    });
+  } catch (error) {
+    console.error(
+      "PDF IMAGE LOAD FAILED:",
+      src,
+      error
+    );
+
+    return null;
+  }
+}
+  const downloadPDF = async () => {
     if (!paper) return;
 
     const pdf = new jsPDF();
@@ -205,8 +288,7 @@ pdf.text(
 pdf.line(left,65,190-left,65);
 
     let y = 75;
-
-    paper.questions.forEach((q, index) => {
+for (const [index, q] of paper.questions.entries())  {
     pdf.text(`${index + 1}. ${q.stem}`, left, y);
      y +=
 template.spacing === "compact"
@@ -218,14 +300,46 @@ template.spacing === "compact"
    pdf.text(`${option.id}. ${option.text}`, left + 10, y);
         y += 7;
       });
+const images = getQuestionImages(q);
 
+for (const asset of images) {
+  const imagePath =
+    asset.url ||
+    asset.src ||
+    asset.path ||
+    asset.file ||
+    "";
+
+  const imageData =
+    await imageToDataURL(imagePath);
+
+  if (!imageData) continue;
+
+  if (y > 220) {
+    pdf.addPage();
+    y = 20;
+  }
+
+  pdf.addImage(
+    imageData,
+    "PNG",
+    left,
+    y,
+    150,
+    80,
+    undefined,
+    "FAST"
+  );
+
+  y += 85;
+}
       y += 5;
 
       if (y > 270) {
         pdf.addPage();
         y = 20;
       }
-    });
+    };
 
     pdf.save(`${paper.title}.pdf`);
   };
@@ -648,7 +762,50 @@ const downloadDOCX = async () => {
               </p>
             ))}
           </div>
+{/* Question Figure */}
+{getQuestionImages(q).length > 0 && (
+  <div className="mt-5 space-y-4">
+    {getQuestionImages(q).map((asset, imageIndex) => {
+      const imagePath =
+        asset.url ||
+        asset.src ||
+        asset.path ||
+        asset.file ||
+        "";
 
+      return (
+        <figure
+          key={`${q.id}-figure-${imageIndex}`}
+          className="flex flex-col items-center"
+        >
+          <img
+            src={imagePath}
+            alt={
+              asset.alt ||
+              asset.alt_text ||
+              `Figure for question ${index + 1}`
+            }
+            className="max-w-full max-h-[420px] object-contain rounded border border-gray-200"
+            onError={(e) => {
+              console.error(
+                "PREVIEW IMAGE FAILED:",
+                imagePath
+              );
+
+              e.currentTarget.style.display = "none";
+            }}
+          />
+
+          {(asset.alt || asset.alt_text) && (
+            <figcaption className="mt-2 text-sm text-gray-500 text-center">
+              {asset.alt || asset.alt_text}
+            </figcaption>
+          )}
+        </figure>
+      );
+    })}
+  </div>
+)}
           {q.orQuestions?.length ? (
             <div className="mt-6 ml-8 border-l-4 border-orange-500 pl-5">
               {q.orQuestions.map((orQ, i) => (
@@ -664,6 +821,33 @@ const downloadDOCX = async () => {
                       </p>
                     ))}
                   </div>
+                  {getQuestionImages(orQ).length > 0 && (
+  <div className="mt-4 space-y-3">
+    {getQuestionImages(orQ).map(
+      (asset, imageIndex) => {
+        const imagePath =
+          asset.url ||
+          asset.src ||
+          asset.path ||
+          asset.file ||
+          "";
+
+        return (
+          <img
+            key={`${orQ.id}-figure-${imageIndex}`}
+            src={imagePath}
+            alt={
+              asset.alt ||
+              asset.alt_text ||
+              "OR question figure"
+            }
+            className="max-w-full max-h-[400px] object-contain mx-auto rounded border border-gray-200"
+          />
+        );
+      }
+    )}
+  </div>
+)}
                 </div>
               ))}
             </div>

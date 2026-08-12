@@ -1,0 +1,342 @@
+{
+  "release_id": "MH-SSC-X-GEOGRAPHY-REPUTABLE-v2.0.0",
+  "created_on": "2026-08-12",
+  "files": 68,
+  "items": [
+    {
+      "file": "content_validation.json",
+      "bytes": 3026,
+      "sha256": "ee831222be92ca600680d260a29e7ea331fe8cea01dfd2c680cf2153654121f6"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_01.png",
+      "bytes": 192685,
+      "sha256": "6caae481e0845290e02019d4a303905bea3452bd6a21b2fe9fe792dc38dd2b11"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_02.png",
+      "bytes": 174290,
+      "sha256": "51f6d3b0ba8b6c66a0c7fb9a86594dd7fe366e5289325ad15fbeaa87bd9819fc"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_03.png",
+      "bytes": 191343,
+      "sha256": "26258308169a9d437d7b8f3c90c3a1dc7bcdf8c67840554429bedf4dd907f96d"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_04.png",
+      "bytes": 139845,
+      "sha256": "5e0fbf97337c9d905f08b8e74b18a1c176ef9eaa17e63d4a007ef5400a981868"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_05.png",
+      "bytes": 138637,
+      "sha256": "afc56061f629150d91c020e5d6e132c24600597c8c2f91c8d50bfef8ead19df5"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_06.png",
+      "bytes": 106926,
+      "sha256": "137f74af5c8954ac9618e830e60587a620439baf1e6d3002712a4348e6bc60ea"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_07.png",
+      "bytes": 126191,
+      "sha256": "f778b0efe1fcac241b5882b4a6f909131a26441b641586458a6237542f3e5c1a"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_08.png",
+      "bytes": 151805,
+      "sha256": "4719c8822ce2f9cd9fc6572f2cd8df04b11832e397d456d4218de637850a276e"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_09.png",
+      "bytes": 200998,
+      "sha256": "4f5a3d471c5de6ccf2bc881e1cdbd32c1aaf7bee93da3d8b9a5dd1d1c3aa17ed"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_10.png",
+      "bytes": 266342,
+      "sha256": "9a77c1bf751b1ce38b20f9a002513bcf6e1a6d19232697172443e2d56344ef07"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_11.png",
+      "bytes": 226246,
+      "sha256": "6cb5b5232563e4b88a19fcff652ab53025577ce7867b0e908efbefc04852dfb5"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_12.png",
+      "bytes": 168891,
+      "sha256": "6760c242056f99699a0cd4bab8fa5cab52a8d8f4ad91c362ffbeca4a9656c60a"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_13.png",
+      "bytes": 564959,
+      "sha256": "9c30b1ecb2704b5e5ec804f1de438506dfcfb7f711e13d074b81b9fa315dc711"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_14.png",
+      "bytes": 417302,
+      "sha256": "00c5eec008be67185f54c74ba634448636f9bfda4b992597ebf38a07f5c7cadd"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_15.png",
+      "bytes": 652913,
+      "sha256": "5b2b06392ae3e46fdafc0b2a08e3a8246e5f8c49bd9eec24d7eeada81c28d4de"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_16.png",
+      "bytes": 480105,
+      "sha256": "3c12892fd506dbcbb94ad606e5d8b6fdce65a44da24a19d03deea96ed17962eb"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_17.png",
+      "bytes": 194071,
+      "sha256": "de27ec2b194aac54ed6eb91b88b38df263bc5f2a0177be88c214c84fa6112ff4"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_18.png",
+      "bytes": 234733,
+      "sha256": "b370069d3baf371cfb711bd0ca383dce8f3838948c0d6e90d5698c161e6cf424"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_19.png",
+      "bytes": 236971,
+      "sha256": "1767573be63a83628fc37853e1d4a584beaae718f02262470f9e7ab3c4998a90"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_20.png",
+      "bytes": 257133,
+      "sha256": "d01c6b597aace61630bd98d5fafe249867995ba6f764eb3fb8aa6e4fd6d82dbe"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_21.png",
+      "bytes": 112282,
+      "sha256": "2cdb18206943d2788b52fae9e00ba33a895ff8562dae486ddb084dc367439f75"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_22.png",
+      "bytes": 112467,
+      "sha256": "e4d70aa037e8d3b1bbe1eb357910040d245ffd5218ceb47d7662d4acd36e8375"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_23.png",
+      "bytes": 123896,
+      "sha256": "ce6c4be0d3f7f76c5b938f0cf89ff1832d13bc7afb600b34b9fc4418ce473de5"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_24.png",
+      "bytes": 160328,
+      "sha256": "ac093ed613b54fcae5983bc573271668f56c412acc32fcf5054b4801113d54c9"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_25.png",
+      "bytes": 116085,
+      "sha256": "c39349e9a38e325c23e28564c448cd4ff325680e7e128eb26fde08a13f1e2454"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_26.png",
+      "bytes": 281892,
+      "sha256": "aa4c40c5d153c66d010908ba21c55fee5b3fbe35106aa1cff27aa9b2eb55d99c"
+    },
+    {
+      "file": "Figures/Official/MSCERT_2023_page_27.png",
+      "bytes": 57624,
+      "sha256": "9ebaff367e38beae5a9b9eafa00c65702d8a47e07330931ac01db79f54848691"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2019_page_01.png",
+      "bytes": 422269,
+      "sha256": "c9a026676303c17080394cbcf2e03f154382c1683ceef01d5ca1c1b0943b5ddc"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2019_page_02.png",
+      "bytes": 277018,
+      "sha256": "6efb371d0267906c8bf04436d0edde37d107047a47fadef67120971dce9bd537"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2019_page_03.png",
+      "bytes": 347604,
+      "sha256": "04fffdab698ac9da759bb01e00b25cf8323d0cffe0bf08a2968133be87df6a38"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2019_page_04.png",
+      "bytes": 518884,
+      "sha256": "a4a1ed19197bd427dfce7233330539e7fe1ab3f7d77e75c81a8bb590cdd91dc3"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2019_page_05.png",
+      "bytes": 350182,
+      "sha256": "7ef9eea771ecdb2fb8a2c0d3a7a85a72edad716808806f5bf9f4ca091c9232dd"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2019_page_06.png",
+      "bytes": 314219,
+      "sha256": "06d9403fc6a79c811a2ed8f37004da0dea21e65e2464591d55f94f2aea1b8de3"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2019_page_07.png",
+      "bytes": 230450,
+      "sha256": "7b7cca11f1980329387a9afc728df83f8935f0125225d41b5339752a554254c1"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_page_01.png",
+      "bytes": 298107,
+      "sha256": "af6003008e3f189036665d3b7a7187ec4863e0241ebaa6ed76aee35c7443c32e"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_page_02.png",
+      "bytes": 400191,
+      "sha256": "ae6d3d1fcb5447a1b90c400ed1781daffd8e22d3cd178db8a46ecd4adcc3ad51"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_page_03.png",
+      "bytes": 176511,
+      "sha256": "28ccaed3cb0bd720149f8873646181f6fd6144da01be5965bd6f4df69866a11a"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_page_04.png",
+      "bytes": 139044,
+      "sha256": "16e0646c6c876621fbe800271dbddf8c0fc56ab234131cde540a9405073a4475"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2023_page_01.png",
+      "bytes": 271012,
+      "sha256": "5acb111ee0219229e11986b9b85aa1346e7e05b6ccb2a51e30d7ddf5559b34a7"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2023_page_02.png",
+      "bytes": 322817,
+      "sha256": "2597060e0a11de73dacd24eda8fd7ad0dbab3e8a76cff23409a0e3afd9a7cfeb"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2023_page_03.png",
+      "bytes": 452417,
+      "sha256": "a4723d3164490aa7b2bb7d5c848be1e6d9bd1883e4c6bad22ae465c20eba540c"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2023_page_04.png",
+      "bytes": 92600,
+      "sha256": "44fb6fcb9eefe5f1905b2b7d89821b1c0046f8b47ece6afad96efdb64c4f9426"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_page_01.png",
+      "bytes": 270910,
+      "sha256": "a7bf21a623c0a613867756a9b7dd3b1b0683fb2b0e2af6af95cc91adf3d13386"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_page_02.png",
+      "bytes": 485574,
+      "sha256": "6d55da37a050812fefb227caf05fe60dda212e6a3dfa4da37312a392799054d4"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_page_03.png",
+      "bytes": 260958,
+      "sha256": "098f5b6aa4d01391d712bd3c0f4d4120064a7d856297fa1ecbbddd3612dda2c4"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_page_04.png",
+      "bytes": 64048,
+      "sha256": "de99cc18321fe08b42b6963f9af24330848b338af6e7ce9f636ba09372fac1fb"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_page_01.png",
+      "bytes": 316158,
+      "sha256": "bcec269d9b133a193ddda6c5b4925f92898f705a0bafbcd2ff4c11594784a5cd"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_page_02.png",
+      "bytes": 239934,
+      "sha256": "c78d9f08a3b5188259445eb46e13d67109333211dfbaf13f05611ceb5fe7b5c4"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_page_03.png",
+      "bytes": 175329,
+      "sha256": "2ba66fb832f5c11cf515180434c729a41822e4d64954cf277d797f5d203291c1"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_page_04.png",
+      "bytes": 307782,
+      "sha256": "e9bd4c8dcc1da389aaaf1f0565520882ab23b51cdc7af49962af8b8819e276b5"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_page_05.png",
+      "bytes": 459461,
+      "sha256": "32aa9ee576cc9498cee3f0d13ab6a44a257ed25f085d06ed123ad420c63aca5a"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_page_06.png",
+      "bytes": 324034,
+      "sha256": "8a50b2b482b271617b92ab4bc50f552e409c04a03d6fea1209fee50c9cdf8de7"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_page_07.png",
+      "bytes": 270614,
+      "sha256": "d05acbd4a34996074cc22e83d4166dca2514c99901eb3e3fd862df3d48d17a28"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_page_08.png",
+      "bytes": 274276,
+      "sha256": "bd1eb475b8775a76427e0dfe6c4c0f7310b910326d77b3bcf50c647d2a40bf1f"
+    },
+    {
+      "file": "independent_validation.json",
+      "bytes": 1353,
+      "sha256": "bf6c7bbe16cf1c056e0522c7b9e65dcc08a96a5fd1d7380c34871af5cf570fd5"
+    },
+    {
+      "file": "MH_SSC_X_Geography_Board_Aligned_With_Model_Answers_v2.0.0.json",
+      "bytes": 2169848,
+      "sha256": "bafade604905b75fa62b72e4ba8be2e6688d1879d38d6319e47c04eaec72ee1d"
+    },
+    {
+      "file": "MH_SSC_X_Geography_Complete_Reputable_Bank_v2.0.0.json",
+      "bytes": 3197089,
+      "sha256": "4f1829afb00ccc9e6b944c729aed0f14d57b83c97b420d6b068d898974e02fb0"
+    },
+    {
+      "file": "MH_SSC_X_Geography_Official_Practice_Bank_v2.0.0.json",
+      "bytes": 661042,
+      "sha256": "e812201308d5b79cb2dfdf30c5dceed4d01ccbfc5c3c30ffb8f580af81127fe7"
+    },
+    {
+      "file": "MH_SSC_X_Geography_Verified_PYQ_Bank_2019-2025_v2.0.0.json",
+      "bytes": 373259,
+      "sha256": "ccf17e5d82bfa17686b236f58ccd538131151595022d04f82a171242d33127a1"
+    },
+    {
+      "file": "README.md",
+      "bytes": 1193,
+      "sha256": "978d26b5cb3fc9e600e0038f00eae89cd3d17a21ab4b575bc6614cc3e9cd2cb1"
+    },
+    {
+      "file": "Sources/Official/MSCERT_Question_Bank_2023_Geography_English.pdf",
+      "bytes": 3810474,
+      "sha256": "c313b324965b007b73ab9095849f9f6bb60f7ebb0603cd919ea33b0b3612d8ce"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_Geography_March_2019_N-660_English.pdf",
+      "bytes": 221690,
+      "sha256": "7038d23797eb352ce4370ec152a11f2c830c90325569aaf4d3d509a6ac37a444"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_Geography_March_2022_N-760_English.pdf",
+      "bytes": 490288,
+      "sha256": "2c4b4a752a08292fb301e079195bac721dad2a44084b4929b9b16a94b6c0cfae"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_Geography_March_2023_N-964_English.pdf",
+      "bytes": 1274125,
+      "sha256": "7a5f7c882d9926c70bee4ba5bc45eff9aee597a191209e36ec0346909b757a4c"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_Geography_March_2024_N-669_English.pdf",
+      "bytes": 678574,
+      "sha256": "3e597985f002f54401dbd29b35d76124a0145efd88f978eaf2cd7f7d0bc87943"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_Geography_March_2025_N-869_English.pdf",
+      "bytes": 197861,
+      "sha256": "7c677496972aae46e980d58bb725407f1f96cd1de1cf5734541029f2779f3b20"
+    }
+  ]
+}

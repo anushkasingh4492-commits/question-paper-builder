@@ -29,23 +29,6 @@ export default function QuestionCard({ question }: Props) {
     opacity: isDragging ? 0.5 : 1,
   };
 
-  const assets = Array.isArray(question.assets)
-    ? question.assets.filter((asset) => asset?.path)
-    : [];
-console.log("========== BUILDER IMAGE DEBUG ==========");
-console.log("QUESTION ID:", question.id);
-console.log("RAW QUESTION ASSETS:", question.assets);
-console.log("FILTERED ASSETS:", assets);
-
-assets.forEach((asset, index) => {
-  console.log(`ASSET ${index}:`, asset);
-});
-console.log("=========================================");
-  console.log("BUILDER FINAL ASSET:", {
-    id: question.id,
-    assets,
-  });
-
   return (
     <article
       ref={setNodeRef}
@@ -66,51 +49,6 @@ console.log("=========================================");
           </p>
         </div>
       </div>
-
-      {/* Question images */}
-      {assets.length > 0 && (
-        <div className="mt-4 space-y-3">
-          {assets.map((asset, index) => {
-            let imagePath = asset.path;
-
-            // If loader already gives /assets/... keep it.
-            // Otherwise convert the dataset path to a public path.
-            if (!imagePath.startsWith("/")) {
-              imagePath = `/assets/${imagePath
-                .replace(/^Images\/PNG\//i, "")
-                .replace(/\\/g, "/")}`;
-            }
-
-            return (
-              <div
-                key={`${question.id}-asset-${index}`}
-                className="border border-gray-200 rounded-lg p-2 bg-gray-50"
-              >
-                <img
-                  src={imagePath}
-                  alt={`Question figure ${index + 1}`}
-                  className="max-w-full h-auto max-h-64 object-contain mx-auto rounded"
-                  onError={(e) => {
-                    console.error("BUILDER IMAGE FAILED:", {
-                      questionId: question.id,
-                      originalPath: asset.path,
-                      attemptedPath: imagePath,
-                    });
-
-                    e.currentTarget.style.display = "none";
-                  }}
-                  onLoad={() => {
-                    console.log("BUILDER IMAGE LOADED:", {
-                      questionId: question.id,
-                      imagePath,
-                    });
-                  }}
-                />
-              </div>
-            );
-          })}
-        </div>
-      )}
 
       {/* Question information */}
       <div className="mt-4 space-y-2">

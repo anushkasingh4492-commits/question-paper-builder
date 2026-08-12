@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "validated_on": "2026-08-12",
+  "validation_method": "Independent validator separate from the PYQ extractor and release builder",
+  "release_id": "MH-SSC-X-MATH-COMPLETE-WITH-VERIFIED-PYQ-v2.1.0",
+  "checks_run": 4043,
+  "checks_failed": 0,
+  "failures": [],
+  "summary": {
+    "combined_records": 3520,
+    "original_records_preserved": 3315,
+    "verified_pyq_records": 205,
+    "pyq_year_counts": {
+      "2020": 54,
+      "2022": 48,
+      "2023": 50,
+      "2024": 53
+    },
+    "paper_counts": {
+      "M1": 108,
+      "M2": 97
+    },
+    "slot_counts": {
+      "1A": 32,
+      "1B": 31,
+      "2A": 24,
+      "2B": 40,
+      "3A": 16,
+      "3B": 32,
+      "4": 18,
+      "5": 12
+    },
+    "marks_counts": {
+      "1": 63,
+      "2": 64,
+      "3": 60,
+      "4": 18
+    },
+    "difficulty_counts": {
+      "Challenging": 30,
+      "Easy": 32,
+      "Hard": 48,
+      "Medium": 95
+    },
+    "source_pdfs": 8,
+    "source_transcriptions": 8,
+    "pyq_figure_assets": 52
+  }
+}

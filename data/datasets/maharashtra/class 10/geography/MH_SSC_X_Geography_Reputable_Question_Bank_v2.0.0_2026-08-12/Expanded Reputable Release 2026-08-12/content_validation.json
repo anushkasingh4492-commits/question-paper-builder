@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "checks": {
+    "minimum_1200_records": true,
+    "all_nine_chapters_present": true,
+    "every_chapter_at_least_96_records": true,
+    "unique_ids": true,
+    "source_layers_separated": true,
+    "five_verified_pyq_years": true,
+    "authored_answers_and_schemes": true,
+    "twelve_authored_formats_per_chapter": true,
+    "all_figure_references_resolve": true
+  },
+  "summary": {
+    "records": 1268,
+    "official_practice_records": 262,
+    "verified_pyq_records": 142,
+    "authored_board_aligned_records": 864,
+    "records_with_model_answers": 864,
+    "chapter_counts": [
+      {
+        "chapter_no": 1,
+        "chapter_title": "Field Visit",
+        "records": 114
+      },
+      {
+        "chapter_no": 2,
+        "chapter_title": "Location and Extent",
+        "records": 184
+      },
+      {
+        "chapter_no": 3,
+        "chapter_title": "Physiography and Drainage",
+        "records": 175
+      },
+      {
+        "chapter_no": 4,
+        "chapter_title": "Climate",
+        "records": 131
+      },
+      {
+        "chapter_no": 5,
+        "chapter_title": "Natural Vegetation and Wildlife",
+        "records": 137
+      },
+      {
+        "chapter_no": 6,
+        "chapter_title": "Population",
+        "records": 134
+      },
+      {
+        "chapter_no": 7,
+        "chapter_title": "Human Settlements",
+        "records": 121
+      },
+      {
+        "chapter_no": 8,
+        "chapter_title": "Economy and Occupations",
+        "records": 131
+      },
+      {
+        "chapter_no": 9,
+        "chapter_title": "Tourism, Transport and Communication",
+        "records": 141
+      }
+    ],
+    "pyq_year_counts": {
+      "2019": 30,
+      "2022": 29,
+      "2023": 27,
+      "2024": 27,
+      "2025": 29
+    },
+    "question_type_counts": {
+      "Activity / Classification": 8,
+      "Application-Based Question": 72,
+      "Classification Activity": 1,
+      "Correlation Chain": 3,
+      "Data Interpretation": 72,
+      "Distinguish / Compare": 72,
+      "Distinguish Between": 16,
+      "Give Geographical Reasons": 127,
+      "Graph / Statistical Activity": 22,
+      "Identify the Correct Group": 3,
+      "Long Answer": 121,
+      "MCQ": 117,
+      "Map / Spatial Activity": 72,
+      "Map Marking": 60,
+      "Map Observation": 10,
+      "Match the Following": 3,
+      "Name the Following": 3,
+      "Odd One Out": 7,
+      "Odd One Out / Match": 20,
+      "One-Sentence Answer": 99,
+      "Short Answer": 72,
+      "Short Answer / True-False": 21,
+      "Short Note": 22,
+      "Source-Style Activity": 72,
+      "True/False": 29,
+      "True/False with Reasons": 72,
+      "Very Short Answer": 72
+    },
+    "difficulty_counts": {
+      "Challenging": 206,
+      "Easy": 425,
+      "Hard": 366,
+      "Medium": 271
+    },
+    "marks_counts": {
+      "1": 425,
+      "2": 271,
+      "3": 273,
+      "4": 277,
+      "6": 22
+    }
+  }
+}

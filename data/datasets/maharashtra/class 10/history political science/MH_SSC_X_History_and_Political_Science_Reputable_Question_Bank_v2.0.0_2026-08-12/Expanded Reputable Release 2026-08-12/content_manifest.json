@@ -1,0 +1,477 @@
+{
+  "release_id": "MH-SSC-X-HPS-REPUTABLE-v2.0.0",
+  "created_on": "2026-08-12",
+  "files": 95,
+  "items": [
+    {
+      "file": "content_validation.json",
+      "bytes": 4171,
+      "sha256": "7dec9b21cf93f50dc35d9c516ec35ecfe0f5c53aab37acd0b50d1323a7979cda"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_02.png",
+      "bytes": 241360,
+      "sha256": "02f362596377adf4532ba09d360b2740b547c67dc30de8494b3548fe0611d76a"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_03.png",
+      "bytes": 114152,
+      "sha256": "f371265a0086096b7230602f33d4f149d4b9ba06bd0e946aeb8beb855f15af42"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_04.png",
+      "bytes": 262637,
+      "sha256": "7a88ec65cc15fcdf74ff7cf66e080c93786d6c2a631e122c7b3f4bbab36033fc"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_05.png",
+      "bytes": 203506,
+      "sha256": "9a4adde74c172276357dfe53fcc6d4e2c9f13d5d8e01a5f92a56230f4e0179be"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_06.png",
+      "bytes": 155459,
+      "sha256": "ccddcd3a2f46fe4d23bef6899c88774f8ad5329db72c314c492e2dd2ab82a5cc"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_07.png",
+      "bytes": 107525,
+      "sha256": "dd150aee57851c456f3cc2529157a346ca60025339034fd900d926d767d06975"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_08.png",
+      "bytes": 314493,
+      "sha256": "515c268a4f56e92b0616c1d14ebfe0c043935f5ddaf53daa1b6d14fbb6deb899"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_09.png",
+      "bytes": 243835,
+      "sha256": "db38391d44ea18ec17771be9d8e256eccf81ab0561a8b2558c82e4151902064f"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_10.png",
+      "bytes": 84604,
+      "sha256": "c7c6d14373e5495111971689e2660c8ed5d30e3df18c31267a3eb33a34978a55"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_11.png",
+      "bytes": 241901,
+      "sha256": "4be27db25ecd92a1889fa466fe121d0903db72c9c0345f0312e7b7eb6621fbaa"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_12.png",
+      "bytes": 294431,
+      "sha256": "e77b4173ac07874bf913628ab037493b9ad40b6b4629b9caec52eee1eb528cb8"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_13.png",
+      "bytes": 119491,
+      "sha256": "395b81d1693146ad485317517e2228b1d0eb2303299befcc872426cff8618f4e"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_14.png",
+      "bytes": 213643,
+      "sha256": "093677c37cd3fcf6ed717b8110b4b2ea27d65e0f00faa7b02b91e41688a0c0d3"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_15.png",
+      "bytes": 307287,
+      "sha256": "85fccb36a8ad7a00228f6e65a8a1c1bdaf1c97d9b786749c64d1958ac7f5310f"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_16.png",
+      "bytes": 207849,
+      "sha256": "de5fe85224aa6efd1bdc547acab2fa6ff81901dbfb4cd7be447d8513fcf04523"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_17.png",
+      "bytes": 275205,
+      "sha256": "91a9d97259b14264bf70fcd9043646857d7bad9e8572e943ba5602f712278545"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_18.png",
+      "bytes": 126183,
+      "sha256": "67040d2526d613a86b9a5c2198952e3a618023a1b662322922f5377c2a5dcd1c"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_19.png",
+      "bytes": 227020,
+      "sha256": "a576ea33f9113ba735b3cfdfd3ca94c433caf345f2d6d277d7100ed514b7bb46"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_20.png",
+      "bytes": 180289,
+      "sha256": "1cb2b6b5d86c140bb0e2c42a004d0ba6db68159e259d5be28d25b4e7a5136041"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_21.png",
+      "bytes": 90462,
+      "sha256": "224b7f0db673079a9ab40355c1d5fe4971831eb30bbf3ba0f50743d1ff27c9b9"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_22.png",
+      "bytes": 267281,
+      "sha256": "56e60fb36eae317f943853646e3cab1cb501395255cc1b9faa34fe15d421b226"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_23.png",
+      "bytes": 132474,
+      "sha256": "c79e968a2dd3b745a1a3b60af83082462a851a7757c1b9cf68e7e8aa65619270"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_24.png",
+      "bytes": 187648,
+      "sha256": "d6ae3fde541270eef3753de194c05eba597e3858d24c2e9212dbf9ba369c12e6"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_25.png",
+      "bytes": 114515,
+      "sha256": "9b4577c11115a9f8cb3ad5b55dda02785d5a51d005b21e3a80adc5866cbc491f"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_26.png",
+      "bytes": 143550,
+      "sha256": "810e0d2e04c7103d7965781075108a927debf80988ff91778d23a437aa4badac"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_27.png",
+      "bytes": 132341,
+      "sha256": "43ba2338ae1428310b3df384d872db107342b58e727a6ca5d7c52c35ec144b7b"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_28.png",
+      "bytes": 170580,
+      "sha256": "9c6d6cd624863beffe0040c9d699518585d08377ee5d1c4aebd3cb9f68908ccc"
+    },
+    {
+      "file": "Figures/Practice/MSCERT_HPS_QB2023_page_29.png",
+      "bytes": 185743,
+      "sha256": "3fda4cac229eadb0a693954008faa4f0f06021947f06f5e3206391e5f79cb41c"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_01.png",
+      "bytes": 1496487,
+      "sha256": "80367875e7106e6f7d61dada6efda5d5b103cd86bf3e02fa93f80f96dc6cee48"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_02.png",
+      "bytes": 1229181,
+      "sha256": "e4155cec8655bd6801868fc7066c6ff869341bf5a76b46c189bf962d7b2a8faf"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_03.png",
+      "bytes": 1211326,
+      "sha256": "5c52fadbd8263e6f6bb764d5b6a0b2fb4ece8d676420630f4629d9422dcb171d"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_04.png",
+      "bytes": 1127354,
+      "sha256": "be5017e5ea6da412541e336298f43b8826614cf4809c2e19e7953205dba6752d"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_05.png",
+      "bytes": 1112564,
+      "sha256": "c16d03c5e180843e3ccf73677bf8cbdd89cd79e32f0252b35c0afa72507cf28b"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_06.png",
+      "bytes": 1348431,
+      "sha256": "22174b58f11c9aa8efc9b51ec2d13044d3a82d310d574d5ad11f4b0f324e9639"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_07.png",
+      "bytes": 1444328,
+      "sha256": "b33e3a850da64d8c1440cb6527a78a159be8d3d8c1dba8acda3b3247778d6c89"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_08.png",
+      "bytes": 1080609,
+      "sha256": "ff1c9a361a8785d64cf5e8a575cbf51ebf531bfeb34a2feab8113ca8150a69ff"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_09.png",
+      "bytes": 1222760,
+      "sha256": "5576110edb595f37fb9ece7b767edb4658101d0f844d8d295e96052f1003b2eb"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_10.png",
+      "bytes": 1271483,
+      "sha256": "90f37f5c4e34e2f24593c0fc0a122bfb330e34c43f4b8d138ce93aacdec32a0e"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2020_N-452_page_11.png",
+      "bytes": 986364,
+      "sha256": "307db628f80fbf229879a893f9054708c054139d1fbb2780a0c2730a41f748e3"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_01.png",
+      "bytes": 847404,
+      "sha256": "818689d8bba17efc4be0c23723929d44d274820a5cd68305386611a3d8d56d9a"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_02.png",
+      "bytes": 519443,
+      "sha256": "3bb3fbbbe0196fb27ea4a780c5891167145c8f1a9eff8e267a76b8fb0aa6ff44"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_03.png",
+      "bytes": 677030,
+      "sha256": "4a236f0def8ab90f6e4037383bfffefb2f63430503a051b65ef7b9da9a026cdd"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_04.png",
+      "bytes": 586016,
+      "sha256": "95459e3c81bb25b8df76d4b079afbd2af8737ab81cfd86c898babc7548227491"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_05.png",
+      "bytes": 470580,
+      "sha256": "0d0a5d567b72c54a711a6203784faf057d5172f103075bb3d9089470b9ec97ed"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_06.png",
+      "bytes": 567161,
+      "sha256": "c91989e0f928597249be753ac0818f7268a9a3e550be412e2b9e2f1373f8a3c1"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_07.png",
+      "bytes": 801191,
+      "sha256": "1dc2d4823e342dfc643eb8bc1f81c12864664c6110106ea1ff03f4009c732ccd"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_08.png",
+      "bytes": 736286,
+      "sha256": "70944817a10991efa62561f9d446d242defb8e67860917c09b030536a7b6013f"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_09.png",
+      "bytes": 562669,
+      "sha256": "ac04e30d336d5711c29f8108d048b371d366832949e164530ad8435fe991a899"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_10.png",
+      "bytes": 462636,
+      "sha256": "5f3731caffe30769fbfc0f0698fad92f4e08437fb9ec3e7c6ca92d34a9ccfe81"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2022_N-752_page_11.png",
+      "bytes": 500360,
+      "sha256": "cf8ffae00fc34cbfe7ff9f4dd6d4209a5385075ded6218db082b5d4a65415d79"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2023_JULY_page_01.png",
+      "bytes": 291996,
+      "sha256": "3706db6bca4c7d623e92b19d0364d4d80d2ef5f65375be9e91d7f95bd00c2c87"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2023_JULY_page_02.png",
+      "bytes": 342452,
+      "sha256": "f74c8fd5f39d5ca89aafd1c310a3dbb2c56e8e82cdabd176c79a3a3cb9cb0c54"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2023_JULY_page_03.png",
+      "bytes": 226132,
+      "sha256": "f1bfbdb76688cdc7531d003c309af6a9a74dcf0007071754177e862a7cbb743c"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_N-661_page_01.png",
+      "bytes": 482734,
+      "sha256": "bcf2f7468a911fc652020fd2b7e0c22371f4e7745016be1c9f0f12fb56c852a0"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_N-661_page_02.png",
+      "bytes": 423305,
+      "sha256": "3aff67bdcae05599e8a748de8d364fc30dc0e905d91a33bf36368aa505cc5ccc"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_N-661_page_03.png",
+      "bytes": 335294,
+      "sha256": "eaf7037850f7a2aa6f3c4bfc4ebbbcf88083c0b9828867fe121343ed7ff35d29"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_N-661_page_04.png",
+      "bytes": 442528,
+      "sha256": "b9523907925b8a08abbd71c67e52b002948de97bafbdb35cd2969d7770f8d0bf"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_N-661_page_05.png",
+      "bytes": 592709,
+      "sha256": "bc95fd6acc6b80a81dce54c4b027c6afeae931222ce8c397bb5cd7dde92d7dfd"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_N-661_page_06.png",
+      "bytes": 463418,
+      "sha256": "3bc353e85fa3792c3af3a76e04be9574eea9c36a242893abfe167885e36f0417"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_N-661_page_07.png",
+      "bytes": 346986,
+      "sha256": "a510b08e6c18011655d79d4d39b79bbb0f8134d20c8cf6ba40e87e2c2c414d2f"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2024_N-661_page_08.png",
+      "bytes": 161788,
+      "sha256": "ee536b91f58101603ba053312d9cbf534367024daf0900c3ad71cd2bbc7ee9db"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_01.png",
+      "bytes": 408178,
+      "sha256": "16df723f9ffdcbe44481c310d0176315b83e4d141f9becfbc1ae09058ed708d1"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_02.png",
+      "bytes": 253843,
+      "sha256": "0e90bd01fab4d5b29cd698ce1ff9434159bfdb0b3c8979ff5b624932aa8006ba"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_03.png",
+      "bytes": 288073,
+      "sha256": "dd16bf8e46be70c2b682d2d1c4e0940e1b1f87eff8d2b61b4c9021494e0995d3"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_04.png",
+      "bytes": 269339,
+      "sha256": "97b9c33d826f946a47275bafb26420ef875c59456c43dde57d5e55b45c2b7d16"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_05.png",
+      "bytes": 235133,
+      "sha256": "6b86998062193ae9caf5c642636ad877a304babcb65d3f15a3a9245b4c9323e3"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_06.png",
+      "bytes": 282630,
+      "sha256": "105988f24b488fbfcbd09aa5690d409c01a7a66c7eed55966df18edf2c671d7b"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_07.png",
+      "bytes": 405280,
+      "sha256": "7c2a0117f1de2a027888e2c922833567b080c0476f1d624e9dfa099564c23ac2"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_08.png",
+      "bytes": 388396,
+      "sha256": "de84cbc0d6ee5a4ba2a4b5f7fe653f30bda892bae2b3e54d26c4e7b1778932ee"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_09.png",
+      "bytes": 263400,
+      "sha256": "d9a2acefb8c413e2c1e76204dac47cac28cffde28f7160b61f523ae5188d42a0"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_10.png",
+      "bytes": 405370,
+      "sha256": "6ae16481ddbc35c3b1dc7188871f037fba797ead6a1e62a0131862e70849cf53"
+    },
+    {
+      "file": "Figures/PYQ/PYQ_2025_N-861_page_11.png",
+      "bytes": 253344,
+      "sha256": "f309bcb38199f1b694f7285a2c928070509c2681d7b9837319ff517d30af3ad6"
+    },
+    {
+      "file": "independent_validation.json",
+      "bytes": 1100,
+      "sha256": "d3beea1bfccf29859729f6c65a46422d8352653be4e5ceca990cd805ce66a324"
+    },
+    {
+      "file": "MH_SSC_X_History_and_Political_Science_Board_Aligned_With_Model_Answers_v2.0.0.json",
+      "bytes": 2918059,
+      "sha256": "46cb84e6baf2561cd386e178bb0d961850c91397008e12cfe0b60be76da57bc5"
+    },
+    {
+      "file": "MH_SSC_X_History_and_Political_Science_Complete_Reputable_Bank_v2.0.0.json",
+      "bytes": 4007456,
+      "sha256": "3e06b20e1f4f134307b73033843d94997faadf74e63c1fac75520ae539ff590e"
+    },
+    {
+      "file": "MH_SSC_X_History_and_Political_Science_Official_Practice_Bank_v2.0.0.json",
+      "bytes": 594806,
+      "sha256": "a2b3ee49f6eac562c1ca587810b2e769dfd015cc8aca4ff436364ad6b88ada82"
+    },
+    {
+      "file": "MH_SSC_X_History_and_Political_Science_Verified_PYQ_Bank_2020-2025_v2.0.0.json",
+      "bytes": 505843,
+      "sha256": "c1d277f137aa899e2f332d5286ce65a57b2526fb2fb82ef4554c72323ee15e12"
+    },
+    {
+      "file": "README.md",
+      "bytes": 1235,
+      "sha256": "0b0b57bda7ec93c97222417607696f48833a9d036fc8182e7d54fc19607702a7"
+    },
+    {
+      "file": "Sources/Official/MSCERT_Question_Bank_2023_History_and_Political_Science_English.pdf",
+      "bytes": 1205823,
+      "sha256": "c8977d6a3fd7ac7c05f98a5503d0fefcec9f7c70422b55ff33208316fc371ff2"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_History_and_Political_Science_July_2023_English.pdf",
+      "bytes": 258897,
+      "sha256": "ec133091d1e0dadfecbb962b76aac883451c478c0486d499ebff438942467662"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_History_and_Political_Science_March_2020_N-452_English.pdf",
+      "bytes": 2974626,
+      "sha256": "db832e6a278818cc4400d3220d7a504f934f0028fcd5b57e95965eac52745356"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_History_and_Political_Science_March_2022_N-752_English.pdf",
+      "bytes": 2033628,
+      "sha256": "d021f0f024cdbbd004e548fe4206dc5f744aeaef62b568e698272e672b562b90"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_History_and_Political_Science_March_2024_N-661_English.pdf",
+      "bytes": 1263464,
+      "sha256": "42a51f6a4f9016ba80eba7486a3f5980a81293b395f6b032cebe41b40f65ef4a"
+    },
+    {
+      "file": "Sources/PYQ/MH_SSC_History_and_Political_Science_March_2025_N-861_English.pdf",
+      "bytes": 1419814,
+      "sha256": "aaf2b3312bee11eb9230b841827a9ef6f9bab628a6c954e0b61f4e054045c514"
+    },
+    {
+      "file": "Sources/PYQ/source_manifest.json",
+      "bytes": 1656,
+      "sha256": "3bf1f9acf38670f0d889c557b3038eb887e3d43cb3a3273849803b24b20d1615"
+    },
+    {
+      "file": "Sources/PYQ/Transcriptions/MH_SSC_History_and_Political_Science_2020_N-452_English_OCR.json",
+      "bytes": 115465,
+      "sha256": "96c15218d427a65532a9aa51a04a8b2bf4c2e1396cf1cec7eb34a8b23e41bd21"
+    },
+    {
+      "file": "Sources/PYQ/Transcriptions/MH_SSC_History_and_Political_Science_2020_N-452_English_OCR.txt",
+      "bytes": 5352,
+      "sha256": "dbc24fe1b7d272223ef74e22a1b3bc66c81d8e341c7313ee4e44dc6b96bdcb29"
+    },
+    {
+      "file": "Sources/PYQ/Transcriptions/MH_SSC_History_and_Political_Science_2022_N-752_English_OCR.json",
+      "bytes": 116091,
+      "sha256": "e63172d1d8ed414527f961d2778cf71f7b72ed064e3be8561b519e4c68f066cc"
+    },
+    {
+      "file": "Sources/PYQ/Transcriptions/MH_SSC_History_and_Political_Science_2022_N-752_English_OCR.txt",
+      "bytes": 5260,
+      "sha256": "1ba02a1f8d885590d5b2088d59f4c7588bfae3d9a8e2cf08399704e5373ce4f5"
+    },
+    {
+      "file": "Sources/PYQ/Transcriptions/MH_SSC_History_and_Political_Science_2024_N-661_English_OCR.json",
+      "bytes": 177226,
+      "sha256": "0f544a001d06a7df4e5b6ae9b17542dc85d46814a7710d8889647ea21b413232"
+    },
+    {
+      "file": "Sources/PYQ/Transcriptions/MH_SSC_History_and_Political_Science_2024_N-661_English_OCR.txt",
+      "bytes": 7251,
+      "sha256": "7af6bdbb22bf17eccac255a56f74307a1d112c9ddc2c79e1e6abb909f3ba4240"
+    },
+    {
+      "file": "Sources/PYQ/Transcriptions/MH_SSC_History_and_Political_Science_2025_N-861_English_OCR.json",
+      "bytes": 195219,
+      "sha256": "d492886ee4e7df0530c2c1713bb7d93e5ea69d08c7c7a6910c29b63d6e0016f3"
+    },
+    {
+      "file": "Sources/PYQ/Transcriptions/MH_SSC_History_and_Political_Science_2025_N-861_English_OCR.txt",
+      "bytes": 7193,
+      "sha256": "e2d166708a5ddf2753e682d525020bac81b38ee0a16c99c45b83959820e5c8f1"
+    }
+  ]
+}

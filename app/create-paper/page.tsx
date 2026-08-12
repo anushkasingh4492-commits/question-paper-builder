@@ -207,13 +207,15 @@ if (savedMarksPerQuestion) {
         return false;
       }
 
+     
       if (questionType === "pyq") {
-        return (
-          q.source_type === "PYQ" ||
-          q.question_type === "PYQ" ||
-          q.type === "PYQ"
-        );
-      }
+  return (
+    q.is_pyq === true ||
+    q.source_type === "PYQ" ||
+    q.question_type === "PYQ" ||
+    q.type === "PYQ"
+  );
+}
 
       return true;
     });

@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks_passed": 19,
+  "checks_total": 19,
+  "checks": {
+    "complete_json_record_count_1267": true,
+    "source_class_counts": true,
+    "unique_ids": true,
+    "all_14_chapters_present": true,
+    "every_chapter_at_least_64_records": true,
+    "required_generator_tags": true,
+    "valid_difficulty_values": true,
+    "authored_disclosure": true,
+    "authored_answers": true,
+    "authored_eight_types_per_chapter": true,
+    "verified_pyq_distribution": true,
+    "pyq_sources_resolve": true,
+    "figure_references_resolve": true,
+    "no_known_watermark_ocr_fragments_in_pyq": true,
+    "no_exact_authored_duplicates": true,
+    "authentic_repeats_annotated": true,
+    "separate_json_files_present": true,
+    "zip_crc": true,
+    "zip_contains_complete_json": true
+  },
+  "counts": {
+    "complete": 1267,
+    "official_practice": 218,
+    "verified_pyq": 153,
+    "authored_with_answers": 896
+  },
+  "chapter_minimum": 67,
+  "zip_sha256_before_embedding_report": "cd9ebb07f91247eb26a5b543403f4751d47f21c0da9c18f676ab2821d97ec2e1"
+}

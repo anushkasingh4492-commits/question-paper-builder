@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "validated_on": "2026-08-12",
+  "checks": {
+    "pyq_records": 205,
+    "unique_pyq_ids": 205,
+    "source_papers": 8,
+    "paper_parts": [
+      "M1",
+      "M2"
+    ],
+    "years": [
+      2020,
+      2022,
+      2023,
+      2024
+    ],
+    "slots": [
+      "1A",
+      "1B",
+      "2A",
+      "2B",
+      "3A",
+      "3B",
+      "4",
+      "5"
+    ],
+    "formats": [
+      "Long Answer",
+      "MCQ",
+      "Short Answer",
+      "Very Short Answer"
+    ],
+    "marks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "difficulties": [
+      "Challenging",
+      "Easy",
+      "Hard",
+      "Medium"
+    ],
+    "figures": 52,
+    "integrated_records": 3520
+  },
+  "warnings": [],
+  "errors": []
+}

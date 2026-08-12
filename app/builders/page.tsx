@@ -1371,6 +1371,27 @@ export default function BuildersPage() {
     template,
   };
 
+  function saveDraft() {
+    localStorage.setItem(
+      "paperDraft",
+      JSON.stringify({
+        schoolName,
+        examName,
+        className,
+        subjectName,
+        examDate,
+        paperTitle,
+        duration,
+        totalMarks,
+        instructions,
+        template,
+        paperQuestions,
+      })
+    );
+
+    alert("Draft Saved");
+  }
+
   /* =======================================================
      RENDER
   ======================================================= */
@@ -1942,7 +1963,12 @@ export default function BuildersPage() {
                 >
                   Generate Preview
                 </button>
-
+<button
+  onClick={saveDraft}
+  className="bg-yellow-500 text-white px-4 py-2 rounded-lg w-full mt-3"
+>
+  💾 Save Draft
+</button>
               </div>
 
             </div>

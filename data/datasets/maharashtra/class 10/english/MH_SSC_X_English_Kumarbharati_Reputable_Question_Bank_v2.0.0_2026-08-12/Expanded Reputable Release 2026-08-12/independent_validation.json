@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "independent_validator": "independent_validate_english_kumarbharati_v2.py",
+  "errors": [],
+  "checks": {
+    "four_json_layers_present_and_exact": true,
+    "source_layers_separated": true,
+    "six_complete_pyq_papers_without_fallbacks": true,
+    "authored_answers_and_schemes": true,
+    "full_literature_grammar_writing_unseen_coverage": true,
+    "all_figure_references_resolve": true,
+    "eight_source_pdfs": true,
+    "seventy_nine_source_page_images": true,
+    "manifest_hashes_valid": true,
+    "zip_crc_valid": true
+  }
+}

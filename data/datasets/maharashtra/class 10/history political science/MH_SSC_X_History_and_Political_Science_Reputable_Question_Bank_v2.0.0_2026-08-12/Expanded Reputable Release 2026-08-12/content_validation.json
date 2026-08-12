@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "checks": {
+    "minimum_1200_records": true,
+    "all_14_chapters_at_least_64_records": true,
+    "unique_ids": true,
+    "no_duplicate_authored_question_stems": true,
+    "authentic_repeat_questions_annotated": true,
+    "required_metadata": true,
+    "authored_answers_and_marking_schemes": true,
+    "authored_not_mislabeled_pyq": true,
+    "official_practice_not_mislabeled_pyq": true,
+    "verified_pyq_counts": true,
+    "eight_authored_question_types_per_chapter": true,
+    "all_figure_references_resolve": true
+  },
+  "summary": {
+    "records": 1267,
+    "official_practice_records": 218,
+    "verified_pyq_records": 153,
+    "authored_board_aligned_records": 896,
+    "records_with_model_answers": 896,
+    "repeated_question_groups": 23,
+    "component_counts": {
+      "History": 834,
+      "Political Science": 433
+    },
+    "chapter_counts": [
+      {
+        "component": "History",
+        "chapter_no": 1,
+        "chapter_title": "Historiography: Development in the West",
+        "records": 110
+      },
+      {
+        "component": "History",
+        "chapter_no": 2,
+        "chapter_title": "Historiography: Indian Tradition",
+        "records": 99
+      },
+      {
+        "component": "History",
+        "chapter_no": 3,
+        "chapter_title": "Applied History",
+        "records": 104
+      },
+      {
+        "component": "History",
+        "chapter_no": 4,
+        "chapter_title": "History of Indian Arts",
+        "records": 77
+      },
+      {
+        "component": "History",
+        "chapter_no": 5,
+        "chapter_title": "Mass Media and History",
+        "records": 101
+      },
+      {
+        "component": "History",
+        "chapter_no": 6,
+        "chapter_title": "Entertainment and History",
+        "records": 67
+      },
+      {
+        "component": "History",
+        "chapter_no": 7,
+        "chapter_title": "Sports and History",
+        "records": 89
+      },
+      {
+        "component": "History",
+        "chapter_no": 8,
+        "chapter_title": "Tourism and History",
+        "records": 90
+      },
+      {
+        "component": "History",
+        "chapter_no": 9,
+        "chapter_title": "Heritage Management",
+        "records": 97
+      },
+      {
+        "component": "Political Science",
+        "chapter_no": 1,
+        "chapter_title": "Working of the Constitution",
+        "records": 96
+      },
+      {
+        "component": "Political Science",
+        "chapter_no": 2,
+        "chapter_title": "The Electoral Process",
+        "records": 88
+      },
+      {
+        "component": "Political Science",
+        "chapter_no": 3,
+        "chapter_title": "Political Parties",
+        "records": 90
+      },
+      {
+        "component": "Political Science",
+        "chapter_no": 4,
+        "chapter_title": "Social and Political Movements",
+        "records": 91
+      },
+      {
+        "component": "Political Science",
+        "chapter_no": 5,
+        "chapter_title": "Challenges Faced by Indian Democracy",
+        "records": 68
+      }
+    ],
+    "pyq_exam_counts": {
+      "Maharashtra SSC July 2023": 32,
+      "Maharashtra SSC March 2020": 31,
+      "Maharashtra SSC March 2022": 30,
+      "Maharashtra SSC March 2024": 29,
+      "Maharashtra SSC March 2025": 31
+    },
+    "marks_counts": {
+      "1": 323,
+      "2": 725,
+      "3": 142,
+      "4": 77
+    },
+    "difficulty_counts": {
+      "Challenging": 117,
+      "Easy": 323,
+      "Hard": 182,
+      "Medium": 645
+    },
+    "question_type_counts": {
+      "Application-Based Question": 112,
+      "Brief Answer": 25,
+      "Concept Explanation": 22,
+      "Concept Map / Activity": 120,
+      "Concept Map / Table / Timeline": 27,
+      "Explain with Reasons": 151,
+      "Identify the Wrong Pair": 34,
+      "Long Answer": 70,
+      "MCQ": 177,
+      "Short Answer": 112,
+      "Short Note": 45,
+      "Source-Based Activity": 5,
+      "Source-Style Activity": 112,
+      "True/False with Reasons": 143,
+      "Very Short Answer": 112
+    }
+  }
+}

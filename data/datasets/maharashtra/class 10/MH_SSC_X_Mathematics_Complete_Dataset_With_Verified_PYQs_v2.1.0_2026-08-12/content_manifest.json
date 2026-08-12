@@ -1,0 +1,372 @@
+{
+  "release_id": "MH-SSC-X-MATH-COMPLETE-WITH-VERIFIED-PYQ-v2.1.0",
+  "created_on": "2026-08-12",
+  "status": "PASS",
+  "canonical_json": "MH_SSC_X_Mathematics_Complete_Bank_With_Verified_PYQs_v2.1.0.json",
+  "pyq_only_json": "MH_SSC_X_Mathematics_Verified_PYQ_Bank_2020-2024_v1.0.0.json",
+  "records": 3520,
+  "pyq_records": 205,
+  "source_papers": 8,
+  "files": [
+    {
+      "path": "content_validation.json",
+      "bytes": 724,
+      "sha256": "4280f1295de130b557e168eeebb501e9caa463306dbebd6a67b6b3f61395d108"
+    },
+    {
+      "path": "Figures/PYQ/2020_M1_PYQ_091.png",
+      "bytes": 7483,
+      "sha256": "281ec7354adcd4fbb83b21249a80f90999f58713bb2a8cbefe3486fe96ea09fb"
+    },
+    {
+      "path": "Figures/PYQ/2020_M1_PYQ_171.png",
+      "bytes": 19996,
+      "sha256": "5da6c8107deed895093a466022ae8d18d705add52369242b1b3114658e18503d"
+    },
+    {
+      "path": "Figures/PYQ/2020_M2_PYQ_091.png",
+      "bytes": 16571,
+      "sha256": "c7b9858463bd4df04d6e031402afac4c009bfdca58c71335b0e7eaf079e52049"
+    },
+    {
+      "path": "Figures/PYQ/2020_M2_PYQ_101.png",
+      "bytes": 13241,
+      "sha256": "d2a68637e321ef5953fccbd1c010392618101e1d0d91f8773a87e285d2daeb0d"
+    },
+    {
+      "path": "Figures/PYQ/2020_M2_PYQ_111.png",
+      "bytes": 11562,
+      "sha256": "21d3cbdf18e931c3061b8cb244d9cb83fb28b58a3cd79e2f83cc521cfcf6afae"
+    },
+    {
+      "path": "Figures/PYQ/2020_M2_PYQ_141.png",
+      "bytes": 3632,
+      "sha256": "e71ea9db85a8cb7a76b2a220f2ce35571b0070ff71334d336347a4eafb72eaf8"
+    },
+    {
+      "path": "Figures/PYQ/2020_M2_PYQ_171.png",
+      "bytes": 7335,
+      "sha256": "2bf751bba6496d05e5cfd8ea1e2e0a71aa35534eb0da889d54b01190db9f5e5e"
+    },
+    {
+      "path": "Figures/PYQ/2020_M2_PYQ_172.png",
+      "bytes": 17644,
+      "sha256": "6c54d6c414b45c95ff123f91e61749921b78d11373d49d81157fb92efc3b9ab6"
+    },
+    {
+      "path": "Figures/PYQ/2020_M2_PYQ_251.png",
+      "bytes": 14501,
+      "sha256": "8d89bdb6a115d12eaaa5e142d3d159605d17fcaea1da4f2390e6b59338c8f452"
+    },
+    {
+      "path": "Figures/PYQ/2022_M1_PYQ_091.png",
+      "bytes": 7811,
+      "sha256": "7900e4ef055528e14dedf00dd50884f08ca99b8980380ffdbf08d428ed8fd195"
+    },
+    {
+      "path": "Figures/PYQ/2022_M1_PYQ_111.png",
+      "bytes": 11627,
+      "sha256": "0694fa72275e7b5db6996bd8c451d127b060f9e633a2f4db2e9ded7383af511a"
+    },
+    {
+      "path": "Figures/PYQ/2022_M1_PYQ_171.png",
+      "bytes": 9357,
+      "sha256": "dfe535a4bc53b7bb06366587533f0b380bebdf7d5d2aa2608f00bcc92328ae55"
+    },
+    {
+      "path": "Figures/PYQ/2022_M1_PYQ_181.png",
+      "bytes": 13974,
+      "sha256": "0c23a67886a0263602970f2861e5c88dfeb2efdd6302b6066ccf7212cc4c6a16"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_081.png",
+      "bytes": 4950,
+      "sha256": "6a8b2159db92a4940ed88622d0f0d06424ea5a170c47fa24d1fec1f639902734"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_082.png",
+      "bytes": 10119,
+      "sha256": "325b508a5eea911a36f207e1929bcf4c56d021e4f006a5dcc396dc2537f788f0"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_083.png",
+      "bytes": 10119,
+      "sha256": "325b508a5eea911a36f207e1929bcf4c56d021e4f006a5dcc396dc2537f788f0"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_091.png",
+      "bytes": 5562,
+      "sha256": "b385c64ccd764acf6022ddcd032c5c03eaca3f4d50a2adf743161a84111410de"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_101.png",
+      "bytes": 11437,
+      "sha256": "d709945690ec074590cbb587673964ed30839f2620935cfca40389de4d6e7f02"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_121.png",
+      "bytes": 8526,
+      "sha256": "65085c21aa320a965c5666dd242be1b6f1c9708350383c317db7658059b24500"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_161.png",
+      "bytes": 8926,
+      "sha256": "a16c4fcdb5472c7d2c7b3bd3d2ddf9ff16a3a67c9c391a50cc0b048de25ec581"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_162.png",
+      "bytes": 20943,
+      "sha256": "7a2304ebf07651a84e6894b2a5642bf6bdeb4cdbc7925fc2cecb72955cbfac7c"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_171.png",
+      "bytes": 12444,
+      "sha256": "d22b241b3990978bd34524888e224215458778bffe990e2ddd86414a01030922"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_191.png",
+      "bytes": 7089,
+      "sha256": "6063412294af1f92b85e477c4d66bd9d0bf2a9cf35db6eeaad5bedcc714f1655"
+    },
+    {
+      "path": "Figures/PYQ/2022_M2_PYQ_211.png",
+      "bytes": 30190,
+      "sha256": "1c6382071a8440e6c7493edd745caaa27b3cc334d55b3a6375423c0db506102b"
+    },
+    {
+      "path": "Figures/PYQ/2023_M1_PYQ_091.png",
+      "bytes": 5765,
+      "sha256": "9daba38174c0738b0f942cd41276b77fb606265dfb6da7da6c7a7e9aa4741ece"
+    },
+    {
+      "path": "Figures/PYQ/2023_M1_PYQ_101.png",
+      "bytes": 4152,
+      "sha256": "96e38ae7a97762b70e4a4d979e889fcc835e80621cf26c222da9bbdaf8f61249"
+    },
+    {
+      "path": "Figures/PYQ/2023_M1_PYQ_111.png",
+      "bytes": 11186,
+      "sha256": "6e76369f30bb7b900db013acd1aba70294b487b170c42585da6430837ee0b08c"
+    },
+    {
+      "path": "Figures/PYQ/2023_M1_PYQ_161.png",
+      "bytes": 23864,
+      "sha256": "a5bc84115fc0940fe57cdf52b980cdb605ac983b686e163c035c7ce61abd4977"
+    },
+    {
+      "path": "Figures/PYQ/2023_M1_PYQ_171.png",
+      "bytes": 14877,
+      "sha256": "106937fb195466e2ad777ef19df614572c84e0b51f90774561a15a6360d36b14"
+    },
+    {
+      "path": "Figures/PYQ/2023_M1_PYQ_181.png",
+      "bytes": 36280,
+      "sha256": "b2a1350dc0cc40e0c2f57a7266bb4b9ad1e5234011025b240a6126d3c18fabf4"
+    },
+    {
+      "path": "Figures/PYQ/2023_M2_PYQ_091.png",
+      "bytes": 5826,
+      "sha256": "4c8bb1fc4baef7c144b88a7ada31fb3ba5c53b1747eef466524da3ad60aa811d"
+    },
+    {
+      "path": "Figures/PYQ/2023_M2_PYQ_121.png",
+      "bytes": 6756,
+      "sha256": "14c04d9845da8a2a90411d5c3689833305eb0331e0e9aa01fc40a233ca07a10b"
+    },
+    {
+      "path": "Figures/PYQ/2023_M2_PYQ_141.png",
+      "bytes": 7561,
+      "sha256": "2674c8581ed4e6c17737a8c95576f279712157f087729db85a4c233557c42d82"
+    },
+    {
+      "path": "Figures/PYQ/2023_M2_PYQ_171.png",
+      "bytes": 6464,
+      "sha256": "a2a4b2531ca917a1a0510fd49cd503d7a11db9602b3f1a912f3c02d6ed7067fd"
+    },
+    {
+      "path": "Figures/PYQ/2024_M1_PYQ_091.png",
+      "bytes": 7522,
+      "sha256": "eaffc0e83a3e873e7eaf06a37e37bb4226fbca6495795876b06ae9394140f4c6"
+    },
+    {
+      "path": "Figures/PYQ/2024_M1_PYQ_101.png",
+      "bytes": 6950,
+      "sha256": "70d9b480ebe8b415d0be7e2ea536df3fa06c50c795634ac2255273b28394cbf2"
+    },
+    {
+      "path": "Figures/PYQ/2024_M1_PYQ_111.png",
+      "bytes": 10414,
+      "sha256": "e38bc173c36c3513b51c1cd7954b115b4628fcf8f7e7d62bb2fa8bcb48faa549"
+    },
+    {
+      "path": "Figures/PYQ/2024_M1_PYQ_121.png",
+      "bytes": 5698,
+      "sha256": "4b2838b3c4343c2a72e09be9c0bdbbc1b30e59b26272e3ce52fde5dc272c68b5"
+    },
+    {
+      "path": "Figures/PYQ/2024_M1_PYQ_171.png",
+      "bytes": 13940,
+      "sha256": "ffe98334fc812caf5d280ecfe52627a0c91efff2acbfba93273f2b027d68cf80"
+    },
+    {
+      "path": "Figures/PYQ/2024_M1_PYQ_181.png",
+      "bytes": 14014,
+      "sha256": "83fc3a886d4157e1ee59730d07cbe94b7ce060613de960afa4e0ec01900ca28e"
+    },
+    {
+      "path": "Figures/PYQ/2024_M1_PYQ_241.png",
+      "bytes": 11141,
+      "sha256": "5e4b7e64358a5d8ba8afff10fabbe376de2b05c350955ccc645dbdc92c138dbc"
+    },
+    {
+      "path": "Figures/PYQ/2024_M1_PYQ_261.png",
+      "bytes": 10090,
+      "sha256": "bf7961c0f25cecd14546af12d598fe26a8bd78c058949b6d90c47ef10d13d8a3"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_091.png",
+      "bytes": 7836,
+      "sha256": "1d342f25a68c2400eb106773d5394cbccde4a91084cd3c1d631cf1a6bddc7271"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_101.png",
+      "bytes": 4569,
+      "sha256": "54c1d2645ad73c59ea1a001aef35e3f97aa79374a185486982dd88476cac91e8"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_102.png",
+      "bytes": 18141,
+      "sha256": "9e8bf60b70cb11ddbf97ef1964f6984a462f1efe97456940f13b957f53a1dfe1"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_111.png",
+      "bytes": 8462,
+      "sha256": "dae1588e4e181e297d31232a0ec836238b6b25406a58adc5d7d8f1c660edce26"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_112.png",
+      "bytes": 7836,
+      "sha256": "1d342f25a68c2400eb106773d5394cbccde4a91084cd3c1d631cf1a6bddc7271"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_141.png",
+      "bytes": 7522,
+      "sha256": "e454ff57bbaf330a6cb7f4d0860675d4cfa870091903e72508fb018b701c74af"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_171.png",
+      "bytes": 5879,
+      "sha256": "0997fec1912030f3229770779409ad913706ca016d16722ad30139b89a61d2a5"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_172.png",
+      "bytes": 10242,
+      "sha256": "92da4b69de576688fcbf3c72953aec872a8eaee7180d8d08ec4c2e2445425275"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_181.png",
+      "bytes": 7404,
+      "sha256": "4cb91d953e928194324f09e29ff5a959f9a666295f9bdeffc4dae7cc56e5e5e5"
+    },
+    {
+      "path": "Figures/PYQ/2024_M2_PYQ_182.png",
+      "bytes": 11128,
+      "sha256": "37de28831ea5e35dd5ef596c55c84a499e21c0c220e9b1940d27046b42759dcd"
+    },
+    {
+      "path": "MH_SSC_X_Mathematics_Complete_Bank_With_Verified_PYQs_v2.1.0.json",
+      "bytes": 12556405,
+      "sha256": "3700ad109b9a4a2ca19167c4e79f88d63a5817dc39a5bcdca5fa64152c37ceb7"
+    },
+    {
+      "path": "MH_SSC_X_Mathematics_Verified_PYQ_Bank_2020-2024_v1.0.0.json",
+      "bytes": 662756,
+      "sha256": "91db35796e0e38f1b0a10db0602afb9a32d20fedbd01394c67f47bec68065731"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1469,
+      "sha256": "92a7fd6b103c469f7a8bf0665ed10f4642415daf8aef18c2de558adbd682d527"
+    },
+    {
+      "path": "Sources/PYQ/MH_SSC_Mathematics_Algebra_2020_N-362.pdf",
+      "bytes": 211241,
+      "sha256": "4bea088e041e236c561fe7239ffd9da0311ee1bea62212d034a8243b553713aa"
+    },
+    {
+      "path": "Sources/PYQ/MH_SSC_Mathematics_Algebra_2022_71-N-711.pdf",
+      "bytes": 259544,
+      "sha256": "a3c0f134b630b0944138d1cedb13789e11baeec46e60a48b0f91e4f5b0eeea11"
+    },
+    {
+      "path": "Sources/PYQ/MH_SSC_Mathematics_Algebra_2023_71-N-913.pdf",
+      "bytes": 233112,
+      "sha256": "139562cacdd07b03d9a9361af3fe495cff71404dadff49f7b8b46c7b6809fcb6"
+    },
+    {
+      "path": "Sources/PYQ/MH_SSC_Mathematics_Algebra_2024_71-N-619.pdf",
+      "bytes": 185563,
+      "sha256": "8127fcbe28f5325c12370363e2bcfdcb7051f67384b2b4015b6c5b43bcdffd31"
+    },
+    {
+      "path": "Sources/PYQ/MH_SSC_Mathematics_Geometry_2020_N-375.pdf",
+      "bytes": 265838,
+      "sha256": "c95ea5ec6aa8c8abd44ceb13524bbb84e13b2f86d22b5d94f35f0c3e405ee675"
+    },
+    {
+      "path": "Sources/PYQ/MH_SSC_Mathematics_Geometry_2022_71-N-724.pdf",
+      "bytes": 311922,
+      "sha256": "056896f6ffd13bcb822ac4a37d4f8395dc49b305b8c35b6cc870000dd0fdff8a"
+    },
+    {
+      "path": "Sources/PYQ/MH_SSC_Mathematics_Geometry_2023_71-N-926.pdf",
+      "bytes": 233571,
+      "sha256": "43f09e117b89a00e24cff0135d37f52c6e15f09cff0bf67744e0088df1914598"
+    },
+    {
+      "path": "Sources/PYQ/MH_SSC_Mathematics_Geometry_2024_71-N-632.pdf",
+      "bytes": 182917,
+      "sha256": "447912193839fafa0169956d47532585a2ba34624383164887adc578867392cd"
+    },
+    {
+      "path": "Sources/PYQ/Transcriptions/mbs_algebra_2020.html",
+      "bytes": 101525,
+      "sha256": "46ef9d9702997bda37b401928c8b54973af64fd61d2be3df2639d7b49cc6b34e"
+    },
+    {
+      "path": "Sources/PYQ/Transcriptions/mbs_algebra_2022.html",
+      "bytes": 101283,
+      "sha256": "7176ce55405d4fea72eb79fb8676f0b2e36cdf178c93cadc03acce82a0df57a0"
+    },
+    {
+      "path": "Sources/PYQ/Transcriptions/mbs_algebra_2023.html",
+      "bytes": 101340,
+      "sha256": "ffe0f330659b16f73519ad35967c6a04f0bd545b4060fcc6c1f60950043be28c"
+    },
+    {
+      "path": "Sources/PYQ/Transcriptions/mbs_algebra_2024.html",
+      "bytes": 102817,
+      "sha256": "405dda9e37df4582dce891cf08ad9aa98f7fff1c6ef8b94a9e09c40cf13ccc29"
+    },
+    {
+      "path": "Sources/PYQ/Transcriptions/mbs_geometry_2020.html",
+      "bytes": 101560,
+      "sha256": "095b3ee0c610ec874cb67379b5f157eeeb272c6031c07c0c0ff9be5e895323dc"
+    },
+    {
+      "path": "Sources/PYQ/Transcriptions/mbs_geometry_2022.html",
+      "bytes": 96391,
+      "sha256": "9ec935de29d70abc2ba21d8731b88a0c0e76dfc8684b8612d5f4d2060dbc8931"
+    },
+    {
+      "path": "Sources/PYQ/Transcriptions/mbs_geometry_2023.html",
+      "bytes": 97728,
+      "sha256": "73522f22a75719af5c9175d2748ef7906f07857e6f43762d1a5f0df19366f797"
+    },
+    {
+      "path": "Sources/PYQ/Transcriptions/mbs_geometry_2024.html",
+      "bytes": 100740,
+      "sha256": "cecbaae88fa29235397d068d05f82df7d2a73aeac775d028504e4471021c3eb6"
+    }
+  ]
+}

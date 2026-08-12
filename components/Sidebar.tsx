@@ -8,7 +8,7 @@ import {
   Files,
   BookOpen,
   Folder,
-  Settings,
+  FileText,
 } from "lucide-react";
 
 const menuItems = [
@@ -21,6 +21,11 @@ const menuItems = [
     title: "Create Paper",
     icon: FilePlus,
     href: "/create-paper",
+  },
+  {
+    title: "Drafts",
+    icon: FileText,
+    href: "/drafts",
   },
   {
     title: "Papers",
@@ -37,7 +42,6 @@ const menuItems = [
     icon: Folder,
     href: "/templates",
   },
-  
 ];
 
 export default function Sidebar() {
@@ -82,16 +86,14 @@ export default function Sidebar() {
               key={item.title}
               href={item.href}
               className={`flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-sm transition-colors duration-150 ${
-              active
-  ? "bg-white text-[#7b2140] border border-[#d8cbb8]"
-  : "text-[#4b4b4b] hover:bg-[#f5eee4]"
+                active
+                  ? "bg-white text-[#7b2140] border border-[#d8cbb8]"
+                  : "text-[#4b4b4b] hover:bg-[#f5eee4]"
               }`}
             >
               <Icon size={18} strokeWidth={1.7} />
 
-              <span className="font-medium">
-                {item.title}
-              </span>
+              <span className="font-medium">{item.title}</span>
             </Link>
           );
         })}

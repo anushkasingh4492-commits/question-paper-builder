@@ -1,0 +1,44 @@
+{
+  "papers": [
+    {
+      "year": 2020,
+      "set_code": "N-452",
+      "paper": "MH_SSC_History_and_Political_Science_March_2020_N-452_English.pdf",
+      "paper_pages": 11,
+      "paper_bytes": 2974626,
+      "paper_sha256": "db832e6a278818cc4400d3220d7a504f934f0028fcd5b57e95965eac52745356",
+      "ocr_json": "MH_SSC_History_and_Political_Science_2020_N-452_English_OCR.json",
+      "ocr_lines": 255
+    },
+    {
+      "year": 2022,
+      "set_code": "N-752",
+      "paper": "MH_SSC_History_and_Political_Science_March_2022_N-752_English.pdf",
+      "paper_pages": 11,
+      "paper_bytes": 2033628,
+      "paper_sha256": "d021f0f024cdbbd004e548fe4206dc5f744aeaef62b568e698272e672b562b90",
+      "ocr_json": "MH_SSC_History_and_Political_Science_2022_N-752_English_OCR.json",
+      "ocr_lines": 257
+    },
+    {
+      "year": 2024,
+      "set_code": "N-661",
+      "paper": "MH_SSC_History_and_Political_Science_March_2024_N-661_English.pdf",
+      "paper_pages": 8,
+      "paper_bytes": 1263464,
+      "paper_sha256": "42a51f6a4f9016ba80eba7486a3f5980a81293b395f6b032cebe41b40f65ef4a",
+      "ocr_json": "MH_SSC_History_and_Political_Science_2024_N-661_English_OCR.json",
+      "ocr_lines": 399
+    },
+    {
+      "year": 2025,
+      "set_code": "N-861",
+      "paper": "MH_SSC_History_and_Political_Science_March_2025_N-861_English.pdf",
+      "paper_pages": 11,
+      "paper_bytes": 1419814,
+      "paper_sha256": "aaf2b3312bee11eb9230b841827a9ef6f9bab628a6c954e0b61f4e054045c514",
+      "ocr_json": "MH_SSC_History_and_Political_Science_2025_N-861_English_OCR.json",
+      "ocr_lines": 443
+    }
+  ]
+}

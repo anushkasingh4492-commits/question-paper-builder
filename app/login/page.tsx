@@ -24,9 +24,8 @@ export default function LoginPage() {
     }
 
     // Master login credentials
-    const masterName = process.env.NEXT_PUBLIC_MASTER_NAME;
-    const masterInstituteCode =
-      process.env.NEXT_PUBLIC_MASTER_INSTITUTE_CODE;
+   const masterName = "Paper Tree Admin";
+const masterInstituteCode = "PAPERTREE-MASTER-2026";
 
     if (
       cleanName.toLowerCase() !== masterName?.toLowerCase() ||

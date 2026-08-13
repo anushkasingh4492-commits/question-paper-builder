@@ -1,0 +1,285 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import DashboardLayout from "@/components/DashboardLayout";
+
+type User = {
+  id: string;
+  name: string;
+  instituteCode: string;
+  role: string;
+  createdAt: string;
+};
+
+export default function AdminUsersPage() {
+  const [users, setUsers] = useState<User[]>([]);
+  const [name, setName] = useState("");
+  const [instituteCode, setInstituteCode] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  async function loadUsers() {
+    try {
+      setLoading(true);
+
+      const response = await fetch("/api/users");
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Failed to load users."
+        );
+      }
+
+      setUsers(data.users || []);
+    } catch (error) {
+      console.error(error);
+      setError("Unable to load users.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadUsers();
+  }, []);
+
+  async function createUser() {
+    setError("");
+
+    if (!name.trim() || !instituteCode.trim() || !password.trim()) {
+      setError(
+        "Please enter name, institute code and password."
+      );
+      return;
+    }
+
+    try {
+      setSaving(true);
+
+      const response = await fetch("/api/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          instituteCode: instituteCode.trim(),
+          password: password.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Failed to create user."
+        );
+      }
+
+      setName("");
+      setInstituteCode("");
+      setPassword("");
+
+      await loadUsers();
+    } catch (error: any) {
+      console.error(error);
+
+      setError(
+        error.message || "Unable to create user."
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function deleteUser(id: string) {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this user?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const response = await fetch(
+        `/api/users?id=${encodeURIComponent(id)}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Failed to delete user."
+        );
+      }
+
+      await loadUsers();
+    } catch (error: any) {
+      console.error(error);
+
+      setError(
+        error.message || "Unable to delete user."
+      );
+    }
+  }
+
+  return (
+    <DashboardLayout>
+      <div className="max-w-6xl mx-auto space-y-8">
+
+        <div>
+          <h1 className="text-4xl font-bold">
+            Users
+          </h1>
+
+          <p className="text-gray-500 mt-2">
+            Create and manage user login credentials.
+          </p>
+        </div>
+
+        <div className="border rounded-xl p-6 bg-white space-y-5">
+
+          <h2 className="text-xl font-semibold">
+            Create User
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-4">
+
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                User name
+              </label>
+
+              <input
+                value={name}
+                onChange={(e) =>
+                  setName(e.target.value)
+                }
+                placeholder="Enter user name"
+                className="w-full border rounded-lg p-3 outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Institute code
+              </label>
+
+              <input
+                value={instituteCode}
+                onChange={(e) =>
+                  setInstituteCode(e.target.value)
+                }
+                placeholder="Enter institute code"
+                className="w-full border rounded-lg p-3 outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Password
+              </label>
+
+              <input
+                type="password"
+                value={password}
+                onChange={(e) =>
+                  setPassword(e.target.value)
+                }
+                placeholder="Set password"
+                className="w-full border rounded-lg p-3 outline-none"
+              />
+            </div>
+
+          </div>
+
+          {error && (
+            <div className="border border-red-200 bg-red-50 text-red-700 rounded-lg p-3">
+              {error}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={createUser}
+            disabled={saving}
+            className="bg-[#7a233b] text-white px-6 py-3 rounded-lg disabled:opacity-50"
+          >
+            {saving ? "Creating..." : "Create User"}
+          </button>
+
+        </div>
+
+        <div className="border rounded-xl bg-white overflow-hidden">
+
+          <div className="p-6 border-b">
+            <h2 className="text-xl font-semibold">
+              Existing Users
+            </h2>
+          </div>
+
+          {loading ? (
+            <div className="p-6">
+              Loading users...
+            </div>
+          ) : users.length === 0 ? (
+            <div className="p-6 text-gray-500">
+              No users created yet.
+            </div>
+          ) : (
+            <div className="divide-y">
+
+              {users.map((user) => (
+                <div
+                  key={user.id}
+                  className="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+                >
+
+                  <div>
+                    <h3 className="font-semibold text-lg">
+                      {user.name}
+                    </h3>
+
+                    <p className="text-sm text-gray-500 mt-1">
+                      Institute: {user.instituteCode}
+                    </p>
+
+                    <p className="text-sm text-gray-500">
+                      Role: {user.role}
+                    </p>
+
+                    <p className="text-xs text-gray-400 mt-1">
+                      Created:{" "}
+                      {new Date(
+                        user.createdAt
+                      ).toLocaleString()}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      deleteUser(user.id)
+                    }
+                    className="bg-red-600 text-white px-4 py-2 rounded-lg"
+                  >
+                    Delete
+                  </button>
+
+                </div>
+              ))}
+
+            </div>
+          )}
+
+        </div>
+
+      </div>
+    </DashboardLayout>
+  );
+}

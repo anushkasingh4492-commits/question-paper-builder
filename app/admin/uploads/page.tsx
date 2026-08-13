@@ -1,197 +1,563 @@
 "use client";
 
 import DashboardLayout from "@/components/DashboardLayout";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { validateDataset } from "@/lib/validateDataset";
 import { addDataset } from "@/lib/datasetStore";
 
+type DatasetRecord = {
+  chapter?: string;
+  chapter_name?: string;
+  chapterName?: string;
+  subject?: string;
+  [key: string]: any;
+};
+
+type Dataset = {
+  schema_version?: string;
+  course?: string;
+  class?: string | number;
+  subject?: string;
+  record_count?: number;
+  records?: DatasetRecord[];
+  collection?: {
+    curriculum?: string;
+    class?: string | number;
+    subject?: string;
+    [key: string]: any;
+  };
+  [key: string]: any;
+};
+
+const courses = [
+  "CBSE",
+  "ICSE",
+  "Maharashtra",
+  "JEE",
+  "NEET",
+  "MHTCET",
+];
+
+const classes = [
+  "9",
+  "10",
+  "11",
+  "12",
+];
 
 export default function UploadPage() {
-  const [dataset, setDataset] = useState<any>(null);
-const [error, setError] = useState("");
-const [course, setBoard] = useState("");
-const [cls, setCls] = useState("");
-const [subject, setSubject] = useState("");
-  return (
-    <DashboardLayout>
-      <div className="max-w-4xl mx-auto space-y-6">
+  const [dataset, setDataset] = useState<Dataset | null>(null);
 
-        <h1 className="text-3xl font-bold">
-          Upload Dataset
-        </h1>
+  const [course, setCourse] = useState("");
+  const [cls, setCls] = useState("");
+  const [subject, setSubject] = useState("");
 
-        <p className="var(--color-text-muted)500">
-          Upload JSON question banks for any course, class and subject.
-        </p>
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [uploading, setUploading] = useState(false);
 
-        <div className="border rounded-xl p-6 space-y-5">
+  const [fileName, setFileName] = useState("");
 
-          <div>
-            <label className="font-medium">
-              course
-            </label>
+  /*
+   * Extract chapters from the uploaded dataset.
+   *
+   * Different datasets can store chapter information
+   * slightly differently, so we check the common formats.
+   */
+  const chapters = useMemo(() => {
+    if (!dataset) return [];
 
-           <select
-  value={course}
-  onChange={(e) => setBoard(e.target.value)}
-  className="border rounded-lg w-full p-3 mt-2"
->
-  <option value="">Select course</option>
-  <option value="CBSE">CBSE</option>
-  <option value="ICSE">ICSE</option>
-  <option value="Maharashtra">Maharashtra</option>
-  <option value="JEE">JEE</option>
-  <option value="NEET">NEET</option>
-</select>
-          </div>
+    const records = Array.isArray(dataset.records)
+      ? dataset.records
+      : [];
 
-          <div>
-            <label className="font-medium">
-              Class
-            </label>
+    const chapterSet = new Set<string>();
 
-            <input
-  value={cls}
-  onChange={(e) => setCls(e.target.value)}
-  className="border rounded-lg w-full p-3 mt-2"
-/>
-          </div>
+    records.forEach((record) => {
+      const chapter =
+        record.chapter ??
+        record.chapter_name ??
+        record.chapterName;
 
-          <div>
-            <label className="font-medium">
-              Subject
-            </label>
+      if (typeof chapter === "string" && chapter.trim()) {
+        chapterSet.add(chapter.trim());
+      }
 
-            <input
-  value={subject}
-  onChange={(e) => setSubject(e.target.value)}
-  className="border rounded-lg w-full p-3 mt-2"
-/>
-          </div>
+      /*
+       * Some datasets may store chapter as an object:
+       *
+       * chapter: {
+       *   name: "Number Systems"
+       * }
+       */
+      if (
+        record.chapter &&
+        typeof record.chapter === "object"
+      ) {
+        const chapterObject = record.chapter as any;
 
-          <div>
-            <label className="font-medium">
-              Upload JSON
-            </label>
+        const chapterName =
+          chapterObject.name ??
+          chapterObject.title ??
+          chapterObject.chapter_name;
 
-           
-          <input
-  type="file"
-  accept=".json"
-  className="mt-2"
-  onChange={(e) => {
-    const file = e.target.files?.[0];
+        if (
+          typeof chapterName === "string" &&
+          chapterName.trim()
+        ) {
+          chapterSet.add(chapterName.trim());
+        }
+      }
+    });
+
+    return Array.from(chapterSet).sort((a, b) =>
+      a.localeCompare(b, undefined, {
+        numeric: true,
+        sensitivity: "base",
+      })
+    );
+  }, [dataset]);
+
+  const questionCount = useMemo(() => {
+    if (!dataset) return 0;
+
+    return (
+      dataset.record_count ??
+      dataset.records?.length ??
+      0
+    );
+  }, [dataset]);
+
+  const detectedCourse =
+    dataset?.course ??
+    dataset?.collection?.curriculum ??
+    "";
+
+  const detectedClass =
+    dataset?.class ??
+    dataset?.collection?.class ??
+    "";
+
+  const detectedSubject =
+    dataset?.subject ??
+    dataset?.collection?.subject ??
+    "";
+
+  const handleFileChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
 
     if (!file) return;
 
+    setError("");
+    setSuccess("");
+    setDataset(null);
+    setFileName(file.name);
+
     const reader = new FileReader();
 
-    reader.onload = (event) => {
-      console.log("JSON loaded");
-
+    reader.onload = (loadEvent) => {
       try {
-        const json = JSON.parse(event.target?.result as string);
-        console.log(json);
+        const result = loadEvent.target?.result;
+
+        if (typeof result !== "string") {
+          setError("Unable to read the JSON file.");
+          return;
+        }
+
+        const json = JSON.parse(result);
 
         const errors = validateDataset(json);
 
-        if (errors.length) {
+        if (errors.length > 0) {
           setError(errors.join(", "));
           setDataset(null);
-        } else {
-          setError("");
-          setDataset(json);
+          return;
+        }
 
-          setBoard(
-            json.course ??
-            json.collection?.curriculum ??
-            ""
-          );
+        setDataset(json);
 
-          setCls(
-            json.class ??
-            json.collection?.class?.toString() ??
-            ""
-          );
+        /*
+         * Automatically fill metadata from the dataset
+         * when it exists.
+         */
+        const jsonCourse =
+          json.course ??
+          json.collection?.curriculum ??
+          "";
 
-          setSubject(
-            json.subject ??
-            json.collection?.subject ??
-            ""
-          );
+        const jsonClass =
+          json.class ??
+          json.collection?.class?.toString() ??
+          "";
 
-          addDataset(json);
+        const jsonSubject =
+          json.subject ??
+          json.collection?.subject ??
+          "";
+
+        if (jsonCourse) {
+          setCourse(String(jsonCourse));
+        }
+
+        if (jsonClass) {
+          setCls(String(jsonClass));
+        }
+
+        if (jsonSubject) {
+          setSubject(String(jsonSubject));
         }
       } catch {
         setDataset(null);
-        setError("Invalid JSON file");
+        setError("Invalid JSON file.");
       }
     };
 
     reader.readAsText(file);
-  }}
-/>
-          </div>
+  };
 
-         <button
-  className="bg-[#7a233b]600 text-white px-6 py-3 rounded-lg"
-  disabled={!dataset}
-  onClick={async () => {
-    const res = await fetch("/api/datasets/upload", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(dataset),
-    });
-
-    if (res.ok) {
-      alert("Dataset saved successfully!");
-    } else {
-      alert("Upload failed");
+  const handleUpload = async () => {
+    if (!dataset) {
+      setError("Please select a valid JSON dataset first.");
+      return;
     }
-  }}
->
-  Upload Dataset
-</button>
-{error && (
-  <div className="text-red-600 font-medium">
-    {error}
-  </div>
-)}
 
-{dataset && (
-  <div className="border rounded-lg p-4 mt-6 bg-green-50 space-y-2">
+    if (!course) {
+      setError("Please select a course.");
+      return;
+    }
 
-    <h2 className="font-bold text-lg">
-      Dataset Loaded Successfully
-    </h2>
+    if (!cls) {
+      setError("Please select a class.");
+      return;
+    }
 
-    <p>
-      <strong>Schema:</strong> {dataset.schema_version}
-    </p>
+    if (!subject.trim()) {
+      setError("Please enter a subject.");
+      return;
+    }
 
-    <p>
-      <strong>course:</strong>{" "}
-      {dataset.course || dataset.collection?.curriculum}
-    </p>
+    setUploading(true);
+    setError("");
+    setSuccess("");
 
-    <p>
-      <strong>Subject:</strong>{" "}
-      {dataset.subject || dataset.collection?.subject}
-    </p>
+    try {
+      /*
+       * Keep the original dataset structure but attach
+       * the selected admin metadata as well.
+       */
+      const finalDataset = {
+        ...dataset,
+        course,
+        class: cls,
+        subject: subject.trim(),
+      };
 
-    <p>
-      <strong>Questions:</strong>{" "}
-      {dataset.record_count ??
-        dataset.records?.length ??
-        0}
-    </p>
+      const response = await fetch(
+        "/api/datasets/upload",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(finalDataset),
+        }
+      );
 
-  </div>
-)}
+      if (!response.ok) {
+        throw new Error("Upload failed");
+      }
+
+      /*
+       * Save to the local dataset store only after
+       * the API upload succeeds.
+       */
+      addDataset(finalDataset);
+
+      setSuccess("Dataset uploaded successfully!");
+
+    } catch (err) {
+      console.error(err);
+      setError(
+        "Upload failed. Please check the dataset and try again."
+      );
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <DashboardLayout>
+      <div className="max-w-5xl mx-auto space-y-8">
+
+        {/* Header */}
+        <div>
+          <h1 className="text-3xl font-bold text-[#2f261f]">
+            Upload Dataset
+          </h1>
+
+          <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+            Upload JSON question banks for any course,
+            class and subject.
+          </p>
         </div>
 
+        {/* Main upload card */}
+        <div className="border border-[var(--color-border)] rounded-xl bg-white p-6 space-y-6">
+
+          {/* Course */}
+          <div>
+            <label
+              htmlFor="course"
+              className="block font-medium text-[#2f261f] mb-2"
+            >
+              Course / Board
+            </label>
+
+            <select
+              id="course"
+              value={course}
+              onChange={(e) => setCourse(e.target.value)}
+              className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
+            >
+              <option value="">
+                Select course
+              </option>
+
+              {courses.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Class */}
+          <div>
+            <label
+              htmlFor="class"
+              className="block font-medium text-[#2f261f] mb-2"
+            >
+              Class
+            </label>
+
+            <select
+              id="class"
+              value={cls}
+              onChange={(e) => setCls(e.target.value)}
+              className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
+            >
+              <option value="">
+                Select class
+              </option>
+
+              {classes.map((item) => (
+                <option key={item} value={item}>
+                  Class {item}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Subject */}
+          <div>
+            <label
+              htmlFor="subject"
+              className="block font-medium text-[#2f261f] mb-2"
+            >
+              Subject
+            </label>
+
+            <input
+              id="subject"
+              type="text"
+              value={subject}
+              onChange={(e) =>
+                setSubject(e.target.value)
+              }
+              placeholder="e.g. Mathematics"
+              className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
+            />
+          </div>
+
+          {/* JSON upload */}
+          <div>
+            <label
+              htmlFor="dataset"
+              className="block font-medium text-[#2f261f] mb-2"
+            >
+              Upload JSON Dataset
+            </label>
+
+            <input
+              id="dataset"
+              type="file"
+              accept=".json,application/json"
+              onChange={handleFileChange}
+              className="block w-full text-sm text-[#4b4b4b]"
+            />
+
+            {fileName && (
+              <p className="mt-2 text-sm text-gray-500">
+                Selected file:{" "}
+                <span className="font-medium">
+                  {fileName}
+                </span>
+              </p>
+            )}
+          </div>
+
+          {/* Error */}
+          {error && (
+            <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {error}
+            </div>
+          )}
+
+          {/* Success */}
+          {success && (
+            <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+              {success}
+            </div>
+          )}
+
+          {/* Dataset preview */}
+          {dataset && (
+            <div className="border border-green-200 rounded-xl p-5 bg-green-50 space-y-4">
+
+              <div>
+                <h2 className="font-bold text-lg text-green-900">
+                  Dataset Loaded Successfully
+                </h2>
+
+                <p className="text-sm text-green-700 mt-1">
+                  Review the detected information before
+                  uploading.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+
+                <div className="bg-white rounded-lg p-4 border">
+                  <p className="text-xs text-gray-500">
+                    Schema
+                  </p>
+
+                  <p className="font-medium mt-1">
+                    {dataset.schema_version || "Not specified"}
+                  </p>
+                </div>
+
+                <div className="bg-white rounded-lg p-4 border">
+                  <p className="text-xs text-gray-500">
+                    Course
+                  </p>
+
+                  <p className="font-medium mt-1">
+                    {detectedCourse || course || "Not specified"}
+                  </p>
+                </div>
+
+                <div className="bg-white rounded-lg p-4 border">
+                  <p className="text-xs text-gray-500">
+                    Class
+                  </p>
+
+                  <p className="font-medium mt-1">
+                    {detectedClass || cls || "Not specified"}
+                  </p>
+                </div>
+
+                <div className="bg-white rounded-lg p-4 border">
+                  <p className="text-xs text-gray-500">
+                    Subject
+                  </p>
+
+                  <p className="font-medium mt-1">
+                    {detectedSubject ||
+                      subject ||
+                      "Not specified"}
+                  </p>
+                </div>
+
+                <div className="bg-white rounded-lg p-4 border">
+                  <p className="text-xs text-gray-500">
+                    Questions
+                  </p>
+
+                  <p className="font-medium mt-1">
+                    {questionCount}
+                  </p>
+                </div>
+
+                <div className="bg-white rounded-lg p-4 border">
+                  <p className="text-xs text-gray-500">
+                    Chapters Detected
+                  </p>
+
+                  <p className="font-medium mt-1">
+                    {chapters.length}
+                  </p>
+                </div>
+
+              </div>
+
+              {/* Chapters */}
+              {chapters.length > 0 && (
+                <div className="bg-white rounded-lg border p-4">
+
+                  <h3 className="font-semibold text-[#2f261f]">
+                    Chapters Detected
+                  </h3>
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {chapters.map((chapter) => (
+                      <span
+                        key={chapter}
+                        className="px-3 py-1.5 rounded-full bg-[#f5eee4] border border-[#d8cbb8] text-sm text-[#4b4b4b]"
+                      >
+                        {chapter}
+                      </span>
+                    ))}
+                  </div>
+
+                </div>
+              )}
+
+              {chapters.length === 0 && (
+                <div className="bg-white rounded-lg border p-4 text-sm text-gray-500">
+                  No chapter information was detected
+                  in this dataset.
+                </div>
+              )}
+
+            </div>
+          )}
+
+          {/* Upload button */}
+          <div className="pt-2">
+
+            <button
+              type="button"
+              disabled={
+                !dataset ||
+                !course ||
+                !cls ||
+                !subject.trim() ||
+                uploading
+              }
+              onClick={handleUpload}
+              className="bg-[#7a233b] hover:bg-[#681d34] disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition"
+            >
+              {uploading
+                ? "Uploading..."
+                : "Upload Dataset"}
+            </button>
+
+          </div>
+
+        </div>
       </div>
     </DashboardLayout>
   );

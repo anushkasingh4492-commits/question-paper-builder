@@ -9,6 +9,7 @@ import {
   BookOpen,
   Folder,
   FileText,
+  ShieldCheck,
 } from "lucide-react";
 
 const menuItems = [
@@ -44,8 +45,18 @@ const menuItems = [
   },
 ];
 
+const adminItem = {
+  title: "Admin Panel",
+  icon: ShieldCheck,
+  href: "/admin",
+};
+
 export default function Sidebar() {
   const pathname = usePathname();
+
+  const isAdminActive =
+    pathname === adminItem.href ||
+    pathname.startsWith(`${adminItem.href}/`);
 
   return (
     <aside className="fixed left-0 top-0 z-40 flex h-screen w-[248px] flex-col border-r border-[var(--color-border)] bg-[var(--color-surface)]">
@@ -97,6 +108,22 @@ export default function Sidebar() {
             </Link>
           );
         })}
+
+        {/* Admin Panel */}
+        <div className="my-3 border-t border-[var(--color-border)]" />
+
+        <Link
+          href={adminItem.href}
+          className={`flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-sm transition-colors duration-150 ${
+            isAdminActive
+              ? "bg-white text-[#7b2140] border border-[#d8cbb8]"
+              : "text-[#4b4b4b] hover:bg-[#f5eee4]"
+          }`}
+        >
+          <ShieldCheck size={18} strokeWidth={1.7} />
+
+          <span className="font-medium">Admin Panel</span>
+        </Link>
       </nav>
 
       {/* Footer */}

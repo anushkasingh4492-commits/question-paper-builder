@@ -9,29 +9,19 @@ export default function AdminPage() {
       href: "/admin/uploads",
     },
     {
-  title: "Dataset Manager",
-  description: "Manage uploaded datasets",
-  href: "/admin/datasets",
-},
-    {
-      title: "Courses",
-      description: "Manage courses and boards",
-      href: "/admin/courses",
-    },
-    {
-      title: "Subjects",
-      description: "Manage subjects",
-      href: "/admin/subjects",
-    },
-    {
-      title: "Chapters",
-      description: "Manage chapters",
-      href: "/admin/chapters",
+      title: "Dataset Manager",
+      description: "Manage uploaded datasets",
+      href: "/admin/datasets",
     },
     {
       title: "Users",
-      description: "Manage users",
+      description: "Manage users and access",
       href: "/admin/users",
+    },
+    {
+      title: "All Papers",
+      description: "View papers created by all users",
+      href: "/admin/papers",
     },
   ];
 
@@ -43,8 +33,8 @@ export default function AdminPage() {
             Admin Panel
           </h1>
 
-          <p className="var(--color-text-muted)500 mt-2">
-            Manage datasets, courses, subjects and users.
+          <p className="text-gray-500 mt-2">
+            Manage datasets, users and papers.
           </p>
         </div>
 
@@ -53,13 +43,13 @@ export default function AdminPage() {
             <Link
               key={card.title}
               href={card.href}
-              className="border rounded-xl p-6 hover:bg-[#7a233b]50 transition"
+              className="border rounded-xl p-6 hover:bg-[#7a233b]/10 transition"
             >
               <h2 className="text-xl font-semibold">
                 {card.title}
               </h2>
 
-              <p className="var(--color-text-muted)500 mt-2">
+              <p className="text-gray-500 mt-2">
                 {card.description}
               </p>
             </Link>

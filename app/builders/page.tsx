@@ -1282,7 +1282,7 @@ export default function BuildersPage() {
      GENERATE PREVIEW
   ======================================================= */
 
-  function generatePreview() {
+  async function generatePreview() {
     const paper = {
       id: Date.now(),
 
@@ -1326,7 +1326,35 @@ export default function BuildersPage() {
           "savedPapers"
         ) || "[]"
       );
+    // Save a shared copy for the Admin/Head
+    try {
+      const username =
+        localStorage.getItem("username") ||
+        "Unknown User";
 
+      const instituteCode =
+        localStorage.getItem("instituteCode") ||
+        "Unknown Institute";
+
+      await fetch("/api/papers", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id: String(paper.id),
+          title: paper.title || "Untitled Paper",
+          createdBy: username,
+          instituteCode,
+          paperData: paper,
+        }),
+      });
+    } catch (error) {
+      console.error(
+        "Could not save shared paper:",
+        error
+      );
+    }
     saved.unshift(paper);
 
     localStorage.setItem(

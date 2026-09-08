@@ -28,7 +28,16 @@ function normalizeText(value: unknown) {
     .trim()
     .toLowerCase();
 }
+function shuffle<T>(arr: T[]) {
+  const copy = [...arr];
 
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
 function getQuestionChapter(question: Question) {
   return String(
     (question as any)?.chapter?.title ?? ""
@@ -652,7 +661,7 @@ export default function BuildersPage() {
         );
       }
 
-      setAllQuestions(result);
+  setAllQuestions(shuffle(result));
     } catch (error) {
       console.error(
         "Failed to load questions:",

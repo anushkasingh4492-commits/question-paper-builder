@@ -453,58 +453,54 @@ localStorage.setItem(
             </div>
           </section>
 
-          {/* ----------------------------------------
-              Question count
-          ----------------------------------------- */}
+          {mode === "auto" && (
+            <section className="mb-8">
+              <label
+                htmlFor="question-count"
+                className="mb-2 block text-sm font-semibold text-[var(--color-text)]"
+              >
+                Number of questions
+              </label>
 
-          <section className="mb-8">
-            <label
-              htmlFor="question-count"
-              className="mb-2 block text-sm font-semibold text-[var(--color-text)]"
-            >
-              Number of questions
-            </label>
+              <input
+                id="question-count"
+                type="number"
+                min={1}
+                max={100}
+                value={count}
+                onChange={(e) => setCount(Number(e.target.value))}
+                className="w-32 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-colors duration-150 focus:border-[var(--color-brand)]"
+              />
+            </section>
+          )}
 
-            <input
-              id="question-count"
-              type="number"
-              min={1}
-              max={100}
-              value={count}
-              onChange={(e) =>
-                setCount(Number(e.target.value))
-              }
-              className="w-32 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-colors duration-150 focus:border-[var(--color-brand)]"
-            />
-          </section>
-<div className="mb-6">
-  <label className="font-medium block mb-2">
-    Marks Per Question
-  </label>
+          {mode === "auto" && (
+            <div className="mb-6">
+              <label className="mb-2 block font-medium">
+                Marks Per Question
+              </label>
 
-  <input
-    type="number"
-    min={1}
-    max={100}
-    value={marksPerQuestion}
-    onChange={(e) =>
-      setMarksPerQuestion(
-        Math.max(1, Number(e.target.value))
-      )
-    }
-    className="w-32 border rounded-lg p-3"
-  />
+              <input
+                type="number"
+                min={1}
+                max={100}
+                value={marksPerQuestion}
+                onChange={(e) =>
+                  setMarksPerQuestion(
+                    Math.max(1, Number(e.target.value))
+                  )
+                }
+                className="w-32 rounded-lg border p-3"
+              />
 
-  <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-    Total Marks:{" "}
-    <strong>
-      {count * marksPerQuestion}
-    </strong>
-  </p>
-</div>
-          {/* ----------------------------------------
-              Paper details
-          ----------------------------------------- */}
+              <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+                Total Marks:{" "}
+                <strong>
+                  {count * marksPerQuestion}
+                </strong>
+              </p>
+            </div>
+          )}
 
           <section className="border-t border-[var(--color-border)] pt-8">
 

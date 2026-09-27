@@ -20,27 +20,40 @@ export default function AdminUsersPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  async function loadUsers() {
-    try {
-      setLoading(true);
+async function loadUsers() {
+  try {
+    const res = await fetch("/api/users");
 
-      const response = await fetch("/api/users");
-      const data = await response.json();
+    const text = await res.text();
 
-      if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Failed to load users."
-        );
-      }
+    console.log("API STATUS:", res.status);
+    console.log("API RESPONSE:", text);
 
-      setUsers(data.users || []);
-    } catch (error) {
-      console.error(error);
-      setError("Unable to load users.");
-    } finally {
-      setLoading(false);
+    if (!res.ok) {
+      throw new Error(
+        `Failed to fetch users: ${res.status} ${res.statusText} - ${text}`
+      );
     }
+
+    const data = JSON.parse(text);
+
+    if (!data.success) {
+      throw new Error(data.message || "Failed to load users.");
+    }
+
+    setUsers(data.users || []);
+  } catch (err) {
+    console.error("USER FETCH ERROR:", err);
+
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Unable to load users."
+    );
+  } finally {
+    setLoading(false);
   }
+}
 
   useEffect(() => {
     loadUsers();

@@ -2,22 +2,15 @@
 
 import React from "react";
 import { useDroppable } from "@dnd-kit/core";
-import {
-  SortableContext,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-
+import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { Question } from "@/types/question";
 import SortableQuestion from "./SortableQuestion";
 
 interface Props {
   questions: Question[];
   removeQuestion: (id: string) => void;
-  setOrTarget: React.Dispatch<
-    React.SetStateAction<Question | null>
-  >;
+  setOrTarget: React.Dispatch<React.SetStateAction<Question | null>>;
   orTarget: Question | null;
-
   template: any;
   schoolName: string;
   examName: string;
@@ -28,6 +21,7 @@ interface Props {
   totalMarks: number;
   instructions: string;
 }
+
 export default function PaperCanvas({
   questions,
   removeQuestion,
@@ -43,61 +37,77 @@ export default function PaperCanvas({
   totalMarks,
   instructions,
 }: Props) {
-  const { isOver, setNodeRef } = useDroppable({
-    id: "paper-drop-zone",
-  });
+  const { isOver, setNodeRef } = useDroppable({ id: "paper-drop-zone" });
 
   return (
     <div
       ref={setNodeRef}
-      className={`min-h-[650px] rounded-xl border-2 border-dashed p-5 transition ${
+      className={`relative mx-auto min-h-[720px] w-full max-w-[760px] rounded-[8px] border bg-white p-8 shadow-[0_16px_40px_rgba(47,38,31,0.10)] transition ${
         isOver
-          ? "border-blue-600 bg-[#7a233b]50"
-          : "var(--color-border)-300"
+          ? "border-[var(--color-brand)] ring-4 ring-[rgba(122,35,59,0.12)]"
+          : "border-[var(--color-border)]"
       }`}
     >
-     <div
-  className="text-center border-b pb-5 mb-6"
-  style={{
-    color: template.headerColor,
-    fontFamily: template.fontFamily,
-  }}
->
-  <h1
-    style={{
-      fontSize: template.headingFont,
-      fontWeight: "bold",
-    }}
-  >
-    {schoolName}
-  </h1>
+      <div
+        className="border-b-2 pb-5"
+        style={{ borderColor: template.headerColor || "#7a233b" }}
+      >
+        <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-4 text-sm">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+              Institute
+            </p>
+            <h2
+              className="mt-1 text-xl font-bold"
+              style={{
+                fontFamily: template.fontFamily,
+                color: template.headerTextColor || template.headerColor,
+              }}
+            >
+              {schoolName || "Institute Name"}
+            </h2>
+          </div>
 
-  <h2 className="text-xl mt-2">
-    {examName}
-  </h2>
+          <div className="text-center">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+              Examination
+            </p>
+            <h3 className="mt-1 text-lg font-semibold">{examName || "Question Paper"}</h3>
+          </div>
 
-  <p>
-    {className} | {subjectName}
-  </p>
+          <div className="text-right">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
+              Subject
+            </p>
+            <p className="mt-1 font-semibold">{subjectName || "—"}</p>
+            <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+              {className || "Class"}
+            </p>
+          </div>
+        </div>
 
-  <p>
-    Date: {examDate || "________"}
-  </p>
+        <div className="mt-4 grid grid-cols-3 gap-3 rounded-[8px] bg-[var(--color-surface-muted)] px-4 py-3 text-xs">
+          <span>Date: {examDate || "________"}</span>
+          <span className="text-center">Time: {duration || "________"}</span>
+          <span className="text-right">Maximum Marks: {totalMarks}</span>
+        </div>
+      </div>
 
-  <div className="flex justify-between mt-3 text-black">
-    <span>Duration: {duration}</span>
-
-    <span>Total Marks: {totalMarks}</span>
-  </div>
-
-  <div className="mt-4 text-left whitespace-pre-line var(--color-text-muted)700">
-    {instructions}
-  </div>
-</div>
+      <div className="mt-5 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+          General Instructions
+        </p>
+        <div className="mt-2 space-y-1 text-sm leading-6 whitespace-pre-line">
+          {instructions || "Add your instructions here."}
+        </div>
+      </div>
 
       {questions.length === 0 && (
-        <div className="text-center var(--color-text-muted)400 mt-24">
-          Drag questions here
+        <div className="my-10 rounded-[12px] border-2 border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-6 py-16 text-center">
+          <p className="font-semibold text-[var(--color-text)]">Drop questions here</p>
+          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+            Drag a question from Suggested Questions into this paper.
+          </p>
         </div>
       )}
 
@@ -105,111 +115,95 @@ export default function PaperCanvas({
         items={questions.map((q) => q.id)}
         strategy={verticalListSortingStrategy}
       >
-        {questions.map((q, index) => (
-          <SortableQuestion
-            key={q.id}
-            question={q}
-          >
-            <div
-              className={`rounded-xl border p-5 mb-5 transition-all ${
-                orTarget?.id === q.id
-                  ? "border-orange-500 bg-orange-50 shadow-lg"
-                  : "var(--color-border)-300 bg-white"
-              }`}
-            >
-              {/* Header */}
-              <div className="flex justify-between items-start gap-4">
-                <div className="flex-1">
-                 <h3
-  style={{
-    fontFamily: template.fontFamily,
-    fontSize: template.questionFont,
-    lineHeight:
-      template.spacing === "compact"
-        ? "1.4"
-        : template.spacing === "normal"
-        ? "1.7"
-        : "2.1",
-  }}
->
-  <strong>Q{index + 1}.</strong> {q.stem}
-</h3>
-{template.showMarks && (
-  <div className="text-sm text-blue-600 mt-2">
-    Marks: {(q as any).marks ?? (q as any).mark}
-  </div>
-)}
-                  <p className="text-sm var(--color-text-muted)500 mt-1">
-                    {q.subject} • {q.chapter.title}
-                  </p>
+        <div className="mt-7 space-y-5">
+          {questions.map((q, index) => (
+            <SortableQuestion key={q.id} question={q}>
+              <div
+                className={`rounded-[10px] border p-5 ${
+                  orTarget?.id === q.id
+                    ? "border-orange-400 bg-orange-50"
+                    : "border-[var(--color-border)]"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start gap-3">
+                      <span className="shrink-0 font-semibold">Q{index + 1}.</span>
+                      <p
+                        className="font-medium leading-7"
+                        style={{
+                          fontFamily: template.fontFamily,
+                          fontSize: template.questionFont,
+                        }}
+                      >
+                        {q.stem}
+                      </p>
+                    </div>
+
+                    {Array.isArray(q.options) && q.options.length > 0 && (
+                      <div className="ml-8 mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
+                        {q.options.map((option) => (
+                          <div key={option.id}>
+                            <span className="font-semibold">{option.id}.</span> {option.text}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {template.showMarks && (
+                      <p className="ml-8 mt-3 text-xs font-semibold text-[var(--color-brand)]">
+                        {Number((q as any).marks ?? (q as any).mark ?? 1)} marks
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex shrink-0 gap-2">
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setOrTarget(q);
+                      }}
+                      className={`rounded-[7px] px-3 py-2 text-xs font-semibold text-white ${
+                        orTarget?.id === q.id
+                          ? "bg-orange-700"
+                          : "bg-orange-500 hover:bg-orange-600"
+                      }`}
+                    >
+                      {orTarget?.id === q.id ? "Adding OR" : "+ OR"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeQuestion(q.id)}
+                      className="rounded-[7px] border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setOrTarget(q);
-                  }}
-                  className={`px-4 py-2 rounded text-white transition ${
-                    orTarget?.id === q.id
-                      ? "bg-orange-700"
-                      : "bg-orange-500 hover:bg-orange-600"
-                  }`}
-                >
-                  {orTarget?.id === q.id
-                    ? "Adding OR..."
-                    : "+ OR"}
-                </button>
-              </div>
-
-              {/* Remove */}
-              <div className="mt-4">
-                <button
-                  type="button"
-                  onClick={() => removeQuestion(q.id)}
-                  className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded"
-                >
-                  Remove Question
-                </button>
-              </div>
-
-              {/* OR Questions */}
-              {q.orQuestions &&
-                q.orQuestions.length > 0 && (
-                  <div className="mt-6">
-                    {q.orQuestions.map((orQ, index) => (
-                      <div
-                        key={`${orQ.id}-${index}`}
-                        className="ml-8 mt-4 border-l-4 border-orange-500 bg-orange-50 pl-4 py-3 rounded-r-lg"
-                      >
-                        <div className="font-bold text-orange-600">
+                {q.orQuestions?.length ? (
+                  <div className="mt-5 border-t border-orange-200 pt-4">
+                    {q.orQuestions.map((orQ, orIndex) => (
+                      <div key={`${orQ.id}-${orIndex}`} className="mt-3 rounded-[8px] bg-orange-50 p-4">
+                        <div className="text-center text-xs font-bold uppercase tracking-wide text-orange-700">
                           OR
                         </div>
-
-                        <div className="mt-2">
-                          {orQ.stem}
-                        </div>
-
-                        <div className="mt-2 text-sm var(--color-text-muted)500">
-                          {orQ.subject} • {orQ.chapter.title}
-                        </div>
+                        <p className="mt-2 text-sm leading-6">{orQ.stem}</p>
                       </div>
                     ))}
                   </div>
-                )}
-            </div>
-          </SortableQuestion>
-        ))}
+                ) : null}
+              </div>
+            </SortableQuestion>
+          ))}
+        </div>
       </SortableContext>
-      <hr className="mt-8 mb-3" />
 
-<div className="flex justify-between text-sm var(--color-text-muted)500">
-  <span>{template.footer}</span>
-
-  {template.showPageNumbers && (
-    <span>Page 1</span>
-  )}
-</div>
+      <div className="mt-8 flex items-center justify-between border-t border-[var(--color-border)] pt-4 text-xs text-[var(--color-text-muted)]">
+        <span>{template.footer || "All the Best!"}</span>
+        {template.showPageNumbers && <span>Page 1</span>}
+      </div>
     </div>
   );
 }

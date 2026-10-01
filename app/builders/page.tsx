@@ -14,7 +14,10 @@ import {
   DragEndEvent,
   DragOverlay,
   DragStartEvent,
+  PointerSensor,
   closestCenter,
+  useSensor,
+  useSensors,
 } from "@dnd-kit/core";
 
 import { arrayMove } from "@dnd-kit/sortable";
@@ -93,6 +96,17 @@ function isPYQ(question: Question) {
       "PYQ" ||
     String(q?.type ?? "").toUpperCase() === "PYQ"
   );
+}
+
+function getField(question: Question, fields: string[]) {
+  const q = question as any;
+  for (const field of fields) {
+    const value = q?.[field] ?? q?.metadata?.[field] ?? q?.question?.[field];
+    if (value !== undefined && value !== null && String(value).trim() !== "") {
+      return String(value).trim();
+    }
+  }
+  return "Not specified";
 }
 
 /* =========================================================
@@ -181,6 +195,11 @@ export default function BuildersPage() {
   const [questionSourceFilter, setQuestionSourceFilter] =
     useState("all");
 
+  const [questionBankFilter, setQuestionBankFilter] = useState("All");
+  const [marksFilter, setMarksFilter] = useState("All");
+  const [lengthFilter, setLengthFilter] = useState("All");
+  const [previousPaperFilter, setPreviousPaperFilter] = useState("All");
+
   const [search, setSearch] = useState("");
 
   const [page, setPage] = useState(1);
@@ -193,6 +212,12 @@ export default function BuildersPage() {
 
   const [orTarget, setOrTarget] =
     useState<Question | null>(null);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: { distance: 8 },
+    })
+  );
 
   /* =======================================================
      TEMPLATE
@@ -989,33 +1014,32 @@ export default function BuildersPage() {
 
   /* =======================================================
      QUESTION TYPES
+
+     Build this list from the actual normalized question data.
+     The dataset contains more than just MCQ and Assertion-Reason
+     (for example Short Answer, Long Answer, Case Study, Numerical,
+     True/False with Reasons, etc.), so every real type is available
+     in the Builder filter.
   ======================================================= */
 
-  const questionTypes =
-    useMemo(() => {
-      const unique =
-        new Set<string>();
+  const questionTypes = useMemo(() => {
+    const unique = new Set<string>();
 
-      allQuestions.forEach(
-        (question) => {
-          const type =
-            getQuestionType(
-              question
-            );
+    allQuestions.forEach((question) => {
+      const type = getQuestionType(question).trim();
+      if (type) unique.add(type);
+    });
 
-          if (type) {
-            unique.add(type);
-          }
-        }
-      );
-
-      return [
-        "All",
-        ...Array.from(
-          unique
-        ).sort(),
-      ];
-    }, [allQuestions]);
+    return [
+      "All",
+      ...Array.from(unique).sort((a, b) =>
+        a.localeCompare(b, undefined, {
+          numeric: true,
+          sensitivity: "base",
+        })
+      ),
+    ];
+  }, [allQuestions]);
 
   /* =======================================================
      DIFFICULTIES
@@ -1028,9 +1052,34 @@ export default function BuildersPage() {
     "Hard",
   ];
 
+  const filterOptions = useMemo(() => {
+    const values = (fields: string[]) =>
+      Array.from(
+        new Set(
+          allQuestions.map((question) => getField(question, fields))
+        )
+      )
+        .filter((value) => value !== "Not specified")
+        .sort((a, b) => a.localeCompare(b));
+
+    return {
+      questionBank: values(["question_bank", "questionBank", "bank"]),
+      length: values(["length", "question_length"]),
+      previousPaper: ["Previous year", "PYQ"].filter((value) =>
+        allQuestions.some((question) => value === "PYQ" ? isPYQ(question) : Boolean((question as any)?.pyq_year))
+      ),
+      marks: Array.from(
+        new Set(allQuestions.map((question) => Number((question as any)?.marks ?? (question as any)?.mark ?? 1)))
+      )
+        .filter((value) => Number.isFinite(value))
+        .sort((a, b) => a - b)
+        .map(String),
+    };
+  }, [allQuestions]);
+
   /* =======================================================
      FILTER QUESTIONS
-     
+
      IMPORTANT:
      Selected questions are removed here.
   ======================================================= */
@@ -1118,6 +1167,16 @@ export default function BuildersPage() {
             }
           }
 
+          const questionBank = getField(question, ["question_bank", "questionBank", "bank"]);
+          const length = getField(question, ["length", "question_length"]);
+          const marks = String((question as any)?.marks ?? (question as any)?.mark ?? 1);
+
+          if (questionBankFilter !== "All" && questionBank !== questionBankFilter) return false;
+          if (marksFilter !== "All" && marks !== marksFilter) return false;
+          if (lengthFilter !== "All" && length !== lengthFilter) return false;
+          if (previousPaperFilter === "PYQ" && !isPYQ(question)) return false;
+          if (previousPaperFilter === "Previous year" && !(isPYQ(question) || Boolean((question as any)?.pyq_year))) return false;
+
           /*
            * SEARCH
            */
@@ -1161,6 +1220,10 @@ export default function BuildersPage() {
       difficulty,
       questionType,
       questionSourceFilter,
+      questionBankFilter,
+      marksFilter,
+      lengthFilter,
+      previousPaperFilter,
       search,
     ]);
 
@@ -1262,6 +1325,10 @@ export default function BuildersPage() {
     setDifficulty("All");
     setQuestionType("All");
     setQuestionSourceFilter("all");
+    setQuestionBankFilter("All");
+    setMarksFilter("All");
+    setLengthFilter("All");
+    setPreviousPaperFilter("All");
     setSearch("");
     setPage(1);
   }
@@ -1435,6 +1502,7 @@ export default function BuildersPage() {
 
   return (
     <DndContext
+      sensors={sensors}
       collisionDetection={
         closestCenter
       }
@@ -1507,7 +1575,7 @@ export default function BuildersPage() {
 
                 <div>
                   <h2 className="text-xl font-semibold text-[var(--color-text)]">
-                    Question Bank
+                    Suggested Questions
                   </h2>
 
                   <p className="mt-1 text-sm text-[var(--color-text-muted)]">
@@ -1531,127 +1599,95 @@ export default function BuildersPage() {
                   FILTERS
               ================================================= */}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+              <div className="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4 mb-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                  {[
+                    ["Question Bank", questionBankFilter, setQuestionBankFilter, filterOptions.questionBank],
+                    ["Marks", marksFilter, setMarksFilter, filterOptions.marks],
+                    ["Length", lengthFilter, setLengthFilter, filterOptions.length],
+                  ].map(([label, value, setter, options]) => (
+                    <label key={label as string} className="block">
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                        {label as string}
+                      </span>
+                      <select
+                        value={value as string}
+                        onChange={(e) => {
+                          (setter as (value: string) => void)(e.target.value);
+                          setPage(1);
+                        }}
+                        className="w-full rounded-[8px] border border-[var(--color-border)] bg-white px-3 py-2.5 text-sm"
+                      >
+                        <option value="All">All</option>
+                        {(options as string[]).map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
 
-                {/* PYQ */}
-
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1">
-                    Source
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                      Difficulty
+                    </span>
+                    <select
+                      className="w-full rounded-[8px] border border-[var(--color-border)] bg-white px-3 py-2.5 text-sm"
+                      value={difficulty}
+                      onChange={(e) => { setDifficulty(e.target.value); setPage(1); }}
+                    >
+                      {difficulties.map((item) => (
+                        <option key={item} value={item}>{item === "All" ? "All Difficulties" : item}</option>
+                      ))}
+                    </select>
                   </label>
 
-                  <select
-                    className="border border-[var(--color-border)] rounded-lg p-2.5 w-full bg-white"
-                    value={
-                      questionSourceFilter
-                    }
-                    onChange={(e) => {
-                      setQuestionSourceFilter(
-                        e.target.value
-                      );
-                      setPage(1);
-                    }}
-                  >
-                    <option value="all">
-                      All Sources
-                    </option>
-
-                    <option value="pyq">
-                      PYQ Only
-                    </option>
-                  </select>
-                </div>
-
-                {/* DIFFICULTY */}
-
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1">
-                    Difficulty
-                  </label>
-
-                  <select
-                    className="border border-[var(--color-border)] rounded-lg p-2.5 w-full bg-white"
-                    value={
-                      difficulty
-                    }
-                    onChange={(e) => {
-                      setDifficulty(
-                        e.target.value
-                      );
-                      setPage(1);
-                    }}
-                  >
-                    {difficulties.map(
-                      (item) => (
-                        <option
-                          key={item}
-                          value={item}
-                        >
-                          {item ===
-                          "All"
-                            ? "All Difficulties"
-                            : item}
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                      Question Type
+                    </span>
+                    <select
+                      className="w-full rounded-[8px] border border-[var(--color-border)] bg-white px-3 py-2.5 text-sm"
+                      value={questionType}
+                      onChange={(e) => { setQuestionType(e.target.value); setPage(1); }}
+                    >
+                      {questionTypes.map((item) => (
+                        <option key={item} value={item}>
+                          {item === "All" ? "All Types" : item === "Assertion-Reason" ? "Assertion & Reasoning" : item}
                         </option>
-                      )
-                    )}
-                  </select>
-                </div>
-
-                {/* QUESTION TYPE */}
-
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1">
-                    Question Type
+                      ))}
+                    </select>
                   </label>
 
-                  <select
-                    className="border border-[var(--color-border)] rounded-lg p-2.5 w-full bg-white"
-                    value={
-                      questionType
-                    }
-                    onChange={(e) => {
-                      setQuestionType(
-                        e.target.value
-                      );
-                      setPage(1);
-                    }}
-                  >
-                    {questionTypes.map(
-                      (item) => (
-                        <option
-                          key={item}
-                          value={item}
-                        >
-                          {item ===
-                          "All"
-                            ? "All Types"
-                            : item}
-                        </option>
-                      )
-                    )}
-                  </select>
-                </div>
-
-                {/* SEARCH */}
-
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--color-text-muted)] mb-1">
-                    Search
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                      Previous paper
+                    </span>
+                    <select
+                      className="w-full rounded-[8px] border border-[var(--color-border)] bg-white px-3 py-2.5 text-sm"
+                      value={previousPaperFilter}
+                      onChange={(e) => { setPreviousPaperFilter(e.target.value); setPage(1); }}
+                    >
+                      <option value="All">All Papers</option>
+                      {filterOptions.previousPaper.map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
+                    </select>
                   </label>
 
-                  <input
-                    className="border border-[var(--color-border)] rounded-lg p-2.5 w-full bg-white"
-                    placeholder="Search questions..."
-                    value={search}
-                    onChange={(e) => {
-                      setSearch(
-                        e.target.value
-                      );
-                      setPage(1);
-                    }}
-                  />
+                  <label className="block sm:col-span-2 xl:col-span-2">
+                    <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                      Search
+                    </span>
+                    <input
+                      className="w-full rounded-[8px] border border-[var(--color-border)] bg-white px-3 py-2.5 text-sm"
+                      placeholder="Search questions..."
+                      value={search}
+                      onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+                    />
+                  </label>
                 </div>
-
               </div>
 
               {/* RESET */}
@@ -1830,184 +1866,98 @@ export default function BuildersPage() {
             </div>
 
             {/* =================================================
-                YOUR PAPER
+                ADDED QUESTIONS / PAPER
             ================================================= */}
 
-            <div className="border border-[var(--color-border)] rounded-xl p-5 bg-white">
+            <div className="rounded-[14px] border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-card)]">
+              <div className="flex items-center justify-between gap-3 mb-5">
+                <div>
+                  <h2 className="text-xl font-semibold">
+                    Added Questions ({paperQuestions.length})
+                  </h2>
+                  <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+                    Drag questions to reorder them. Drop a suggested question anywhere on the paper.
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[var(--color-paper-100)] px-3 py-1 text-xs font-semibold text-[var(--color-brand)]">
+                  {totalMarks} marks
+                </span>
+              </div>
 
-              <h2 className="text-xl font-semibold mb-5">
-                Your Paper
-              </h2>
+              <div className="mb-5 grid grid-cols-2 gap-3">
+                {[
+                  ["Institute", schoolName, setSchoolName],
+                  ["Exam", examName, setExamName],
+                  ["Class", className, setClassName],
+                  ["Paper title", paperTitle, setPaperTitle],
+                ].map(([label, value, setter]) => (
+                  <label key={label as string} className="block">
+                    <span className="mb-1 block text-xs font-semibold text-[var(--color-text-muted)]">
+                      {label as string}
+                    </span>
+                    <input
+                      className="w-full rounded-[8px] border border-[var(--color-border)] p-2.5 text-sm"
+                      value={value as string}
+                      onChange={(e) => (setter as (value: string) => void)(e.target.value)}
+                    />
+                  </label>
+                ))}
+              </div>
 
-              {/* =================================================
-                  PAPER DETAILS
-              ================================================= */}
+              <div className="mb-5 grid grid-cols-2 gap-3">
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-[var(--color-text-muted)]">Date</span>
+                  <input
+                    type="date"
+                    className="w-full rounded-[8px] border border-[var(--color-border)] p-2.5 text-sm"
+                    value={examDate}
+                    onChange={(e) => setExamDate(e.target.value)}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-[var(--color-text-muted)]">Duration</span>
+                  <input
+                    className="w-full rounded-[8px] border border-[var(--color-border)] p-2.5 text-sm"
+                    value={duration}
+                    onChange={(e) => setDuration(e.target.value)}
+                  />
+                </label>
+              </div>
 
-              <div className="space-y-3 mb-5">
-
-                <input
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full"
-                  placeholder="Institute Name"
-                  value={
-                    schoolName
-                  }
-                  onChange={(e) =>
-                    setSchoolName(
-                      e.target.value
-                    )
-                  }
-                />
-
-                <input
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full"
-                  placeholder="Exam Name"
-                  value={
-                    examName
-                  }
-                  onChange={(e) =>
-                    setExamName(
-                      e.target.value
-                    )
-                  }
-                />
-
-                <input
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full"
-                  placeholder="Class"
-                  value={
-                    className
-                  }
-                  onChange={(e) =>
-                    setClassName(
-                      e.target.value
-                    )
-                  }
-                />
-
-                <input
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full bg-gray-50"
-                  placeholder="Subject"
-                  value={
-                    subjectName
-                  }
-                  readOnly
-                />
-
-                <input
-                  type="date"
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full"
-                  value={
-                    examDate
-                  }
-                  onChange={(e) =>
-                    setExamDate(
-                      e.target.value
-                    )
-                  }
-                />
-
-                <input
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full"
-                  placeholder="Paper Title"
-                  value={
-                    paperTitle
-                  }
-                  onChange={(e) =>
-                    setPaperTitle(
-                      e.target.value
-                    )
-                  }
-                />
-
-                <input
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full"
-                  placeholder="Duration"
-                  value={
-                    duration
-                  }
-                  onChange={(e) =>
-                    setDuration(
-                      e.target.value
-                    )
-                  }
-                />
-
-                <input
-                  type="number"
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full"
-                  placeholder="Total Marks"
-                  value={
-                    totalMarks
-                  }
-                  onChange={(e) =>
-                    setTotalMarks(
-                      Number(
-                        e.target.value
-                      )
-                    )
-                  }
-                />
-
+              <label className="mb-5 block">
+                <span className="mb-1 block text-xs font-semibold text-[var(--color-text-muted)]">Instructions</span>
                 <textarea
-                  className="border border-[var(--color-border)] rounded-lg p-2.5 w-full h-32"
-                  placeholder="Instructions"
-                  value={
-                    instructions
-                  }
-                  onChange={(e) =>
-                    setInstructions(
-                      e.target.value
-                    )
-                  }
+                  className="h-24 w-full rounded-[8px] border border-[var(--color-border)] p-2.5 text-sm"
+                  value={instructions}
+                  onChange={(e) => setInstructions(e.target.value)}
                 />
+              </label>
 
-              </div>
+              <PaperCanvas {...paperCanvasProps} />
 
-              {/* =================================================
-                  PAPER CANVAS
-              ================================================= */}
-
-              <div id="paper-drop-zone">
-
-                <PaperCanvas
-                  {...paperCanvasProps}
-                />
-
-              </div>
-
-              {/* =================================================
-                  ACTIONS
-              ================================================= */}
-
-              <div className="mt-5">
-
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 <button
                   type="button"
-                  className="border border-[var(--color-brand)] text-[var(--color-brand)] px-4 py-2 rounded-lg"
-                  onClick={
-                    savePreset
-                  }
+                  className="rounded-[8px] border border-[var(--color-brand)] px-4 py-2.5 text-sm font-semibold text-[var(--color-brand)]"
+                  onClick={savePreset}
                 >
-                  Save Preset
+                  Save preset
                 </button>
-
                 <button
                   type="button"
-                  className="w-full bg-[var(--color-brand)] text-white py-3 rounded-lg mt-4"
-                  onClick={
-                    generatePreview
-                  }
+                  className="rounded-[8px] border border-[var(--color-border)] px-4 py-2.5 text-sm font-semibold"
+                  onClick={saveDraft}
                 >
-                  Generate Preview
+                  Save draft
                 </button>
-<button
-  onClick={saveDraft}
-  className="bg-yellow-500 text-white px-4 py-2 rounded-lg w-full mt-3"
->
-  💾 Save Draft
-</button>
+                <button
+                  type="button"
+                  className="rounded-[8px] bg-[var(--color-brand)] px-4 py-2.5 text-sm font-semibold text-white"
+                  onClick={generatePreview}
+                >
+                  Open preview
+                </button>
               </div>
-
             </div>
 
           </div>

@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
+import { GripVertical } from "lucide-react";
 import { useDraggable } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
-
 import type { Question } from "@/types/question";
 
 interface Props {
@@ -19,86 +19,66 @@ export default function QuestionCard({ question }: Props) {
     isDragging,
   } = useDraggable({
     id: question.id,
-    data: {
-      question,
-    },
+    data: { question },
   });
 
   const style: React.CSSProperties = {
     transform: CSS.Translate.toString(transform),
-    opacity: isDragging ? 0.5 : 1,
+    opacity: isDragging ? 0.45 : 1,
   };
 
   return (
     <article
       ref={setNodeRef}
       style={style}
-      {...listeners}
-      {...attributes}
-      className="bg-white border border-[var(--color-border)] rounded-xl p-4 cursor-grab active:cursor-grabbing hover:shadow-md transition-shadow"
+      className="group rounded-[12px] border border-[var(--color-border)] bg-white p-4 transition hover:border-[var(--color-brand)] hover:shadow-[var(--shadow-card)]"
     >
-      {/* Question header */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex-1">
-          <p className="text-sm font-semibold text-[var(--color-brand)]">
-            {question.type || "Question"}
-          </p>
+      <div className="flex items-start gap-3">
+        <button
+          type="button"
+          {...listeners}
+          {...attributes}
+          className="mt-0.5 flex h-9 w-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-text-muted)] active:cursor-grabbing"
+          aria-label="Drag question"
+          title="Drag question"
+        >
+          <GripVertical size={18} />
+        </button>
 
-          <p className="mt-2 text-sm font-medium text-[var(--color-text)] leading-6">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-[13px] font-semibold text-[var(--color-brand)]">
+              {question.type || "Question"}
+            </p>
+            <span className="shrink-0 rounded-full bg-[var(--color-paper-100)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-brand)]">
+              {Number((question as any).marks ?? (question as any).mark ?? 1)} marks
+            </span>
+          </div>
+
+          <p className="mt-2 text-sm font-medium leading-6 text-[var(--color-text)]">
             {question.stem}
           </p>
+
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-text-muted)]">
+            {question.subject && <span>{question.subject}</span>}
+            {question.chapter?.title && <span>{question.chapter.title}</span>}
+            {question.difficulty && <span>{question.difficulty}</span>}
+          </div>
+
+          {Array.isArray(question.options) && question.options.length > 0 && (
+            <div className="mt-3 grid gap-1 text-xs text-[var(--color-text-muted)] sm:grid-cols-2">
+              {question.options.slice(0, 4).map((option, index) => (
+                <div key={option.id || index} className="flex gap-2">
+                  <span className="font-semibold text-[var(--color-text)]">
+                    {option.id || String.fromCharCode(65 + index)}.
+                  </span>
+                  <span className="line-clamp-2">{option.text}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Question information */}
-      <div className="mt-4 space-y-2">
-        {question.subject && (
-          <div className="flex gap-2 text-sm text-[var(--color-text)]">
-            <span className="font-semibold">Subject:</span>
-            <span>{question.subject}</span>
-          </div>
-        )}
-
-        {question.chapter?.title && (
-          <div className="flex gap-2 text-sm text-[var(--color-text)]">
-            <span className="font-semibold">Chapter:</span>
-            <span>{question.chapter.title}</span>
-          </div>
-        )}
-
-        {question.difficulty && (
-          <div className="flex gap-2 text-sm text-[var(--color-text)]">
-            <span className="font-semibold">Difficulty:</span>
-            <span>{question.difficulty}</span>
-          </div>
-        )}
-      </div>
-
-      {/* Options */}
-      {Array.isArray(question.options) &&
-        question.options.length > 0 && (
-          <div className="mt-4 space-y-2">
-            {question.options.map((option, index) => {
-              const optionId =
-                option?.id ?? `${question.id}-option-${index}`;
-
-              const optionText = option?.text ?? "";
-
-              return (
-                <div
-                  key={optionId}
-                  className="flex items-start gap-2 text-sm text-[var(--color-text)]"
-                >
-                  <span className="font-semibold">
-                    {String.fromCharCode(65 + index)}.
-                  </span>
-
-                  <span>{optionText}</span>
-                </div>
-              );
-            })}
-          </div>
-        )}
     </article>
   );
 }

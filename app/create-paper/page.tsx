@@ -28,14 +28,13 @@ export default function CreatePaper() {
   const [paperType, setPaperType] = useState("Class Test");
   const [examGroup, setExamGroup] = useState("Internal");
   const [testName, setTestName] = useState("");
-  const [questionType, setQuestionType] = useState("all");
-
   const [mode, setMode] = useState<"manual" | "auto">("manual");
-  const [count, setCount] = useState(10);
+  type GenerationRule = { count: number; marks: number };
+  const [generationRules, setGenerationRules] = useState<GenerationRule[]>([
+    { count: 10, marks: 1 },
+  ]);
 
   const [selectedChapters, setSelectedChapters] = useState<string[]>([]);
-  const [marksPerQuestion, setMarksPerQuestion] = useState(1);
-
   const [showChapters, setShowChapters] = useState(false);
 
   // --------------------------------------------------
@@ -46,39 +45,34 @@ export default function CreatePaper() {
     const savedBoard = localStorage.getItem("board");
     const savedClass = localStorage.getItem("class");
     const savedSubject = localStorage.getItem("subject");
-    const savedQuestionType =
-      localStorage.getItem("questionType");
-
     if (savedBoard) setBoard(savedBoard);
     if (savedClass) setStudentClass(savedClass);
     if (savedSubject) setSubject(savedSubject);
-    if (savedQuestionType) setQuestionType(savedQuestionType);
-
     const savedMode = localStorage.getItem("mode");
 
     if (savedMode === "manual" || savedMode === "auto") {
       setMode(savedMode);
     }
 
-    const savedCount = localStorage.getItem("count");
+    const savedRules = localStorage.getItem("generationRules");
 
-    if (savedCount) {
-      const value = Number(savedCount);
-
-      if (!Number.isNaN(value)) {
-        setCount(value);
+    if (savedRules) {
+      try {
+        const parsed = JSON.parse(savedRules);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setGenerationRules(
+            parsed
+              .map((rule) => ({
+                count: Math.max(1, Number(rule?.count) || 1),
+                marks: Math.max(1, Number(rule?.marks) || 1),
+              }))
+              .filter((rule) => Number.isFinite(rule.count) && Number.isFinite(rule.marks))
+          );
+        }
+      } catch {
+        // Keep the default generation rule.
       }
     }
-    const savedMarksPerQuestion =
-  localStorage.getItem("marksPerQuestion");
-
-if (savedMarksPerQuestion) {
-  const value = Number(savedMarksPerQuestion);
-
-  if (!Number.isNaN(value) && value > 0) {
-    setMarksPerQuestion(value);
-  }
-}
   }, []);
 
   // --------------------------------------------------
@@ -208,15 +202,6 @@ if (savedMarksPerQuestion) {
       }
 
      
-      if (questionType === "pyq") {
-  return (
-    q.is_pyq === true ||
-    q.source_type === "PYQ" ||
-    q.question_type === "PYQ" ||
-    q.type === "PYQ"
-  );
-}
-
       return true;
     });
   }
@@ -235,43 +220,49 @@ if (savedMarksPerQuestion) {
     localStorage.setItem("class", studentClass);
     localStorage.setItem("subject", subject);
     localStorage.setItem("paperType", paperType);
-    localStorage.setItem("questionType", questionType);
     localStorage.setItem("mode", mode);
-    localStorage.setItem("count", String(count));
-    localStorage.setItem(
-  "marksPerQuestion",
-  String(marksPerQuestion)
-);
+    localStorage.setItem("generationRules", JSON.stringify(generationRules));
 
-localStorage.setItem(
-  "totalMarks",
-  String(count * marksPerQuestion)
-);
+    const totalGeneratedMarks = generationRules.reduce(
+      (sum, rule) => sum + rule.count * rule.marks,
+      0
+    );
+
+    localStorage.setItem("totalMarks", String(totalGeneratedMarks));
 
     if (mode === "auto") {
       const filtered = getFilteredQuestions();
+      const remaining = [...filtered];
+      const generated: any[] = [];
 
-      if (filtered.length === 0) {
-        alert(
-          "No questions match the selected filters. Please adjust your board, class, subject, or chapter selections."
+      for (const rule of generationRules) {
+        const matching = shuffle(
+          remaining.filter(
+            (question: any) => Number(question.marks ?? question.mark ?? 1) === rule.marks
+          )
         );
 
-        return;
+        if (matching.length < rule.count) {
+          alert(
+            `Only ${matching.length} question(s) with ${rule.marks} mark(s) are available, but ${rule.count} were requested.`
+          );
+          return;
+        }
+
+        const picked = matching.slice(0, rule.count);
+        generated.push(...picked);
+
+        const pickedIds = new Set(picked.map((question) => question.id));
+        for (let index = remaining.length - 1; index >= 0; index -= 1) {
+          if (pickedIds.has(remaining[index].id)) {
+            remaining.splice(index, 1);
+          }
+        }
       }
 
-      const generated = shuffle(filtered).slice(
-        0,
-        count
-      );
-
-      localStorage.setItem(
-        "generatedQuestions",
-        JSON.stringify(generated)
-      );
+      localStorage.setItem("generatedQuestions", JSON.stringify(generated));
     } else {
-      localStorage.removeItem(
-        "generatedQuestions"
-      );
+      localStorage.removeItem("generatedQuestions");
     }
 
     router.push("/builders");
@@ -454,52 +445,111 @@ localStorage.setItem(
           </section>
 
           {mode === "auto" && (
-            <section className="mb-8">
-              <label
-                htmlFor="question-count"
-                className="mb-2 block text-sm font-semibold text-[var(--color-text)]"
-              >
-                Number of questions
-              </label>
+            <section className="mb-8 rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-5">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h2
+                    className="text-xl font-semibold text-[var(--color-text)]"
+                    style={{ fontFamily: "Source Serif 4, serif" }}
+                  >
+                    Automatic question distribution
+                  </h2>
+                  <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+                    Add as many mark groups as you need. For example: 5 questions × 3 marks and 2 questions × 5 marks.
+                  </p>
+                </div>
 
-              <input
-                id="question-count"
-                type="number"
-                min={1}
-                max={100}
-                value={count}
-                onChange={(e) => setCount(Number(e.target.value))}
-                className="w-32 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-text)] outline-none transition-colors duration-150 focus:border-[var(--color-brand)]"
-              />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setGenerationRules((rules) => [
+                      ...rules,
+                      { count: 1, marks: 1 },
+                    ])
+                  }
+                  className="shrink-0 rounded-[8px] border border-[var(--color-brand)] px-4 py-2 text-sm font-semibold text-[var(--color-brand)] hover:bg-[var(--color-paper-50)]"
+                >
+                  + Add marks group
+                </button>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                {generationRules.map((rule, index) => (
+                  <div
+                    key={`${index}-${rule.marks}`}
+                    className="grid grid-cols-[1fr_1fr_auto] items-end gap-3 rounded-[10px] border border-[var(--color-border)] bg-white p-4"
+                  >
+                    <div>
+                      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                        Number of questions
+                      </label>
+                      <select
+                        value={rule.count}
+                        onChange={(e) =>
+                          setGenerationRules((rules) =>
+                            rules.map((item, itemIndex) =>
+                              itemIndex === index
+                                ? { ...item, count: Number(e.target.value) }
+                                : item
+                            )
+                          )
+                        }
+                        className="w-full rounded-[8px] border border-[var(--color-border)] bg-white px-3 py-2.5 text-sm"
+                      >
+                        {Array.from({ length: 30 }, (_, i) => i + 1).map((value) => (
+                          <option key={value} value={value}>
+                            {value}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                        Marks per question
+                      </label>
+                      <select
+                        value={rule.marks}
+                        onChange={(e) =>
+                          setGenerationRules((rules) =>
+                            rules.map((item, itemIndex) =>
+                              itemIndex === index
+                                ? { ...item, marks: Number(e.target.value) }
+                                : item
+                            )
+                          )
+                        }
+                        className="w-full rounded-[8px] border border-[var(--color-border)] bg-white px-3 py-2.5 text-sm"
+                      >
+                        {[1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20].map((value) => (
+                          <option key={value} value={value}>
+                            {value} marks
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={generationRules.length === 1}
+                      onClick={() =>
+                        setGenerationRules((rules) =>
+                          rules.filter((_, itemIndex) => itemIndex !== index)
+                        )
+                      }
+                      className="h-[42px] rounded-[8px] border border-red-200 px-3 text-sm font-semibold text-red-600 disabled:cursor-not-allowed disabled:opacity-30"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-4 text-sm text-[var(--color-text-muted)]">
+                <span>Questions: <strong className="text-[var(--color-text)]">{generationRules.reduce((sum, rule) => sum + rule.count, 0)}</strong></span>
+                <span>Total marks: <strong className="text-[var(--color-text)]">{generationRules.reduce((sum, rule) => sum + rule.count * rule.marks, 0)}</strong></span>
+              </div>
             </section>
-          )}
-
-          {mode === "auto" && (
-            <div className="mb-6">
-              <label className="mb-2 block font-medium">
-                Marks Per Question
-              </label>
-
-              <input
-                type="number"
-                min={1}
-                max={100}
-                value={marksPerQuestion}
-                onChange={(e) =>
-                  setMarksPerQuestion(
-                    Math.max(1, Number(e.target.value))
-                  )
-                }
-                className="w-32 rounded-lg border p-3"
-              />
-
-              <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-                Total Marks:{" "}
-                <strong>
-                  {count * marksPerQuestion}
-                </strong>
-              </p>
-            </div>
           )}
 
           <section className="border-t border-[var(--color-border)] pt-8">
@@ -539,6 +589,9 @@ localStorage.setItem(
                     onChange={(e) => {
                       setShowChapters(false);
                       setBoard(e.target.value);
+                      setStudentClass("");
+                      setSubject("");
+                      setSelectedChapters([]);
                     }}
                     className="w-full appearance-none rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 pr-10 text-sm text-[var(--color-text)] outline-none transition-colors duration-150 focus:border-[var(--color-brand)]"
                   >
@@ -581,6 +634,8 @@ localStorage.setItem(
                     onChange={(e) => {
                       setShowChapters(false);
                       setStudentClass(e.target.value);
+                      setSubject("");
+                      setSelectedChapters([]);
                     }}
                     className="w-full appearance-none rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 pr-10 text-sm text-[var(--color-text)] outline-none transition-colors duration-150 focus:border-[var(--color-brand)]"
                   >
@@ -704,40 +759,6 @@ localStorage.setItem(
 
                     <option value="Test">
                       Test
-                    </option>
-                  </select>
-
-                  <ChevronDown
-                    size={16}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]"
-                  />
-                </div>
-              </div>
-
-              {/* Question type */}
-              <div>
-                <label
-                  htmlFor="question-type"
-                  className="mb-2 block text-sm font-medium text-[var(--color-text)]"
-                >
-                  Question type
-                </label>
-
-                <div className="relative">
-                  <select
-                    id="question-type"
-                    value={questionType}
-                    onChange={(e) =>
-                      setQuestionType(e.target.value)
-                    }
-                    className="w-full appearance-none rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 pr-10 text-sm text-[var(--color-text)] outline-none transition-colors duration-150 focus:border-[var(--color-brand)]"
-                  >
-                    <option value="all">
-                      All questions
-                    </option>
-
-                    <option value="pyq">
-                      Previous Year Questions
                     </option>
                   </select>
 

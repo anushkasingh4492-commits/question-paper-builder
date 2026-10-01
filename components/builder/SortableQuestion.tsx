@@ -1,5 +1,6 @@
 "use client";
 
+import { GripVertical } from "lucide-react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
@@ -18,6 +19,7 @@ export default function SortableQuestion({
     transition,
   } = useSortable({
     id: question.id,
+    data: { question },
   });
 
   const style = {
@@ -26,20 +28,19 @@ export default function SortableQuestion({
   };
 
   return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      {...attributes}
-      className="relative"
-    >
-      {/* Drag handle */}
-      <div
-        {...listeners}
-        className="cursor-grab select-none var(--color-text-muted)400 mb-2"
-      >
-        ☰ Drag
+    <div ref={setNodeRef} style={style} className="relative">
+      <div className="mb-2 flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
+        <button
+          type="button"
+          {...listeners}
+          {...attributes}
+          className="flex cursor-grab touch-none items-center gap-1 rounded-[7px] border border-[var(--color-border)] bg-white px-2 py-1 active:cursor-grabbing"
+          title="Drag to reorder"
+        >
+          <GripVertical size={14} />
+          Reorder
+        </button>
       </div>
-
       {children}
     </div>
   );

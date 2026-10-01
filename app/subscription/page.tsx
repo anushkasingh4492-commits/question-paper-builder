@@ -1,87 +1,72 @@
-
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, ArrowRight } from "lucide-react";
-
-const subscriptionData = [
-  {
-    title: "CBSE",
-    items: [
-      " Class 9",
-      " Class 10",
-      " Class 11",
-      " Class 12",
-    ],
-  },
-  {
-    title: "ICSE",
-    items: [
-      " Class 9",
-      " Class 10",
-      " Class 11",
-      " Class 12",
-    ],
-  },
-  {
-    title: "Maharashtra Board",
-    items: [
-      " Class 9",
-      " Class 10",
-      " Class 11",
-      " Class 12",
-    ],
-  },
-  {
-    title: "Competitive Exams",
-    items: [
-      "JEE Main",
-      "JEE Advanced",
-      "NEET",
-      "MHT-CET",
-    ],
-  },
-];
+import { ArrowRight, Check, ChevronDown, Trash2 } from "lucide-react";
+import { getSubscriptionCatalog, subscriptionKey } from "@/lib/subscriptionCatalog";
 
 export default function SubscriptionPage() {
   const router = useRouter();
+  const catalog = useMemo(() => getSubscriptionCatalog(), []);
+  const boards = Array.from(
+    new Set([
+      "CBSE",
+      "ICSE",
+      "Maharashtra Board",
+      "Competitive Exams",
+      ...Object.keys(catalog),
+    ])
+  ).sort((a, b) => a.localeCompare(b));
 
+  const [board, setBoard] = useState("");
+  const [className, setClassName] = useState("");
   const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
 
-  const toggleCourse = (course: string) => {
-    if (selectedCourses.includes(course)) {
-      setSelectedCourses(
-        selectedCourses.filter((c) => c !== course)
-      );
-    } else {
-      setSelectedCourses([...selectedCourses, course]);
-    }
+  const classes = board ? Object.keys(catalog[board] || {}).sort((a, b) => Number(a) - Number(b)) : [];
+  const subjects = board && className ? catalog[board]?.[className] || [] : [];
+
+  const toggleSubject = (subject: string) => {
+    const key = subscriptionKey(board, className, subject);
+
+    setSelectedCourses((current) =>
+      current.includes(key)
+        ? current.filter((item) => item !== key)
+        : [...current, key]
+    );
+  };
+
+  const removeSelection = (key: string) => {
+    setSelectedCourses((current) => current.filter((item) => item !== key));
+  };
+
+  const clearCurrentLevel = () => {
+    if (!board || !className) return;
+    const prefix = `${board}::${className}::`;
+    setSelectedCourses((current) =>
+      current.filter((item) => !item.startsWith(prefix))
+    );
   };
 
   const saveSubscription = () => {
-    localStorage.setItem(
-      "allowedCourses",
-      JSON.stringify(selectedCourses)
-    );
+    if (selectedCourses.length === 0) {
+      alert("Select at least one class and subject before continuing.");
+      return;
+    }
 
-    alert("Subscription Saved Successfully!");
-
+    localStorage.setItem("allowedCourses", JSON.stringify(selectedCourses));
     router.push("/dashboard");
   };
 
   return (
     <main className="min-h-screen bg-[var(--color-paper-50)] px-6 py-10">
       <div className="mx-auto max-w-6xl">
-
-        {/* Header */}
         <div className="mb-10 text-center">
-          <div className="mb-5 flex justify-center">
-            <div className="flex h-14 w-14 items-center justify-center">
+          <div className="mb-6 flex justify-center">
+            <div className="flex h-24 w-24 items-center justify-center rounded-[18px] bg-white border border-[var(--color-border)] shadow-sm overflow-hidden">
               <img
-                src="/logo.png"
+                src="/assets/logo.png"
                 alt="Paper Tree"
-                className="h-14 w-14 object-contain"
+                className="h-full w-full object-contain p-2"
               />
             </div>
           </div>
@@ -92,86 +77,196 @@ export default function SubscriptionPage() {
           >
             Choose your subscription
           </h1>
-
           <p className="mt-3 text-sm text-[var(--color-text-muted)]">
-            Select every course you want access to.
+            Choose a board, class and the exact subjects you want access to.
+            You can add more than one combination.
           </p>
         </div>
 
-        {/* Course sections */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {subscriptionData.map((section) => (
-            <section
-              key={section.title}
-              className="rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)]"
-            >
-              <h2
-                className="mb-5 text-2xl font-semibold text-[var(--color-text)]"
-                style={{ fontFamily: "Source Serif 4, serif" }}
-              >
-                {section.title}
-              </h2>
+        <section className="rounded-[16px] border border-[var(--color-border)] bg-white p-6 shadow-[var(--shadow-card)]">
+          <div className="grid gap-5 md:grid-cols-2">
+            <div>
+              <label className="mb-2 block text-sm font-semibold">
+                Board
+              </label>
+              <div className="relative">
+                <select
+                  value={board}
+                  onChange={(e) => {
+                    setBoard(e.target.value);
+                    setClassName("");
+                  }}
+                  className="w-full appearance-none rounded-[9px] border border-[var(--color-border)] bg-white px-4 py-3 pr-10 text-sm outline-none focus:border-[var(--color-brand)]"
+                >
+                  <option value="">Select board</option>
+                  {boards.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" size={17} />
+              </div>
+            </div>
 
-              <div className="space-y-2">
-                {section.items.map((course) => {
-                  const selected = selectedCourses.includes(course);
+            <div>
+              <label className="mb-2 block text-sm font-semibold">
+                Class
+              </label>
+              <div className="relative">
+                <select
+                  value={className}
+                  onChange={(e) => setClassName(e.target.value)}
+                  disabled={!board}
+                  className="w-full appearance-none rounded-[9px] border border-[var(--color-border)] bg-white px-4 py-3 pr-10 text-sm outline-none disabled:opacity-50 focus:border-[var(--color-brand)]"
+                >
+                  <option value="">Select class</option>
+                  {classes.map((item) => (
+                    <option key={item} value={item}>
+                      Class {item}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" size={17} />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-7 border-t border-[var(--color-border)] pt-6">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2
+                  className="text-2xl font-semibold"
+                  style={{ fontFamily: "Source Serif 4, serif" }}
+                >
+                  Subjects
+                </h2>
+                <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+                  {board && className
+                    ? `Subjects available for ${board} — Class ${className}`
+                    : "Select a board and class first."}
+                </p>
+              </div>
+
+              {board && className && selectedCourses.some((item) => item.startsWith(`${board}::${className}::`)) && (
+                <button
+                  type="button"
+                  onClick={clearCurrentLevel}
+                  className="text-sm font-medium text-[var(--color-brand)] hover:underline"
+                >
+                  Clear this class
+                </button>
+              )}
+            </div>
+
+            {!board || !className ? (
+              <div className="mt-5 rounded-[12px] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-5 py-10 text-center text-sm text-[var(--color-text-muted)]">
+                Choose a board and class to see the subjects from the question bank.
+              </div>
+            ) : subjects.length === 0 ? (
+              <div className="mt-5 rounded-[12px] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-5 py-10 text-center text-sm text-[var(--color-text-muted)]">
+                No question-bank subjects are currently available for this combination.
+              </div>
+            ) : (
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {subjects.map((subject) => {
+                  const key = subscriptionKey(board, className, subject);
+                  const selected = selectedCourses.includes(key);
 
                   return (
-                    <label
-                      key={course}
-                      className={`flex cursor-pointer items-center justify-between rounded-[8px] border px-4 py-3 transition-colors duration-150 ${
+                    <button
+                      type="button"
+                      key={subject}
+                      onClick={() => toggleSubject(subject)}
+                      className={`flex items-center justify-between rounded-[10px] border p-4 text-left transition ${
                         selected
                           ? "border-[var(--color-brand)] bg-[var(--color-paper-50)]"
-                          : "border-[var(--color-border)] hover:bg-[var(--color-paper-50)]"
+                          : "border-[var(--color-border)] bg-white hover:border-[var(--color-brand)]"
                       }`}
                     >
-                      <span className="text-sm font-medium text-[var(--color-text)]">
-                        {course}
+                      <span className="font-medium text-[var(--color-text)]">
+                        {subject}
                       </span>
-
                       <span
-                        className={`flex h-5 w-5 items-center justify-center rounded-[4px] border transition-colors duration-150 ${
+                        className={`flex h-6 w-6 items-center justify-center rounded-full border ${
                           selected
                             ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-white"
-                            : "border-[var(--color-border-strong)] bg-[var(--color-surface)]"
+                            : "border-[var(--color-border-strong)]"
                         }`}
                       >
-                        {selected && (
-                          <Check
-                            size={14}
-                            strokeWidth={2.5}
-                          />
-                        )}
-
-                        <input
-                          type="checkbox"
-                          checked={selected}
-                          onChange={() => toggleCourse(course)}
-                          className="sr-only"
-                        />
+                        {selected && <Check size={14} />}
                       </span>
-                    </label>
+                    </button>
                   );
                 })}
               </div>
-            </section>
-          ))}
-        </div>
+            )}
+          </div>
+        </section>
 
-        {/* Save */}
-        <div className="mt-8 flex justify-center">
+        <section className="mt-6 rounded-[16px] border border-[var(--color-border)] bg-white p-6 shadow-[var(--shadow-card)]">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2
+                className="text-2xl font-semibold"
+                style={{ fontFamily: "Source Serif 4, serif" }}
+              >
+                Selected access
+              </h2>
+              <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+                Each row is a separate board + class + subject combination.
+              </p>
+            </div>
+            <span className="rounded-full bg-[var(--color-paper-100)] px-3 py-1 text-sm font-semibold text-[var(--color-brand)]">
+              {selectedCourses.length} selected
+            </span>
+          </div>
+
+          {selectedCourses.length === 0 ? (
+            <p className="mt-5 rounded-[10px] bg-[var(--color-surface-muted)] p-4 text-sm text-[var(--color-text-muted)]">
+              Nothing selected yet.
+            </p>
+          ) : (
+            <div className="mt-5 grid gap-3 md:grid-cols-2">
+              {selectedCourses.map((key) => {
+                const [selectedBoard, selectedClass, selectedSubject] = key.split("::");
+                return (
+                  <div
+                    key={key}
+                    className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--color-border)] p-4"
+                  >
+                    <div>
+                      <p className="font-semibold">{selectedSubject}</p>
+                      <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                        {selectedBoard} · Class {selectedClass}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeSelection(key)}
+                      className="rounded-full p-2 text-[var(--color-text-muted)] hover:bg-red-50 hover:text-red-600"
+                      aria-label={`Remove ${selectedSubject}`}
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        <div className="mt-7 flex justify-end">
           <button
             type="button"
             onClick={saveSubscription}
-            className="flex items-center gap-2 rounded-[8px] bg-[var(--color-brand)] px-8 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-brand-dark)]"
+            className="flex items-center gap-2 rounded-[9px] bg-[var(--color-brand)] px-8 py-3.5 text-sm font-semibold text-white hover:bg-[var(--color-brand-dark)]"
           >
-            Save subscription
-            <ArrowRight size={18} strokeWidth={2} />
+            Continue to dashboard
+            <ArrowRight size={18} />
           </button>
         </div>
-
       </div>
     </main>
   );
 }
-

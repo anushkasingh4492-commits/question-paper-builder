@@ -6,6 +6,7 @@ import DashboardLayout from "@/components/DashboardLayout";
 type User = {
   id: string;
   name: string;
+  email?: string | null;
   instituteCode: string;
   role: string;
   createdAt: string;
@@ -14,46 +15,35 @@ type User = {
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [instituteCode, setInstituteCode] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [editingId, setEditingId] = useState("");
+  const [editingEmail, setEditingEmail] = useState("");
   const [error, setError] = useState("");
 
-async function loadUsers() {
-  try {
-    const res = await fetch("/api/users");
+  async function loadUsers() {
+    try {
+      setLoading(true);
+      setError("");
 
-    const text = await res.text();
+      const response = await fetch("/api/users");
+      const data = await response.json();
 
-    console.log("API STATUS:", res.status);
-    console.log("API RESPONSE:", text);
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to load users.");
+      }
 
-    if (!res.ok) {
-      throw new Error(
-        `Failed to fetch users: ${res.status} ${res.statusText} - ${text}`
-      );
+      setUsers(data.users || []);
+    } catch (error) {
+      console.error(error);
+      setError("Unable to load users.");
+    } finally {
+      setLoading(false);
     }
-
-    const data = JSON.parse(text);
-
-    if (!data.success) {
-      throw new Error(data.message || "Failed to load users.");
-    }
-
-    setUsers(data.users || []);
-  } catch (err) {
-    console.error("USER FETCH ERROR:", err);
-
-    setError(
-      err instanceof Error
-        ? err.message
-        : "Unable to load users."
-    );
-  } finally {
-    setLoading(false);
   }
-}
 
   useEffect(() => {
     loadUsers();
@@ -62,9 +52,14 @@ async function loadUsers() {
   async function createUser() {
     setError("");
 
-    if (!name.trim() || !instituteCode.trim() || !password.trim()) {
+    if (
+      !name.trim() ||
+      !email.trim() ||
+      !instituteCode.trim() ||
+      !password.trim()
+    ) {
       setError(
-        "Please enter name, institute code and password."
+        "Please enter name, email address, institute code and password."
       );
       return;
     }
@@ -74,11 +69,10 @@ async function loadUsers() {
 
       const response = await fetch("/api/users", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
+          email: email.trim(),
           instituteCode: instituteCode.trim(),
           password: password.trim(),
         }),
@@ -87,93 +81,108 @@ async function loadUsers() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Failed to create user."
-        );
+        throw new Error(data.message || "Failed to create user.");
       }
 
       setName("");
+      setEmail("");
       setInstituteCode("");
       setPassword("");
 
       await loadUsers();
     } catch (error: any) {
       console.error(error);
-
-      setError(
-        error.message || "Unable to create user."
-      );
+      setError(error.message || "Unable to create user.");
     } finally {
       setSaving(false);
     }
   }
 
-  async function deleteUser(id: string) {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this user?"
-    );
+  async function saveEmail(id: string) {
+    if (!editingEmail.trim()) {
+      setError("Please enter an email address.");
+      return;
+    }
 
-    if (!confirmed) return;
+    try {
+      const response = await fetch("/api/users", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, email: editingEmail.trim() }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to update email.");
+      }
+
+      setEditingId("");
+      setEditingEmail("");
+      await loadUsers();
+    } catch (error: any) {
+      setError(error.message || "Unable to update email.");
+    }
+  }
+
+  async function deleteUser(id: string) {
+    if (!window.confirm("Are you sure you want to delete this user?")) {
+      return;
+    }
 
     try {
       const response = await fetch(
         `/api/users?id=${encodeURIComponent(id)}`,
-        {
-          method: "DELETE",
-        }
+        { method: "DELETE" }
       );
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Failed to delete user."
-        );
+        throw new Error(data.message || "Failed to delete user.");
       }
 
       await loadUsers();
     } catch (error: any) {
       console.error(error);
-
-      setError(
-        error.message || "Unable to delete user."
-      );
+      setError(error.message || "Unable to delete user.");
     }
   }
 
   return (
     <DashboardLayout>
       <div className="max-w-6xl mx-auto space-y-8">
-
         <div>
-          <h1 className="text-4xl font-bold">
-            Users
-          </h1>
-
+          <h1 className="text-4xl font-bold">Users</h1>
           <p className="text-gray-500 mt-2">
             Create and manage user login credentials.
           </p>
         </div>
 
         <div className="border rounded-xl p-6 bg-white space-y-5">
+          <h2 className="text-xl font-semibold">Create User</h2>
 
-          <h2 className="text-xl font-semibold">
-            Create User
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-4">
-
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className="block text-sm font-medium mb-2">
                 User name
               </label>
-
               <input
                 value={name}
-                onChange={(e) =>
-                  setName(e.target.value)
-                }
+                onChange={(e) => setName(e.target.value)}
                 placeholder="Enter user name"
+                className="w-full border rounded-lg p-3 outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Email address
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="user@example.com"
                 className="w-full border rounded-lg p-3 outline-none"
               />
             </div>
@@ -182,12 +191,9 @@ async function loadUsers() {
               <label className="block text-sm font-medium mb-2">
                 Institute code
               </label>
-
               <input
                 value={instituteCode}
-                onChange={(e) =>
-                  setInstituteCode(e.target.value)
-                }
+                onChange={(e) => setInstituteCode(e.target.value)}
                 placeholder="Enter institute code"
                 className="w-full border rounded-lg p-3 outline-none"
               />
@@ -197,18 +203,14 @@ async function loadUsers() {
               <label className="block text-sm font-medium mb-2">
                 Password
               </label>
-
               <input
                 type="password"
                 value={password}
-                onChange={(e) =>
-                  setPassword(e.target.value)
-                }
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="Set password"
                 className="w-full border rounded-lg p-3 outline-none"
               />
             </div>
-
           </div>
 
           {error && (
@@ -225,73 +227,84 @@ async function loadUsers() {
           >
             {saving ? "Creating..." : "Create User"}
           </button>
-
         </div>
 
         <div className="border rounded-xl bg-white overflow-hidden">
-
           <div className="p-6 border-b">
-            <h2 className="text-xl font-semibold">
-              Existing Users
-            </h2>
+            <h2 className="text-xl font-semibold">Existing Users</h2>
           </div>
 
           {loading ? (
-            <div className="p-6">
-              Loading users...
-            </div>
+            <div className="p-6">Loading users...</div>
           ) : users.length === 0 ? (
-            <div className="p-6 text-gray-500">
-              No users created yet.
-            </div>
+            <div className="p-6 text-gray-500">No users created yet.</div>
           ) : (
             <div className="divide-y">
-
               {users.map((user) => (
                 <div
                   key={user.id}
                   className="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
                 >
-
                   <div>
-                    <h3 className="font-semibold text-lg">
-                      {user.name}
-                    </h3>
-
-                    <p className="text-sm text-gray-500 mt-1">
+                    <h3 className="font-semibold text-lg">{user.name}</h3>
+                    {editingId === user.id ? (
+                      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                        <input
+                          type="email"
+                          value={editingEmail}
+                          onChange={(e) => setEditingEmail(e.target.value)}
+                          placeholder="Enter email address"
+                          className="rounded-lg border p-2 text-sm"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => saveEmail(user.id)}
+                          className="rounded-lg bg-[var(--color-brand)] px-3 py-2 text-sm font-semibold text-white"
+                        >
+                          Save email
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => { setEditingId(""); setEditingEmail(""); }}
+                          className="rounded-lg border px-3 py-2 text-sm"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingId(user.id);
+                          setEditingEmail(user.email || "");
+                          setError("");
+                        }}
+                        className="mt-1 text-left text-sm text-gray-500 hover:text-[var(--color-brand)] hover:underline"
+                      >
+                        Email: {user.email || "Not set — click to add"}
+                      </button>
+                    )}
+                    <p className="text-sm text-gray-500">
                       Institute: {user.instituteCode}
                     </p>
-
-                    <p className="text-sm text-gray-500">
-                      Role: {user.role}
-                    </p>
-
+                    <p className="text-sm text-gray-500">Role: {user.role}</p>
                     <p className="text-xs text-gray-400 mt-1">
-                      Created:{" "}
-                      {new Date(
-                        user.createdAt
-                      ).toLocaleString()}
+                      Created: {new Date(user.createdAt).toLocaleString()}
                     </p>
                   </div>
 
                   <button
                     type="button"
-                    onClick={() =>
-                      deleteUser(user.id)
-                    }
+                    onClick={() => deleteUser(user.id)}
                     className="bg-red-600 text-white px-4 py-2 rounded-lg"
                   >
                     Delete
                   </button>
-
                 </div>
               ))}
-
             </div>
           )}
-
         </div>
-
       </div>
     </DashboardLayout>
   );

@@ -1,24 +1,22 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
+import { ensureAppUserSchema } from "@/lib/userSchema";
 
 export async function POST(request: Request) {
   try {
+    await ensureAppUserSchema();
+
     const body = await request.json();
 
-    const name = String(body.name || "").trim();
-    const instituteCode = String(
-      body.instituteCode || ""
-    ).trim();
-    const password = String(
-      body.password || ""
-    ).trim();
+    const email = String(body.email || "").trim().toLowerCase();
+    const instituteCode = String(body.instituteCode || "").trim();
+    const password = String(body.password || "").trim();
 
-    if (!name || !instituteCode || !password) {
+    if (!email || !instituteCode || !password) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Name, institute code and password are required.",
+          message: "Email address, institute code and password are required.",
         },
         { status: 400 }
       );
@@ -29,26 +27,23 @@ export async function POST(request: Request) {
       SELECT
         "id",
         "name",
+        "email",
         "instituteCode",
         "password",
         "role"
       FROM "AppUser"
-      WHERE LOWER("name") = LOWER($1)
+      WHERE LOWER("email") = LOWER($1)
         AND LOWER("instituteCode") = LOWER($2)
       LIMIT 1
       `,
-      [
-        name,
-        instituteCode,
-      ]
+      [email, instituteCode]
     );
 
     if (result.rows.length === 0) {
       return NextResponse.json(
         {
           success: false,
-          message:
-            "Invalid name or institute code.",
+          message: "Invalid email address or institute code.",
         },
         { status: 401 }
       );
@@ -71,22 +66,18 @@ export async function POST(request: Request) {
       user: {
         id: user.id,
         name: user.name,
-        instituteCode:
-          user.instituteCode,
+        email: user.email,
+        instituteCode: user.instituteCode,
         role: user.role,
       },
     });
   } catch (error) {
-    console.error(
-      "LOGIN DATABASE ERROR:",
-      error
-    );
+    console.error("LOGIN DATABASE ERROR:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message:
-          "Login failed. Please try again.",
+        message: "Login failed. Please try again.",
       },
       { status: 500 }
     );

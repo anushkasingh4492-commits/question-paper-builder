@@ -3,6 +3,17 @@ import { pool } from "@/lib/db";
 
 export async function POST(request: Request) {
   try {
+    if (!process.env.DATABASE_URL?.trim()) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "The database is not configured. Set DATABASE_URL on the server and restart the app.",
+        },
+        { status: 503 }
+      );
+    }
+
     const body = await request.json();
 
     const {
@@ -64,6 +75,17 @@ export async function POST(request: Request) {
 
 export async function GET() {
   try {
+    if (!process.env.DATABASE_URL?.trim()) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "The database is not configured. Set DATABASE_URL on the server and restart the app.",
+        },
+        { status: 503 }
+      );
+    }
+
     const result = await pool.query(`
       SELECT
         "id",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Phone } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -203,6 +204,14 @@ export default function LoginPage() {
             <p className="mt-7 text-[12px] leading-5 text-white/65">
               Your institute administrator provides your login credentials.
             </p>
+
+            <a
+              href="tel:+918869036903"
+              className="mt-4 inline-flex items-center gap-2 text-[13px] text-white/80 hover:text-white hover:underline"
+            >
+              <Phone size={15} />
+              Need help? Call +91 88690 36903
+            </a>
           </div>
         </section>
       </div>

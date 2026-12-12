@@ -1,110 +1,122 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import DashboardLayout from "@/components/DashboardLayout";
+import { CalendarDays, Copy, FileText, Plus, Trash2, Eye } from "lucide-react";
+
+type SavedPaper = {
+  id: number | string;
+  title?: string;
+  className?: string;
+  subject?: string;
+  totalMarks?: number;
+  createdAt?: string;
+  questions?: unknown[];
+};
 
 export default function PapersPage() {
-  const [papers, setPapers] = useState<any[]>([]);
+  const [papers, setPapers] = useState<SavedPaper[]>([]);
 
   useEffect(() => {
-    const data = JSON.parse(
-      localStorage.getItem("savedPapers") || "[]"
-    );
-
-    setPapers(data);
+    try {
+      const data = JSON.parse(localStorage.getItem("savedPapers") || "[]");
+      setPapers(Array.isArray(data) ? data : []);
+    } catch {
+      setPapers([]);
+    }
   }, []);
 
-  function openPaper(paper: any) {
-    localStorage.setItem(
-      "paperData",
-      JSON.stringify(paper)
-    );
+  const totalQuestions = useMemo(
+    () => papers.reduce((sum, paper) => sum + (paper.questions?.length || 0), 0),
+    [papers]
+  );
 
+  function openPaper(paper: SavedPaper) {
+    localStorage.setItem("paperData", JSON.stringify(paper));
     window.location.href = "/builders/preview";
   }
 
-  function deletePaper(id: number) {
-    const updated = papers.filter((p) => p.id !== id);
-
+  function deletePaper(id: SavedPaper["id"]) {
+    const updated = papers.filter((paper) => paper.id !== id);
     setPapers(updated);
-
-    localStorage.setItem(
-      "savedPapers",
-      JSON.stringify(updated)
-    );
+    localStorage.setItem("savedPapers", JSON.stringify(updated));
   }
 
-  function duplicatePaper(paper: any) {
+  function duplicatePaper(paper: SavedPaper) {
     const copy = {
       ...paper,
       id: Date.now(),
-      title: paper.title + " (Copy)",
+      title: `${paper.title || "Untitled paper"} (Copy)`,
       createdAt: new Date().toLocaleString(),
     };
-
     const updated = [copy, ...papers];
-
     setPapers(updated);
-
-    localStorage.setItem(
-      "savedPapers",
-      JSON.stringify(updated)
-    );
+    localStorage.setItem("savedPapers", JSON.stringify(updated));
   }
 
   return (
-    <div className="max-w-5xl mx-auto p-8">
+    <DashboardLayout>
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[.14em] text-[#8a1e3b]">Your workspace</p>
+            <h1 className="text-3xl font-semibold tracking-tight text-[#302923]" style={{ fontFamily: "Source Serif 4, Georgia, serif" }}>My Papers</h1>
+            <p className="mt-2 text-sm text-[#746b62]">View, reuse and manage your generated assessment papers.</p>
+          </div>
+          <Link href="/create-paper" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#8a1e3b] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#74172f]">
+            <Plus size={17} /> Create paper
+          </Link>
+        </div>
 
-      <h1 className="text-3xl font-bold mb-8">
-        My Papers
-      </h1>
-
-      {papers.length === 0 && (
-        <p>No papers created yet.</p>
-      )}
-
-      {papers.map((paper) => (
-        <div
-          key={paper.id}
-          className="border rounded-xl p-5 mb-5 shadow-sm"
-        >
-          <h2 className="text-xl font-semibold">
-            {paper.title}
-          </h2>
-
-          <p className="var(--color-text-muted)500 mt-1">
-            {paper.questions.length} Questions
-          </p>
-
-          <p className="var(--color-text-muted)500">
-            {paper.createdAt}
-          </p>
-
-          <div className="flex gap-3 mt-4">
-
-            <button
-              onClick={() => openPaper(paper)}
-              className="bg-[#7a233b]600 text-white px-4 py-2 rounded"
-            >
-              Open
-            </button>
-
-            <button
-              onClick={() => duplicatePaper(paper)}
-              className="bg-yellow-500 text-white px-4 py-2 rounded"
-            >
-              Duplicate
-            </button>
-
-            <button
-              onClick={() => deletePaper(paper.id)}
-              className="bg-red-600 text-white px-4 py-2 rounded"
-            >
-              Delete
-            </button>
-
+        <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-xl border border-[#e6dbce] bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between"><span className="text-sm text-[#746b62]">Saved papers</span><FileText size={19} className="text-[#8a1e3b]" /></div>
+            <p className="mt-3 text-3xl font-semibold text-[#302923]" style={{ fontFamily: "Source Serif 4, Georgia, serif" }}>{papers.length}</p>
+          </div>
+          <div className="rounded-xl border border-[#e6dbce] bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between"><span className="text-sm text-[#746b62]">Questions across papers</span><Copy size={18} className="text-[#8a1e3b]" /></div>
+            <p className="mt-3 text-3xl font-semibold text-[#302923]" style={{ fontFamily: "Source Serif 4, Georgia, serif" }}>{totalQuestions}</p>
+          </div>
+          <div className="rounded-xl border border-[#e6dbce] bg-white p-5 shadow-sm sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center justify-between"><span className="text-sm text-[#746b62]">Latest activity</span><CalendarDays size={18} className="text-[#8a1e3b]" /></div>
+            <p className="mt-3 text-base font-semibold text-[#302923]">{papers[0]?.createdAt || "No papers yet"}</p>
           </div>
         </div>
-      ))}
-    </div>
+
+        {papers.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-[#d9cbbb] bg-white px-6 py-16 text-center shadow-sm">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-[#f8edf0] text-[#8a1e3b]"><FileText size={22} /></div>
+            <h2 className="mt-4 text-lg font-semibold text-[#302923]" style={{ fontFamily: "Source Serif 4, Georgia, serif" }}>No saved papers yet</h2>
+            <p className="mt-1 text-sm text-[#746b62]">Create your first paper and it will appear here.</p>
+            <Link href="/create-paper" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#8a1e3b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#74172f]"><Plus size={16} /> Create new paper</Link>
+          </div>
+        ) : (
+          <div className="grid gap-4 lg:grid-cols-2">
+            {papers.map((paper) => (
+              <article key={paper.id} className="overflow-hidden rounded-xl border border-[#e6dbce] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <div className="flex items-start gap-3 p-5">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f8edf0] text-[#8a1e3b]"><FileText size={19} /></div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate text-base font-semibold text-[#302923]">{paper.title || "Untitled paper"}</h2>
+                    <p className="mt-1 text-xs text-[#746b62]">{[paper.className, paper.subject].filter(Boolean).join(" · ") || "Assessment paper"}</p>
+                    <div className="mt-3 flex flex-wrap gap-2 text-xs text-[#746b62]">
+                      <span className="rounded-md bg-[#f7f3ee] px-2.5 py-1">{paper.questions?.length || 0} questions</span>
+                      {paper.totalMarks != null && <span className="rounded-md bg-[#f7f3ee] px-2.5 py-1">{paper.totalMarks} marks</span>}
+                      {paper.createdAt && <span className="rounded-md bg-[#f7f3ee] px-2.5 py-1">{paper.createdAt}</span>}
+                    </div>
+                  </div>
+                </div>
+                <footer className="flex flex-wrap gap-2 border-t border-[#eee6de] bg-[#fdfbf8] px-5 py-3">
+                  <button onClick={() => openPaper(paper)} className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg bg-[#8a1e3b] px-3 text-xs font-semibold text-white hover:bg-[#74172f]"><Eye size={15} /> Open paper</button>
+                  <button onClick={() => duplicatePaper(paper)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#e4d6d9] bg-[#fbf2f4] px-3 text-xs font-semibold text-[#8a1e3b] hover:bg-[#f5e6eb]"><Copy size={14} /> Duplicate</button>
+                  <button onClick={() => deletePaper(paper.id)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#ead7d5] bg-white px-3 text-xs font-semibold text-[#a33e42] hover:bg-[#fff3f2]"><Trash2 size={14} /> Delete</button>
+                </footer>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </DashboardLayout>
   );
 }

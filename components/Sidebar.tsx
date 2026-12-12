@@ -3,134 +3,58 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Home,
-  FilePlus,
-  Files,
-  BookOpen,
-  Folder,
-  FileText,
-  ShieldCheck,
+  ShieldCheck, Layers3, GraduationCap, Settings2,
 } from "lucide-react";
 
 const menuItems = [
-  {
-    title: "Home",
-    icon: Home,
-    href: "/dashboard",
-  },
-  {
-    title: "Create Paper",
-    icon: FilePlus,
-    href: "/create-paper",
-  },
-  {
-    title: "Drafts",
-    icon: FileText,
-    href: "/drafts",
-  },
-  {
-    title: "Papers",
-    icon: Files,
-    href: "/papers",
-  },
-  {
-    title: "Question Bank",
-    icon: BookOpen,
-    href: "/question-bank",
-  },
-  {
-    title: "Templates",
-    icon: Folder,
-    href: "/templates",
-  },
+  { title: "Home", icon: "/assets/ui-design/65d91.svg", href: "/dashboard" },
+  { title: "Create Paper", icon: "/assets/ui-design/fc593.svg", href: "/create-paper" },
+  { title: "Drafts", icon: "/assets/ui-design/1cbda.svg", href: "/drafts" },
+  { title: "Papers", icon: "/assets/ui-design/d8465.svg", href: "/papers" },
+  { title: "Question Bank", icon: "/assets/ui-design/8701b.svg", href: "/question-bank" },
+  { title: "Templates", icon: "/assets/ui-design/98252.svg", href: "/templates" },
+  { title: "Chapters", icon: Layers3, href: "/chapters" },
+  { title: "Subscription", icon: GraduationCap, href: "/subscription" },
 ];
 
-const adminItem = {
-  title: "Admin Panel",
-  icon: ShieldCheck,
-  href: "/admin",
-};
-
-export default function Sidebar() {
+export default function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
-
-  const isAdminActive =
-    pathname === adminItem.href ||
-    pathname.startsWith(`${adminItem.href}/`);
+  const isAdminActive = pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
-    <aside className="fixed left-0 top-0 z-40 flex h-screen w-[248px] flex-col border-r border-[var(--color-border)] bg-[var(--color-surface)]">
-      {/* Logo */}
-      <div className="flex items-center gap-3 border-b border-[var(--color-border)] px-5 py-5">
-        <img
-          src="/assets/logo.png"
-          alt="Paper Tree"
-          className="h-10 w-auto object-contain"
-        />
+    <aside className={`pt-sidebar ${open ? "pt-sidebar-open" : ""}`}>
+      <Link href="/dashboard" className="pt-brand" onClick={onClose}>
+        <img src="/assets/logo.png" alt="Paper Tree" />
+        <span className="pt-brand-copy">
+          <strong>Paper Tree</strong>
+          <small>Test Generator</small>
+        </span>
+      </Link>
 
-        <div>
-          <h1
-            className="text-lg font-semibold text-[var(--color-brand)]"
-            style={{ fontFamily: "Source Serif 4, serif" }}
-          >
-            Paper Tree
-          </h1>
-
-          <p className="text-xs text-[var(--color-text-muted)]">
-            Test Generator
-          </p>
-        </div>
-      </div>
-
-      {/* Navigation */}
-      <nav className="flex-1 space-y-1 px-2 py-3">
+      <div className="pt-nav-label">WORKSPACE</div>
+      <nav className="pt-nav" aria-label="Main navigation">
         {menuItems.map((item) => {
           const Icon = item.icon;
-
-          const active =
-            pathname === item.href ||
-            (item.href !== "/dashboard" &&
-              pathname.startsWith(`${item.href}/`));
-
+          const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
           return (
-            <Link
-              key={item.title}
-              href={item.href}
-              className={`flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-sm transition-colors duration-150 ${
-                active
-                  ? "bg-white text-[#7b2140] border border-[#d8cbb8]"
-                  : "text-[#4b4b4b] hover:bg-[#f5eee4]"
-              }`}
-            >
-              <Icon size={18} strokeWidth={1.7} />
-
-              <span className="font-medium">{item.title}</span>
+            <Link key={item.href} href={item.href} onClick={onClose} className={`pt-nav-item ${active ? "active" : ""}`}>
+              {typeof Icon === "string" ? <img src={Icon} alt="" aria-hidden="true" /> : <Icon size={18} strokeWidth={1.8} />}
+              <span>{item.title}</span>
             </Link>
           );
         })}
-
-        {/* Admin Panel */}
-        <div className="my-3 border-t border-[var(--color-border)]" />
-
-        <Link
-          href={adminItem.href}
-          className={`flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-sm transition-colors duration-150 ${
-            isAdminActive
-              ? "bg-white text-[#7b2140] border border-[#d8cbb8]"
-              : "text-[#4b4b4b] hover:bg-[#f5eee4]"
-          }`}
-        >
-          <ShieldCheck size={18} strokeWidth={1.7} />
-
-          <span className="font-medium">Admin Panel</span>
-        </Link>
       </nav>
 
-      {/* Footer */}
-      <div className="border-t border-[var(--color-border)] px-4 py-4">
-        <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
-          Assessment Creation Tool
-        </p>
+      <div className="pt-sidebar-bottom">
+        <div className="pt-nav-label">MANAGEMENT</div>
+        <Link href="/admin" onClick={onClose} className={`pt-nav-item ${isAdminActive ? "active" : ""}`}>
+          <ShieldCheck size={18} strokeWidth={1.8} />
+          <span>Admin Panel</span>
+        </Link>
+        <div className="pt-sidebar-note">
+          <Settings2 size={15} />
+          <span>Assessment Creation Tool</span>
+        </div>
       </div>
     </aside>
   );

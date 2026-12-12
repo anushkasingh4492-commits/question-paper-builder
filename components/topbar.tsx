@@ -1,10 +1,10 @@
 "use client";
 
-import { ChevronDown, LogOut, KeyRound, Search, UserCircle } from "lucide-react";
+import { ChevronDown, LogOut, KeyRound, Search, UserCircle, Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-export default function Topbar() {
+export default function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
   const [username, setUsername] = useState("User");
   const [role, setRole] = useState("User");
   const [open, setOpen] = useState(false);
@@ -43,8 +43,9 @@ export default function Topbar() {
   };
 
   return (
-    <header className="px-8 py-4 flex items-center justify-between bg-[var(--color-paper-0)] border-b border-[var(--color-border)]">
-      <div className="flex items-center gap-3 bg-[var(--color-surface-muted)] rounded-[9px] px-3 py-2 w-80">
+    <header className="pt-topbar">
+      <button type="button" className="pt-mobile-menu" aria-label="Open navigation" onClick={onMenuClick}><Menu size={21} /></button>
+      <div className="pt-search-box">
         <Search size={18} className="text-[var(--color-text-muted)]" />
         <input
           type="text"

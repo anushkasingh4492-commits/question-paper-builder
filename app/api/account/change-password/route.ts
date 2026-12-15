@@ -1,14 +1,17 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
+    const session = await requireUser();
+    if (!session) return NextResponse.json({ success: false, message: "Authentication required." }, { status: 401 });
     const body = await request.json();
     const userId = String(body.userId || "").trim();
     const currentPassword = String(body.currentPassword || "").trim();
     const newPassword = String(body.newPassword || "").trim();
 
-    if (!userId || !currentPassword || !newPassword) {
+    if (!userId || session.id !== userId || !currentPassword || !newPassword) {
       return NextResponse.json(
         {
           success: false,

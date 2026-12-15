@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
 import { courses } from "@/lib/courseData";
-import { getQuestions } from "@/lib/loader";
 import {
   BookOpen,
   ChevronLeft,
@@ -18,7 +17,13 @@ export default function QuestionBankPage() {
   const [search, setSearch] = useState("");
   const [selectedChapter, setSelectedChapter] = useState("");
 
-  const questions = getQuestions() as any[];
+  const [questions, setQuestions] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (!className || !subject) { setQuestions([]); return; }
+    const params = new URLSearchParams({ board: course.toUpperCase(), class: className.replace(/\D/g, ""), subject, pageSize: "100" });
+    fetch(`/api/questions?${params}`).then((response) => response.ok ? response.json() : Promise.reject()).then((data) => setQuestions(data.questions || [])).catch(() => setQuestions([]));
+  }, [course, className, subject]);
 
   const classes = useMemo(() => {
     return courses.find((c) => c.id === course)?.classes || [];

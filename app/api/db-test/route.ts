@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
 
 export async function GET() {
   try {
+    if (!(await requireUser("admin"))) return NextResponse.json({ success: false, message: "Administrator access required." }, { status: 403 });
     const result = await pool.query(
       "select now() as time"
     );

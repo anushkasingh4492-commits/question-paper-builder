@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { ensureAppUserSchema } from "@/lib/userSchema";
+import { createSessionToken, sessionCookie } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
@@ -61,7 +62,7 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
       user: {
         id: user.id,
@@ -71,6 +72,10 @@ export async function POST(request: Request) {
         role: user.role,
       },
     });
+    response.cookies.set(sessionCookie(createSessionToken({
+      id: user.id, name: user.name, email: user.email, instituteCode: user.instituteCode, role: user.role,
+    })));
+    return response;
   } catch (error) {
     console.error("LOGIN DATABASE ERROR:", error);
 

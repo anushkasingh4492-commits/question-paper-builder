@@ -6,7 +6,6 @@ import DashboardLayout from "@/components/DashboardLayout";
 import PaperCanvas from "@/components/builder/PaperCanvas";
 import QuestionCard from "@/components/builder/QuestionCard";
 
-import { getQuestions } from "@/lib/loader";
 import type { Question } from "@/types/question";
 
 import {
@@ -559,6 +558,15 @@ export default function BuildersPage() {
         }
       }
 
+      const recovery = JSON.parse(localStorage.getItem("builderRecovery") || "null");
+      if (recovery?.paperQuestions?.length && !draft) {
+        setPaperQuestions(recovery.paperQuestions);
+        setSchoolName(recovery.schoolName || schoolName);
+        setExamName(recovery.examName || examName);
+        setPaperTitle(recovery.paperTitle || paperTitle);
+        setInstructions(recovery.instructions || instructions);
+      }
+
       /*
        * -----------------------------------------------
        * QUESTION BANK SELECTION
@@ -619,9 +627,13 @@ export default function BuildersPage() {
   ======================================================= */
 
   useEffect(() => {
-    try {
-      const questions =
-        getQuestions() as Question[];
+    const loadQuestions = async () => { try {
+      const savedBoard = localStorage.getItem("board") || "";
+      const params = new URLSearchParams({ board: savedBoard, class: localStorage.getItem("class") || "", subject: localStorage.getItem("subject") || "", chapters: (JSON.parse(localStorage.getItem("selectedChapters") || "[]") as string[]).join(","), pageSize: "100" });
+      const response = await fetch(`/api/questions?${params}`);
+      if (!response.ok) throw new Error("Unable to load questions");
+      const payload = await response.json();
+      const questions = (payload.questions || []) as Question[];
 
       /*
        * Read subject directly again here so
@@ -686,7 +698,7 @@ export default function BuildersPage() {
         );
       }
 
-  setAllQuestions(shuffle(result));
+      setAllQuestions(shuffle(result));
     } catch (error) {
       console.error(
         "Failed to load questions:",
@@ -694,8 +706,18 @@ export default function BuildersPage() {
       );
 
       setAllQuestions([]);
-    }
+    } };
+    void loadQuestions();
   }, []);
+
+  useEffect(() => {
+    const calculated = paperQuestions.reduce((sum, question) => sum + Math.max(0, Number((question as any).marks ?? 0)), 0);
+    if (calculated > 0) setTotalMarks(calculated);
+  }, [paperQuestions]);
+
+  useEffect(() => {
+    if (paperQuestions.length) localStorage.setItem("builderRecovery", JSON.stringify({ paperQuestions, schoolName, examName, className, subjectName, examDate, paperTitle, duration, totalMarks, instructions, template }));
+  }, [paperQuestions, schoolName, examName, className, subjectName, examDate, paperTitle, duration, totalMarks, instructions, template]);
 
   /* =======================================================
      LOAD SAVED TEMPLATE

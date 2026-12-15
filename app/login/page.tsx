@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { Phone } from "lucide-react";
 
 export default function LoginPage() {
@@ -9,43 +9,22 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async () => {
+  const [error, setError] = useState("");
+  const handleLogin = async (event?: FormEvent) => {
+    event?.preventDefault();
     const cleanEmail = email.trim();
     const cleanInstituteCode = instituteCode.trim();
     const cleanPassword = password.trim();
 
     if (!cleanEmail || !cleanInstituteCode || !cleanPassword) {
-      alert("Please enter your institute code, email address and password.");
+      setError("Enter your institute code, email address and password.");
       return;
     }
+    setError("");
 
     setLoading(true);
 
     try {
-      /*
-       * Keep the existing master-admin login working while the
-       * normal user login moves to email-based credentials.
-       * The visible field is now labelled Email address.
-       */
-      if (
-        (cleanEmail.toLowerCase() === "paper tree admin" ||
-          cleanEmail.toLowerCase() === "admin@papertree.com") &&
-        cleanInstituteCode.toLowerCase() === "papertree-master-2026" &&
-        cleanPassword === "papertree-admin-2026"
-      ) {
-        localStorage.setItem("username", "Paper Tree Admin");
-        localStorage.setItem("email", "admin@papertree.com");
-        localStorage.setItem(
-          "instituteCode",
-          "PAPERTREE-MASTER-2026"
-        );
-        localStorage.setItem("isAdmin", "true");
-        localStorage.setItem("userRole", "admin");
-
-        window.location.assign("/admin");
-        return;
-      }
-
       const response = await fetch("/api/login", {
         method: "POST",
         headers: {
@@ -61,7 +40,7 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        alert(data.message || "Invalid login details.");
+        setError(data.message || "Invalid login details.");
         return;
       }
 
@@ -70,12 +49,10 @@ export default function LoginPage() {
       localStorage.setItem("instituteCode", data.user.instituteCode);
       localStorage.setItem("userId", data.user.id);
       localStorage.setItem("userRole", data.user.role);
-      localStorage.setItem("isAdmin", "false");
-
-      window.location.assign("/subscription");
+      window.location.assign(data.user.role === "admin" ? "/admin" : "/dashboard");
     } catch (error) {
       console.error("LOGIN ERROR:", error);
-      alert("Unable to login. Please try again.");
+      setError("Unable to login. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -138,7 +115,8 @@ export default function LoginPage() {
               Use your institute details to access Test Generator.
             </p>
 
-            <div className="mt-10">
+            <form className="mt-10" onSubmit={handleLogin} noValidate>
+              <div>
               <label
                 htmlFor="instituteCode"
                 className="block text-[14px] font-semibold text-white mb-2"
@@ -147,13 +125,15 @@ export default function LoginPage() {
               </label>
               <input
                 id="instituteCode"
+                name="instituteCode"
+                autoComplete="organization"
                 type="text"
                 value={instituteCode}
                 onChange={(e) => setInstituteCode(e.target.value)}
                 placeholder="Enter institute code"
                 className="w-full h-[50px] rounded-[9px] border border-white/25 bg-white/10 px-4 text-[14px] text-white placeholder:text-white/55 outline-none focus:border-white/70"
               />
-            </div>
+              </div>
 
             <div className="mt-6">
               <label
@@ -164,6 +144,8 @@ export default function LoginPage() {
               </label>
               <input
                 id="email"
+                name="email"
+                autoComplete="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -181,25 +163,25 @@ export default function LoginPage() {
               </label>
               <input
                 id="password"
+                name="password"
+                autoComplete="current-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleLogin();
-                }}
                 className="w-full h-[50px] rounded-[9px] border border-white/25 bg-white/10 px-4 text-[14px] text-white placeholder:text-white/55 outline-none focus:border-white/70"
               />
             </div>
 
             <button
-              type="button"
-              onClick={handleLogin}
+              type="submit"
               disabled={loading}
               className="w-full h-[50px] mt-7 rounded-[9px] bg-[#f8f3eb] text-[#7a233b] text-[14px] font-semibold hover:bg-white disabled:opacity-60 transition-colors"
             >
               {loading ? "Signing in..." : "Continue"}
             </button>
+            {error && <p role="alert" className="mt-3 text-sm text-[#ffe0a3]">{error}</p>}
+            </form>
 
             <p className="mt-7 text-[12px] leading-5 text-white/65">
               Your institute administrator provides your login credentials.

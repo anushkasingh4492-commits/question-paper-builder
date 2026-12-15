@@ -3,7 +3,6 @@
 
 import { useRouter } from "next/navigation";
 import DashboardLayout from "@/components/DashboardLayout";
-import { getQuestions } from "@/lib/loader";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -15,7 +14,14 @@ import {
 
 export default function CreatePaper() {
   const router = useRouter();
-  const questions = getQuestions();
+  const [questions, setQuestions] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("/api/questions?metadata=true")
+      .then((response) => response.ok ? response.json() : Promise.reject(response))
+      .then((data) => setQuestions(Array.isArray(data.questions) ? data.questions : []))
+      .catch(() => setQuestions([]));
+  }, []);
 
   // --------------------------------------------------
   // State
@@ -175,42 +181,21 @@ export default function CreatePaper() {
     return copy;
   }
 
-  function getFilteredQuestions() {
-    return questions.filter((q: any) => {
-      if (board && q.curriculum !== board) {
-        return false;
-      }
-
-      if (
-        studentClass &&
-        q.class !== Number(studentClass)
-      ) {
-        return false;
-      }
-
-      if (subject && q.subject !== subject) {
-        return false;
-      }
-
-      if (
-        selectedChapters.length > 0 &&
-        !selectedChapters.includes(
-          q.chapter.title
-        )
-      ) {
-        return false;
-      }
-
-     
-      return true;
-    });
+  async function getFilteredQuestions() {
+    const params = new URLSearchParams({ board, class: studentClass, subject, chapters: selectedChapters.join(","), pageSize: "100" });
+    const response = await fetch(`/api/questions?${params}`);
+    if (!response.ok) throw new Error("Unable to load questions");
+    const data = await response.json();
+    return Array.isArray(data.questions) ? data.questions : [];
   }
 
   // --------------------------------------------------
   // Save & proceed
   // --------------------------------------------------
 
-  const handleProceed = () => {
+  const handleProceed = async () => {
+    if (!testName.trim()) { alert("Enter a test name before continuing."); return; }
+    if (!board || !studentClass || !subject || selectedChapters.length === 0) { alert("Choose a board, class, subject and at least one chapter."); return; }
     localStorage.setItem(
       "selectedChapters",
       JSON.stringify(selectedChapters)
@@ -220,6 +205,7 @@ export default function CreatePaper() {
     localStorage.setItem("class", studentClass);
     localStorage.setItem("subject", subject);
     localStorage.setItem("paperType", paperType);
+    localStorage.setItem("testName", testName.trim());
     localStorage.setItem("mode", mode);
     localStorage.setItem("generationRules", JSON.stringify(generationRules));
 
@@ -231,7 +217,8 @@ export default function CreatePaper() {
     localStorage.setItem("totalMarks", String(totalGeneratedMarks));
 
     if (mode === "auto") {
-      const filtered = getFilteredQuestions();
+      let filtered: any[];
+      try { filtered = await getFilteredQuestions(); } catch { alert("Unable to load questions. Please try again."); return; }
       const remaining = [...filtered];
       const generated: any[] = [];
 

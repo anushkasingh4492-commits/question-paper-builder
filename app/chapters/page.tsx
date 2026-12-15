@@ -1,31 +1,22 @@
 "use client";
 
 import DashboardLayout from "@/components/DashboardLayout";
-import { getQuestions } from "@/lib/loader";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function ChaptersPage() {
   const router = useRouter();
 
-  const allQuestions = getQuestions();
-
-const storedSelectedChapters =
-  typeof window !== "undefined"
-    ? JSON.parse(localStorage.getItem("selectedChapters") || "[]")
-    : [];
-
-const questions =
-  storedSelectedChapters.length === 0
-    ? allQuestions
-    : allQuestions.filter((q: any) =>
-        storedSelectedChapters.includes(q.chapter.title)
-      );
+  const [questions, setQuestions] = useState<any[]>([]);
 
   // Filters
   const [board, setBoard] = useState("");
   const [studentClass, setStudentClass] = useState("");
   const [subject, setSubject] = useState("");
+
+  useEffect(() => {
+    fetch("/api/questions?metadata=true").then((response) => response.ok ? response.json() : Promise.reject()).then((data) => setQuestions(data.questions || [])).catch(() => setQuestions([]));
+  }, []);
 
   // Selected Chapters
 const [selectedChapters, setSelectedChapters] = useState<string[]>(

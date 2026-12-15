@@ -997,7 +997,7 @@ export default function PreviewPage() {
                       {paper.instructions.split("\n").filter(Boolean).map((line, index) => (
                         <p key={index} className="flex gap-2">
                           <span className="font-bold text-[#7a233b]">{index + 1}.</span>
-                          <span>{line}</span>
+                          <span>{line.replace(/^\s*\d+[.)]\s*/, "")}</span>
                         </p>
                       ))}
                     </div>
@@ -1054,7 +1054,6 @@ function QuestionPreview({
   template: PaperData["template"];
 }) {
   const images = getQuestionImages(question);
-  const type = getQuestionTypeLabel(question);
 
   return (
     <article className="break-inside-avoid rounded-xl border-b border-[#ebe5df] pb-6 last:border-b-0">
@@ -1074,16 +1073,11 @@ function QuestionPreview({
             </p>
             {template.showMarks && question.marks !== undefined && (
               <span className="shrink-0 rounded-full border border-[#ded5ce] px-2.5 py-1 text-[11px] font-bold text-[#746b64]">
-                {question.marks} marks
+                {question.marks} {Number(question.marks) === 1 ? "mark" : "marks"}
               </span>
             )}
           </div>
 
-          {type && (
-            <span className="mt-2 inline-block rounded-md bg-[#f7f3ef] px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#8b8179]">
-              {type}
-            </span>
-          )}
 
           {question.options?.length ? (
             <div className="mt-4 grid gap-2 sm:grid-cols-2" style={{ fontSize: `${Math.max(Number(template.questionFont || 12) - 1, 10)}px` }}>

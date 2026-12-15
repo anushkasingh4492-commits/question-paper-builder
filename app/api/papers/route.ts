@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
+    const user = await requireUser();
+    if (!user) return NextResponse.json({ success: false, message: "Authentication required." }, { status: 401 });
     if (!process.env.DATABASE_URL?.trim()) {
       return NextResponse.json(
         {
@@ -17,14 +20,11 @@ export async function POST(request: Request) {
     const body = await request.json();
 
     const {
-      id,
-      title,
-      createdBy,
-      instituteCode,
+      id, title,
       paperData,
     } = body;
 
-    if (!id || !title || !createdBy || !instituteCode || !paperData) {
+    if (!id || !title || !paperData) {
       return NextResponse.json(
         {
           success: false,
@@ -50,8 +50,8 @@ export async function POST(request: Request) {
       [
         String(id),
         String(title),
-        String(createdBy),
-        String(instituteCode),
+        user.name,
+        user.instituteCode,
         JSON.stringify(paperData),
       ]
     );
@@ -75,6 +75,8 @@ export async function POST(request: Request) {
 
 export async function GET() {
   try {
+    const user = await requireUser();
+    if (!user) return NextResponse.json({ success: false, message: "Authentication required." }, { status: 401 });
     if (!process.env.DATABASE_URL?.trim()) {
       return NextResponse.json(
         {
@@ -95,8 +97,9 @@ export async function GET() {
         "instituteCode",
         "paperData"
       FROM "Paper"
+      ${user.role === "admin" ? "" : 'WHERE "instituteCode" = $1'}
       ORDER BY "createdAt" DESC
-    `);
+    `, user.role === "admin" ? [] : [user.instituteCode]);
 
     return NextResponse.json({
       success: true,

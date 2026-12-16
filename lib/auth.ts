@@ -1,44 +1,133 @@
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHash, randomBytes, randomUUID } from "crypto";
 import { cookies } from "next/headers";
+import { pool } from "@/lib/db";
 
 const COOKIE_NAME = "paper_tree_session";
 const MAX_AGE_SECONDS = 60 * 60 * 8;
 
-export type SessionUser = { id: string; name: string; email: string; instituteCode: string; role: string };
+export type SessionUser = {
+  id: string;
+  name: string;
+  email: string;
+  instituteCode: string;
+  role: string;
+};
 
-function secret() {
-  const value = process.env.SESSION_SECRET;
-  if (!value || value.length < 32) throw new Error("SESSION_SECRET must be set to a value of at least 32 characters.");
-  return value;
+function hashToken(token: string) {
+  return createHash("sha256").update(token).digest("hex");
 }
-function encode(value: string) { return Buffer.from(value).toString("base64url"); }
-function sign(value: string) { return createHmac("sha256", secret()).update(value).digest("base64url"); }
 
-export function createSessionToken(user: SessionUser) {
-  const payload = encode(JSON.stringify({ ...user, exp: Date.now() + MAX_AGE_SECONDS * 1000 }));
-  return `${payload}.${sign(payload)}`;
+/**
+ * Creates an opaque session token.
+ * Only its SHA-256 hash is stored in the database.
+ */
+export async function createSession(user: SessionUser): Promise<string> {
+  const token = randomBytes(32).toString("base64url");
+  const tokenHash = hashToken(token);
+  const expiresAt = new Date(Date.now() + MAX_AGE_SECONDS * 1000);
+
+  await pool.query(
+    `
+    INSERT INTO public."UserSession"
+      ("id", "tokenHash", "userId", "expiresAt")
+    VALUES ($1, $2, $3, $4)
+    `,
+    [randomUUID(), tokenHash, user.id, expiresAt]
+  );
+
+  return token;
 }
-export function readSessionToken(token?: string): SessionUser | null {
-  if (!token) return null;
-  const [payload, signature] = token.split(".");
-  if (!payload || !signature) return null;
-  const expected = sign(payload);
-  if (signature.length !== expected.length || !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return null;
-  try {
-    const user = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    return user.exp > Date.now() ? user : null;
-  } catch { return null; }
+
+/**
+ * Looks up the session and retrieves the user's CURRENT database details.
+ * A deleted, expired, or revoked session is rejected.
+ */
+export async function validateSessionToken(
+  token?: string
+): Promise<SessionUser | null> {
+  if (!token || token.length > 200) return null;
+
+  const result = await pool.query(
+    `
+    SELECT
+      u."id",
+      u."name",
+      u."email",
+      u."instituteCode",
+      u."role"
+    FROM public."UserSession" s
+    INNER JOIN public."AppUser" u
+      ON u."id" = s."userId"
+    WHERE s."tokenHash" = $1
+      AND s."expiresAt" > NOW()
+    LIMIT 1
+    `,
+    [hashToken(token)]
+  );
+
+  if (result.rows.length === 0) return null;
+
+  const user = result.rows[0];
+
+  return {
+    id: String(user.id),
+    name: String(user.name),
+    email: String(user.email || ""),
+    instituteCode: String(user.instituteCode),
+    role: String(user.role),
+  };
 }
-export async function currentUser() {
+
+/**
+ * Revokes the current session in the database.
+ */
+export async function revokeSession(token?: string): Promise<void> {
+  if (!token || token.length > 200) return;
+
+  await pool.query(
+    `DELETE FROM public."UserSession" WHERE "tokenHash" = $1`,
+    [hashToken(token)]
+  );
+}
+
+export async function currentUser(): Promise<SessionUser | null> {
   const store = await cookies();
-  return readSessionToken(store.get(COOKIE_NAME)?.value);
+  const token = store.get(COOKIE_NAME)?.value;
+
+  return validateSessionToken(token);
 }
+
 export async function requireUser(role?: "admin") {
   const user = await currentUser();
-  if (!user || (role && user.role !== role)) return null;
+
+  if (!user || (role && user.role !== role)) {
+    return null;
+  }
+
   return user;
 }
+
 export function sessionCookie(token: string) {
-  return { name: COOKIE_NAME, value: token, httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", maxAge: MAX_AGE_SECONDS };
+  return {
+    name: COOKIE_NAME,
+    value: token,
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: MAX_AGE_SECONDS,
+  };
 }
-export function clearSessionCookie() { return { name: COOKIE_NAME, value: "", httpOnly: true, path: "/", maxAge: 0 }; }
+
+export function clearSessionCookie() {
+  return {
+    name: COOKIE_NAME,
+    value: "",
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: 0,
+    expires: new Date(0),
+  };
+}

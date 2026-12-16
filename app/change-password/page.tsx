@@ -13,18 +13,16 @@ export default function ChangePasswordPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     setUserId(localStorage.getItem("userId") || "");
-    setIsAdmin(localStorage.getItem("isAdmin") === "true");
   }, []);
 
   const submit = async () => {
     setError("");
     setMessage("");
 
-    if (isAdmin && !userId) {
+    if (!userId) {
       setError(
         "The master-admin account still uses the configured master credentials. Change this password from the master-admin configuration before enabling self-service changes."
       );

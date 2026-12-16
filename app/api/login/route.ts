@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { ensureAppUserSchema } from "@/lib/userSchema";
-import { createSessionToken, sessionCookie } from "@/lib/auth";
+import { createSession, sessionCookie } from "@/lib/auth";
+import { hashPassword, verifyPassword } from "@/lib/password";
 
 export async function POST(request: Request) {
   try {
@@ -52,7 +53,8 @@ export async function POST(request: Request) {
 
     const user = result.rows[0];
 
-    if (user.password !== password) {
+    const passwordCheck = await verifyPassword(password, String(user.password || ""));
+    if (!passwordCheck.valid) {
       return NextResponse.json(
         {
           success: false,
@@ -60,6 +62,10 @@ export async function POST(request: Request) {
         },
         { status: 401 }
       );
+    }
+
+    if (passwordCheck.needsUpgrade) {
+      await pool.query(`UPDATE "AppUser" SET "password" = $1 WHERE "id" = $2`, [await hashPassword(password), user.id]);
     }
 
     const response = NextResponse.json({
@@ -72,9 +78,15 @@ export async function POST(request: Request) {
         role: user.role,
       },
     });
-    response.cookies.set(sessionCookie(createSessionToken({
-      id: user.id, name: user.name, email: user.email, instituteCode: user.instituteCode, role: user.role,
-    })));
+    const token = await createSession({
+      id: String(user.id),
+      name: String(user.name),
+      email: String(user.email || ""),
+      instituteCode: String(user.instituteCode),
+      role: String(user.role),
+    });
+
+    response.cookies.set(sessionCookie(token));
     return response;
   } catch (error) {
     console.error("LOGIN DATABASE ERROR:", error);

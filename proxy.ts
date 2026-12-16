@@ -1,12 +1,82 @@
 import { NextRequest, NextResponse } from "next/server";
+import { validateSessionToken } from "@/lib/auth";
 
-const PUBLIC_PATHS = ["/login", "/api/login", "/api/logout", "/_next", "/assets", "/favicon.ico"];
+const PUBLIC_EXACT_PATHS = [
+  "/login",
+  "/api/login",
+  "/api/logout",
+  "/favicon.ico",
+];
 
-export function proxy(request: NextRequest) {
+const PUBLIC_PREFIX_PATHS = ["/_next", "/assets"];
+
+const ADMIN_PATHS = [
+  "/admin",
+  "/api/users",
+  "/api/db-test",
+  "/api/datasets",
+  "/api/import",
+];
+
+function matchesPath(pathname: string, paths: string[]) {
+  return paths.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  );
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return NextResponse.next();
-  if (!request.cookies.get("paper_tree_session")?.value) return NextResponse.redirect(new URL("/login", request.url));
+
+  if (
+    PUBLIC_EXACT_PATHS.includes(pathname) ||
+    matchesPath(pathname, PUBLIC_PREFIX_PATHS)
+  ) {
+    return NextResponse.next();
+  }
+
+  let user = null;
+
+  try {
+    const token = request.cookies.get("paper_tree_session")?.value;
+    user = await validateSessionToken(token);
+  } catch (error) {
+    console.error("SESSION VALIDATION ERROR:", error);
+
+    return pathname.startsWith("/api/")
+      ? NextResponse.json(
+          { success: false, message: "Authentication service unavailable." },
+          { status: 503 }
+        )
+      : new NextResponse("Authentication service temporarily unavailable.", {
+          status: 503,
+        });
+  }
+
+  if (!user) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json(
+        { success: false, message: "Authentication required." },
+        { status: 401 }
+      );
+    }
+
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("next", pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (matchesPath(pathname, ADMIN_PATHS) && user.role !== "admin") {
+    return pathname.startsWith("/api/")
+      ? NextResponse.json(
+          { success: false, message: "Administrator access required." },
+          { status: 403 }
+        )
+      : NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/((?!.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"] };
+export const config = {
+  matcher: ["/((?!.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+};

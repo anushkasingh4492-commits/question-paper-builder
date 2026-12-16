@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import DashboardLayout from "@/components/DashboardLayout";
 import PaperCanvas from "@/components/builder/PaperCanvas";
@@ -163,6 +163,10 @@ export default function BuildersPage() {
 
   const [paperQuestions, setPaperQuestions] =
     useState<Question[]>([]);
+  const [saveMessage, setSaveMessage] = useState("");
+  const [isHydrated, setIsHydrated] = useState(false);
+  const autosaveQueue = useRef<Promise<void>>(Promise.resolve());
+  const autosaveSequence = useRef(0);
 
   const [activeQuestion, setActiveQuestion] =
     useState<Question | null>(null);
@@ -303,6 +307,7 @@ export default function BuildersPage() {
 
       const savedPaperType =
         localStorage.getItem("paperType") || "";
+      const savedTestName = localStorage.getItem("testName") || "";
 
       /*
        * Subject
@@ -328,6 +333,7 @@ export default function BuildersPage() {
       if (savedPaperType) {
         setExamName(savedPaperType);
       }
+      if (savedTestName) setPaperTitle(savedTestName);
 
       /*
        * Chapters
@@ -489,13 +495,43 @@ export default function BuildersPage() {
         setPaperQuestions(generated);
       }
 
-      /*
-       * -----------------------------------------------
-       * PAPER DRAFT
-       * -----------------------------------------------
-       */
+      // A fresh auto-generated paper must not reuse an older draft ID.
+      const isNewGeneratedPaper =
+        localStorage.getItem("startNewPaper") === "true";
+      const isReturningFromPreview =
+        localStorage.getItem("builderReturnFromPreview") === "true";
 
-      const draft =
+      if (isNewGeneratedPaper) {
+        localStorage.removeItem("startNewPaper");
+        localStorage.removeItem("paperDraftId");
+        localStorage.removeItem("paperDraft");
+        localStorage.removeItem("builderRecovery");
+        localStorage.removeItem("questionBankSelection");
+      } else if (isReturningFromPreview) {
+        // Preview is the latest edited snapshot when returning from it.
+        const previewPaper = JSON.parse(localStorage.getItem("paperData") || "null");
+        if (previewPaper) {
+          setSchoolName(previewPaper.schoolName || "");
+          setExamName(previewPaper.examName || "");
+          setClassName(previewPaper.className || "");
+          setSubjectName(previewPaper.subjectName || "");
+          setExamDate(previewPaper.examDate || "");
+          setPaperTitle(previewPaper.title || "");
+          setDuration(previewPaper.duration || previewPaper.time || "1 Hour");
+          setTotalMarks(previewPaper.targetMarks ?? previewPaper.totalMarks ?? 20);
+          setInstructions(previewPaper.instructions || "");
+          if (previewPaper.template) setTemplate(previewPaper.template);
+          setPaperQuestions(Array.isArray(previewPaper.questions) ? previewPaper.questions : []);
+        }
+        localStorage.removeItem("builderReturnFromPreview");
+      } else {
+        /*
+         * -----------------------------------------------
+         * PAPER DRAFT
+         * -----------------------------------------------
+         */
+
+        const draft =
         JSON.parse(
           localStorage.getItem(
             "paperDraft"
@@ -611,11 +647,14 @@ export default function BuildersPage() {
           "questionBankSelection"
         );
       }
+      }
     } catch (error) {
       console.error(
         "Failed to load paper data:",
         error
       );
+    } finally {
+      setIsHydrated(true);
     }
   }, []);
 
@@ -711,13 +750,84 @@ export default function BuildersPage() {
   }, []);
 
   useEffect(() => {
-    const calculated = paperQuestions.reduce((sum, question) => sum + Math.max(0, Number((question as any).marks ?? 0)), 0);
-    if (calculated > 0) setTotalMarks(calculated);
+    const calculated = paperQuestions.reduce(
+      (sum, question) =>
+        sum +
+        Math.max(
+          0,
+          Number((question as any).marks ?? (question as any).mark ?? 0)
+        ),
+      0
+    );
+
+    if (calculated > 0) {
+      setTotalMarks(calculated);
+    }
   }, [paperQuestions]);
 
   useEffect(() => {
-    if (paperQuestions.length) localStorage.setItem("builderRecovery", JSON.stringify({ paperQuestions, schoolName, examName, className, subjectName, examDate, paperTitle, duration, totalMarks, instructions, template }));
-  }, [paperQuestions, schoolName, examName, className, subjectName, examDate, paperTitle, duration, totalMarks, instructions, template]);
+    if (!isHydrated) return;
+
+    const draftData = {
+      schoolName,
+      examName,
+      className,
+      subjectName,
+      examDate,
+      paperTitle,
+      duration,
+      totalMarks,
+      instructions,
+      template,
+      paperQuestions,
+    };
+
+    // Local recovery is updated synchronously, including an intentionally empty paper.
+    try {
+      const snapshot = JSON.stringify(draftData);
+      localStorage.setItem("builderRecovery", snapshot);
+      localStorage.setItem("paperDraft", snapshot);
+    } catch (error) {
+      console.error("LOCAL DRAFT RECOVERY FAILED:", error);
+    }
+
+    // Persist every change to the database. Serialize writes so an older
+    // in-flight save can never finish after and overwrite a newer snapshot.
+    const sequence = ++autosaveSequence.current;
+    const timer = window.setTimeout(() => {
+      autosaveQueue.current = autosaveQueue.current
+        .catch(() => undefined)
+        .then(async () => {
+          if (sequence !== autosaveSequence.current) return;
+
+          const response = await fetch("/api/drafts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id: localStorage.getItem("paperDraftId") || undefined,
+              title: paperTitle || examName || "Untitled draft",
+              draftData,
+            }),
+          });
+          const contentType = response.headers.get("content-type") || "";
+          if (!contentType.includes("application/json")) {
+            throw new Error("The server did not confirm the automatic draft save.");
+          }
+          const result = await response.json();
+          if (!response.ok || !result.success || !result.id) {
+            throw new Error(result.message || "Automatic draft save failed.");
+          }
+          localStorage.setItem("paperDraftId", result.id);
+          setSaveMessage("All changes saved.");
+        })
+        .catch((error) => {
+          console.error("AUTOSAVE FAILED:", error);
+          setSaveMessage(error instanceof Error ? error.message : "Automatic save failed. Please check your connection.");
+        });
+    }, 650);
+
+    return () => window.clearTimeout(timer);
+  }, [isHydrated, paperQuestions, schoolName, examName, className, subjectName, examDate, paperTitle, duration, totalMarks, instructions, template]);
 
   /* =======================================================
      LOAD SAVED TEMPLATE
@@ -1381,6 +1491,13 @@ export default function BuildersPage() {
   ======================================================= */
 
   async function generatePreview() {
+    const draftSaved = await saveDraft();
+    if (!draftSaved) {
+      setSaveMessage("Preview was not opened because the latest draft could not be saved. Please try again.");
+      return;
+    }
+
+    const calculatedMarks = paperQuestions.reduce((sum, question: any) => sum + Math.max(0, Number(question.marks ?? question.mark ?? 0)), 0);
     const paper = {
       id: Date.now(),
 
@@ -1402,7 +1519,8 @@ export default function BuildersPage() {
 
       duration,
 
-      totalMarks,
+      totalMarks: calculatedMarks,
+      targetMarks: totalMarks,
 
       createdAt:
         new Date().toLocaleString(),
@@ -1434,24 +1552,17 @@ export default function BuildersPage() {
         localStorage.getItem("instituteCode") ||
         "Unknown Institute";
 
-      await fetch("/api/papers", {
+      const response = await fetch("/api/papers", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          id: String(paper.id),
-          title: paper.title || "Untitled Paper",
-          createdBy: username,
-          instituteCode,
-          paperData: paper,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: String(paper.id), title: paper.title || "Untitled Paper", createdBy: username, instituteCode, paperData: paper }),
       });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "The paper could not be saved to the server.");
     } catch (error) {
-      console.error(
-        "Could not save shared paper:",
-        error
-      );
+      console.error("Could not save shared paper:", error);
+      setSaveMessage(error instanceof Error ? error.message : "Paper could not be saved. Please try again.");
+      return;
     }
     saved.unshift(paper);
 
@@ -1460,6 +1571,8 @@ export default function BuildersPage() {
       JSON.stringify(saved)
     );
 
+    if (calculatedMarks !== Number(totalMarks)) setSaveMessage(`Paper saved. Note: the selected questions total ${calculatedMarks} marks, not the ${totalMarks}-mark target.`);
+    else setSaveMessage("Paper saved successfully.");
     window.location.href =
       "/builders/preview";
   }
@@ -1497,26 +1610,74 @@ export default function BuildersPage() {
     template,
   };
 
-  function saveDraft() {
-    localStorage.setItem(
-      "paperDraft",
-      JSON.stringify({
-        schoolName,
-        examName,
-        className,
-        subjectName,
-        examDate,
-        paperTitle,
-        duration,
-        totalMarks,
-        instructions,
-        template,
-        paperQuestions,
-      })
-    );
+async function saveDraft() {
+  // Let any earlier autosave finish first; this explicit save then writes
+  // the newest snapshot last before preview navigation.
+  autosaveSequence.current += 1;
+  await autosaveQueue.current.catch(() => undefined);
 
-    alert("Draft Saved");
+  const draftData = {
+    schoolName,
+    examName,
+    className,
+    subjectName,
+    examDate,
+    paperTitle,
+    duration,
+    totalMarks,
+    instructions,
+    template,
+    paperQuestions,
+  };
+
+  setSaveMessage("Saving draft…");
+
+  try {
+    const draftId =
+      localStorage.getItem("paperDraftId") || undefined;
+
+    const response = await fetch("/api/drafts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: draftId,
+        title: paperTitle || examName || "Untitled draft",
+        draftData,
+      }),
+    });
+
+    const contentType = response.headers.get("content-type") || "";
+
+    if (!contentType.includes("application/json")) {
+      throw new Error(
+        "The server did not return a valid response. Your draft was not confirmed as saved."
+      );
+    }
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.id) {
+      throw new Error(result.message || "Draft could not be saved.");
+    }
+
+    // Update browser recovery only after server confirmation.
+    localStorage.setItem("paperDraft", JSON.stringify(draftData));
+    localStorage.setItem("paperDraftId", result.id);
+
+    setSaveMessage("Draft saved successfully.");
+    return true;
+  } catch (error) {
+    console.error("DRAFT SAVE FAILED:", error);
+
+    setSaveMessage(
+      error instanceof Error
+        ? error.message
+        : "Draft could not be saved. Please try again."
+    );
+    return false;
   }
+}
+
 
   /* =======================================================
      RENDER
@@ -1537,6 +1698,7 @@ export default function BuildersPage() {
     >
       <DashboardLayout>
         <div className="p-6">
+          {saveMessage && <p role="status" aria-live="polite" className={`mb-4 rounded-lg border px-4 py-3 text-sm ${saveMessage.toLowerCase().includes("could not") || saveMessage.toLowerCase().includes("unable") ? "border-red-200 bg-red-50 text-red-800" : "border-[#e6dbce] bg-[#fbf7f1] text-[#5f4b3f]"}`}>{saveMessage}</p>}
 
           {/* =================================================
               HEADER

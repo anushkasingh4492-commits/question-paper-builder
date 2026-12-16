@@ -48,6 +48,7 @@ export default function CreatePaper() {
   // --------------------------------------------------
 
   useEffect(() => {
+    localStorage.removeItem("paperDraftId");
     const savedBoard = localStorage.getItem("board");
     const savedClass = localStorage.getItem("class");
     const savedSubject = localStorage.getItem("subject");
@@ -182,11 +183,19 @@ export default function CreatePaper() {
   }
 
   async function getFilteredQuestions() {
-    const params = new URLSearchParams({ board, class: studentClass, subject, chapters: selectedChapters.join(","), pageSize: "100" });
-    const response = await fetch(`/api/questions?${params}`);
-    if (!response.ok) throw new Error("Unable to load questions");
-    const data = await response.json();
-    return Array.isArray(data.questions) ? data.questions : [];
+    const all: any[] = [];
+    let page = 1;
+    while (true) {
+      const params = new URLSearchParams({ board, class: studentClass, subject, chapters: selectedChapters.join(","), page: String(page), pageSize: "100" });
+      const response = await fetch(`/api/questions?${params}`);
+      if (!response.ok) throw new Error("Unable to load questions");
+      const data = await response.json();
+      const batch = Array.isArray(data.questions) ? data.questions : [];
+      all.push(...batch);
+      if (all.length >= Number(data.total || 0) || batch.length === 0) break;
+      page += 1;
+    }
+    return all;
   }
 
   // --------------------------------------------------
@@ -251,7 +260,13 @@ export default function CreatePaper() {
     } else {
       localStorage.removeItem("generatedQuestions");
     }
-
+      if (mode === "auto") {
+  localStorage.setItem("startNewPaper", "true");
+  localStorage.removeItem("paperDraft");
+  localStorage.removeItem("builderRecovery");
+  localStorage.removeItem("questionBankSelection");
+  localStorage.removeItem("paperDraftId");
+}
     router.push("/builders");
   };
 

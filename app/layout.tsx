@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Paper Tree",
-  description: "Assessment Creation Tool",
+  title: "Paper Setter | Paper Tree Educational Studio",
+  description: "Create, manage and print board-pattern assessment papers.",
 };
 
 export default function RootLayout({

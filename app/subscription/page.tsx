@@ -1,26 +1,51 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, ChevronDown, Trash2 } from "lucide-react";
-import { getSubscriptionCatalog, subscriptionKey } from "@/lib/subscriptionCatalog";
 
 export default function SubscriptionPage() {
   const router = useRouter();
-  const catalog = useMemo(() => getSubscriptionCatalog(), []);
+  const [catalog, setCatalog] = useState<Record<string, Record<string, string[]>>>({});
+
+  useEffect(() => {
+    fetch("/api/questions?metadata=true")
+      .then((r) => r.ok ? r.json() : Promise.reject())
+      .then((data) => {
+        const next: Record<string, Record<string, string[]>> = {};
+
+        for (const item of data.catalog || []) {
+          const rawBoard = String(item.board || "").trim();
+          const boardName = /maharashtra|msbshse/i.test(rawBoard)
+            ? "Maharashtra Board"
+            : rawBoard.toUpperCase() === "CBSE"
+              ? "CBSE"
+              : rawBoard;
+
+          const className = String(item.class ?? "").replace(/^class\\s*/i, "").trim();
+          const subjectName = String(item.subject || "").trim();
+
+          if (!boardName || !className || !subjectName) continue;
+          next[boardName] ??= {};
+          next[boardName][className] ??= [];
+          if (!next[boardName][className].includes(subjectName)) {
+            next[boardName][className].push(subjectName);
+          }
+        }
+
+        setCatalog(next);
+      })
+      .catch(() => setCatalog({}));
+  }, []);
+
   const boards = Array.from(
-    new Set([
-      "CBSE",
-      "ICSE",
-      "Maharashtra Board",
-      "Competitive Exams",
-      ...Object.keys(catalog),
-    ])
+    new Set(["CBSE", "ICSE", "Maharashtra Board", "Competitive Exams", ...Object.keys(catalog)])
   ).sort((a, b) => a.localeCompare(b));
 
   const [board, setBoard] = useState("");
   const [className, setClassName] = useState("");
   const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
 
   const classes = board ? Object.keys(catalog[board] || {}).sort((a, b) => Number(a) - Number(b)) : [];
   const subjects = board && className ? catalog[board]?.[className] || [] : [];
@@ -47,14 +72,38 @@ export default function SubscriptionPage() {
     );
   };
 
-  const saveSubscription = () => {
+  const subscriptionKey = (b: string, c: string, sub: string) =>
+    `${b}::${c}::${sub}`;
+
+  const saveSubscription = async () => {
     if (selectedCourses.length === 0) {
       alert("Select at least one class and subject before continuing.");
       return;
     }
 
-    localStorage.setItem("allowedCourses", JSON.stringify(selectedCourses));
-    router.push("/dashboard");
+    if (isSaving) return;
+
+    setIsSaving(true);
+
+    try {
+      const response = await fetch("/api/subscriptions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ selectedCourses }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Could not save your subscriptions.");
+      }
+
+      localStorage.setItem("allowedCourses", JSON.stringify(selectedCourses));
+      router.push("/dashboard");
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Could not save your subscriptions.");
+      setIsSaving(false);
+    }
   };
 
   return (

@@ -14,30 +14,40 @@ type Draft = {
   totalMarks?: number;
   updatedAt?: string;
   createdAt?: string;
+  draftData?: Record<string, unknown>;
 };
 
 export default function DraftsPage() {
   const router = useRouter();
   const [drafts, setDrafts] = useState<Draft[]>([]);
 
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("paperDrafts") || "[]");
-      setDrafts(Array.isArray(saved) ? saved : []);
-    } catch {
-      setDrafts([]);
-    }
+    let active = true;
+    fetch("/api/drafts", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.message || "Unable to load drafts.");
+        if (active) setDrafts(Array.isArray(data.drafts) ? data.drafts : []);
+      })
+      .catch((reason) => { if (active) setError(reason.message || "Unable to load drafts."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   function openDraft(draft: Draft) {
-    localStorage.setItem("paperDraft", JSON.stringify(draft));
+    localStorage.setItem("paperDraft", JSON.stringify(draft.draftData || draft));
+    localStorage.setItem("paperDraftId", String(draft.id));
     router.push("/builders");
   }
 
-  function deleteDraft(id: Draft["id"]) {
-    const updated = drafts.filter((draft) => draft.id !== id);
-    setDrafts(updated);
-    localStorage.setItem("paperDrafts", JSON.stringify(updated));
+  async function deleteDraft(id: Draft["id"]) {
+    const response = await fetch(`/api/drafts?id=${encodeURIComponent(String(id))}`, { method: "DELETE" });
+    const data = await response.json();
+    if (!response.ok || !data.success) { setError(data.message || "Draft could not be deleted."); return; }
+    setDrafts((current) => current.filter((draft) => draft.id !== id));
   }
 
   return (
@@ -63,7 +73,8 @@ export default function DraftsPage() {
           </div>
         </div>
 
-        {drafts.length === 0 ? (
+        {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+        {loading ? <p className="py-10 text-center text-sm text-[#746b62]">Loading drafts…</p> : drafts.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-[#d9cbbb] bg-white px-6 py-16 text-center shadow-sm">
             <div className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-[#f8edf0] text-[#8a1e3b]"><FileClock size={22} /></div>
             <h2 className="mt-4 text-lg font-semibold text-[#302923]" style={{ fontFamily: "Source Serif 4, Georgia, serif" }}>No drafts found</h2>
@@ -77,10 +88,10 @@ export default function DraftsPage() {
                 <div className="flex items-start gap-3 p-5">
                   <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f8edf0] text-[#8a1e3b]"><FileClock size={19} /></div>
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-base font-semibold text-[#302923]">{draft.paperTitle || "Untitled draft"}</h2>
-                    <p className="mt-1 text-xs text-[#746b62]">{[draft.className, draft.subjectName].filter(Boolean).join(" · ") || "Assessment draft"}</p>
+                    <h2 className="truncate text-base font-semibold text-[#302923]">{draft.title || (draft.draftData?.paperTitle as string) || "Untitled draft"}</h2>
+                    <p className="mt-1 text-xs text-[#746b62]">{[draft.draftData?.className, draft.draftData?.subjectName].filter(Boolean).join(" · ") || "Assessment draft"}</p>
                     <div className="mt-3 flex flex-wrap gap-2 text-xs text-[#746b62]">
-                      {draft.totalMarks != null && <span className="rounded-md bg-[#f7f3ee] px-2.5 py-1">{draft.totalMarks} marks</span>}
+                      {draft.draftData?.totalMarks != null && <span className="rounded-md bg-[#f7f3ee] px-2.5 py-1">{String(draft.draftData.totalMarks)} marks</span>}
                       {(draft.updatedAt || draft.createdAt) && <span className="rounded-md bg-[#f7f3ee] px-2.5 py-1">Updated {draft.updatedAt || draft.createdAt}</span>}
                       <span className="rounded-md bg-[#fbf1e6] px-2.5 py-1 text-[#8a5b26]">Draft</span>
                     </div>

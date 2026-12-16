@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import jsPDF from "jspdf";
 import { saveAs } from "file-saver";
@@ -73,6 +73,8 @@ interface PaperData {
   examDate: string;
   title: string;
   time: string;
+  duration?: string;
+  targetMarks?: number;
   totalMarks: number;
   instructions: string;
   template: {
@@ -239,6 +241,8 @@ export default function PreviewPage() {
   const [headerOrder, setHeaderOrder] = useState<string[]>(
     DEFAULT_HEADER_ORDER
   );
+  const previewSaveQueue = useRef<Promise<void>>(Promise.resolve());
+  const previewSaveSequence = useRef(0);
 
   const template =
     paper?.template ?? (defaultTemplate as PaperData["template"]);
@@ -251,6 +255,7 @@ export default function PreviewPage() {
       const data = JSON.parse(raw) as PaperData;
       setPaper(data);
       setHeaderOrder(data.headerOrder?.length ? data.headerOrder : DEFAULT_HEADER_ORDER);
+      localStorage.setItem("builderReturnFromPreview", "true");
     } catch (error) {
       console.error("Unable to load paperData", error);
     }
@@ -274,6 +279,64 @@ export default function PreviewPage() {
 
     setTemplates(fallback);
   }, []);
+
+  useEffect(() => {
+    if (!paper) return;
+
+    const paperSnapshot = { ...paper, headerOrder };
+    const draftData = {
+      schoolName: paper.schoolName || "",
+      examName: paper.examName || "",
+      className: paper.className || "",
+      subjectName: paper.subjectName || "",
+      examDate: paper.examDate || "",
+      paperTitle: paper.title || "",
+      duration: paper.duration || paper.time || "1 Hour",
+      totalMarks: paper.targetMarks ?? paper.totalMarks ?? 0,
+      instructions: paper.instructions || "",
+      template: paper.template ?? defaultTemplate,
+      paperQuestions: Array.isArray(paper.questions) ? paper.questions : [],
+      headerOrder,
+    };
+
+    try {
+      localStorage.setItem("paperData", JSON.stringify(paperSnapshot));
+      const snapshot = JSON.stringify(draftData);
+      localStorage.setItem("paperDraft", snapshot);
+      localStorage.setItem("builderRecovery", snapshot);
+    } catch (error) {
+      console.error("PREVIEW LOCAL SAVE FAILED:", error);
+    }
+
+    const sequence = ++previewSaveSequence.current;
+    const timer = window.setTimeout(() => {
+      previewSaveQueue.current = previewSaveQueue.current
+        .catch(() => undefined)
+        .then(async () => {
+          if (sequence !== previewSaveSequence.current) return;
+
+          const response = await fetch("/api/drafts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id: localStorage.getItem("paperDraftId") || undefined,
+              title: paper.title || paper.examName || "Untitled draft",
+              draftData,
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success || !result.id) {
+            throw new Error(result.message || "Preview changes could not be saved.");
+          }
+          localStorage.setItem("paperDraftId", result.id);
+        })
+        .catch((error) => {
+          console.error("PREVIEW AUTOSAVE FAILED:", error);
+        });
+    }, 500);
+
+    return () => window.clearTimeout(timer);
+  }, [paper, headerOrder]);
 
   useEffect(() => {
     const previous = document.title;
@@ -1031,6 +1094,7 @@ export default function PreviewPage() {
       {/* Bottom action bar like the reference, but branded for Paper Tree */}
       <div className="preview-no-print fixed bottom-0 left-0 right-0 z-40 border-t border-[#d8d2cc] bg-white/95 px-4 py-3 shadow-[0_-8px_25px_rgba(36,31,27,0.10)] backdrop-blur">
         <div className="mx-auto flex max-w-[1700px] flex-wrap items-center justify-center gap-2 sm:justify-end">
+          <button onClick={() => { localStorage.setItem("builderReturnFromPreview", "true"); window.location.href = "/builders"; }} className="rounded-lg border border-[#d6d0ca] bg-white px-4 py-2.5 text-sm font-bold text-[#4e4945] hover:bg-[#f8f6f4]">Back to Builder</button>
           <button onClick={() => window.print()} className="rounded-lg border border-[#d6d0ca] bg-white px-4 py-2.5 text-sm font-bold text-[#4e4945] hover:bg-[#f8f6f4]">Print</button>
           <button onClick={downloadPDF} className="rounded-lg bg-[#7a233b] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#1d2550]">Open / Download PDF</button>
           <button onClick={downloadDOCX} className="rounded-lg border border-[#d6d0ca] bg-white px-4 py-2.5 text-sm font-bold text-[#4e4945] hover:bg-[#f8f6f4]">Download DOCX</button>

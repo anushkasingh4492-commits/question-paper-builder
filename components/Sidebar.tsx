@@ -27,7 +27,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
         <img src="/assets/logo.png" alt="Paper Tree" />
         <span className="pt-brand-copy">
           <strong>Paper Tree</strong>
-          <small>Test Generator</small>
+          <small>Paper Setter</small>
         </span>
       </Link>
 

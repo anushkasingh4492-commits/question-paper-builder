@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
+import { hashPassword, verifyPassword } from "@/lib/password";
 
 export async function POST(request: Request) {
   try {
@@ -51,7 +52,8 @@ export async function POST(request: Request) {
       );
     }
 
-    if (result.rows[0].password !== currentPassword) {
+    const passwordCheck = await verifyPassword(currentPassword, String(result.rows[0].password || ""));
+    if (!passwordCheck.valid) {
       return NextResponse.json(
         {
           success: false,
@@ -67,7 +69,7 @@ export async function POST(request: Request) {
       SET "password" = $1
       WHERE "id" = $2
       `,
-      [newPassword, userId]
+      [await hashPassword(newPassword), userId]
     );
 
     return NextResponse.json({

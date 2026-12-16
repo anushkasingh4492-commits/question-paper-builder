@@ -1,3 +1,4 @@
+import "server-only";
 import mcqData from "@/data/datasets/class9/CBSE_Class_IX_NCERT_MCQs.json";
 import assertionData from "@/data/datasets/class9/CBSE_Class_IX_NCERT_Assertion_Reasoning.json";
 

@@ -13,18 +13,22 @@ type SavedPaper = {
   totalMarks?: number;
   createdAt?: string;
   questions?: unknown[];
+  paperData?: any;
 };
 
 export default function PapersPage() {
   const [papers, setPapers] = useState<SavedPaper[]>([]);
 
   useEffect(() => {
-    try {
-      const data = JSON.parse(localStorage.getItem("savedPapers") || "[]");
-      setPapers(Array.isArray(data) ? data : []);
-    } catch {
-      setPapers([]);
-    }
+    let active = true;
+    fetch("/api/papers", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.message || "Unable to load papers.");
+        if (active) setPapers((data.papers || []).map((row: any) => ({ ...row.paperData, id: row.id, title: row.title, createdAt: row.createdAt, paperData: row.paperData })));
+      })
+      .catch((error) => console.error("PAPERS LOAD ERROR:", error));
+    return () => { active = false; };
   }, []);
 
   const totalQuestions = useMemo(
@@ -37,22 +41,19 @@ export default function PapersPage() {
     window.location.href = "/builders/preview";
   }
 
-  function deletePaper(id: SavedPaper["id"]) {
-    const updated = papers.filter((paper) => paper.id !== id);
-    setPapers(updated);
-    localStorage.setItem("savedPapers", JSON.stringify(updated));
+  async function deletePaper(id: SavedPaper["id"]) {
+    const response = await fetch(`/api/papers?id=${encodeURIComponent(String(id))}`, { method: "DELETE" });
+    const data = await response.json();
+    if (!response.ok || !data.success) { window.alert(data.message || "Paper could not be deleted."); return; }
+    setPapers((current) => current.filter((paper) => paper.id !== id));
   }
 
-  function duplicatePaper(paper: SavedPaper) {
-    const copy = {
-      ...paper,
-      id: Date.now(),
-      title: `${paper.title || "Untitled paper"} (Copy)`,
-      createdAt: new Date().toLocaleString(),
-    };
-    const updated = [copy, ...papers];
-    setPapers(updated);
-    localStorage.setItem("savedPapers", JSON.stringify(updated));
+  async function duplicatePaper(paper: SavedPaper) {
+    const duplicate = { ...(paper.paperData || paper), id: crypto.randomUUID(), title: `${paper.title || "Untitled paper"} (Copy)` };
+    const response = await fetch("/api/papers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: duplicate.id, title: duplicate.title, paperData: duplicate }) });
+    const data = await response.json();
+    if (!response.ok || !data.success) { window.alert(data.message || "Paper could not be duplicated."); return; }
+    setPapers((current) => [{ ...duplicate, createdAt: new Date().toISOString() }, ...current]);
   }
 
   return (

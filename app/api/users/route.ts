@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { ensureAppUserSchema } from "@/lib/userSchema";
 import { requireUser } from "@/lib/auth";
+import { hashPassword } from "@/lib/password";
 
 export async function GET() {
   try {
@@ -76,7 +77,7 @@ export async function POST(request: Request) {
         "role",
         "createdAt"
       `,
-      [id, name, email, instituteCode, password]
+      [id, name, email, instituteCode, await hashPassword(password)]
     );
 
     return NextResponse.json({

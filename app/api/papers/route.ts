@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       );
     }
 
-    await pool.query(
+    const saved = await pool.query(
       `
       INSERT INTO "Paper"
         ("id", "title", "createdBy", "instituteCode", "paperData")
@@ -46,6 +46,7 @@ export async function POST(request: Request) {
         "createdBy" = EXCLUDED."createdBy",
         "instituteCode" = EXCLUDED."instituteCode",
         "paperData" = EXCLUDED."paperData"
+      WHERE "Paper"."instituteCode" = $4
       `,
       [
         String(id),
@@ -55,6 +56,7 @@ export async function POST(request: Request) {
         JSON.stringify(paperData),
       ]
     );
+    if (saved.rowCount === 0) return NextResponse.json({ success: false, message: "This paper belongs to another institute and cannot be changed." }, { status: 403 });
 
     return NextResponse.json({
       success: true,
@@ -115,5 +117,23 @@ export async function GET() {
       },
       { status: 500 }
     );
+  }
+}
+
+export async function DELETE(request: Request) {
+  const user = await requireUser();
+  if (!user) return NextResponse.json({ success: false, message: "Authentication required." }, { status: 401 });
+  try {
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get("id");
+    if (!id) return NextResponse.json({ success: false, message: "Paper ID is required." }, { status: 400 });
+    const result = user.role === "admin"
+      ? await pool.query(`DELETE FROM "Paper" WHERE "id" = $1`, [id])
+      : await pool.query(`DELETE FROM "Paper" WHERE "id" = $1 AND "instituteCode" = $2`, [id, user.instituteCode]);
+    if (!result.rowCount) return NextResponse.json({ success: false, message: "Paper not found." }, { status: 404 });
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("PAPER DELETE ERROR:", error);
+    return NextResponse.json({ success: false, message: "Paper could not be deleted." }, { status: 500 });
   }
 }

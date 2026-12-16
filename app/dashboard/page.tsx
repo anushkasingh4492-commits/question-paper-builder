@@ -22,6 +22,7 @@ type SavedPaper = {
   totalMarks?: number;
   createdAt?: string;
   questions?: unknown[];
+  paperData?: any;
 };
 
 type Draft = {
@@ -31,6 +32,9 @@ type Draft = {
   subject?: string;
   totalMarks?: number;
   paperQuestions?: unknown[];
+  draftData?: any;
+  updatedAt?: string;
+  title?: string;
 };
 
 export default function Dashboard() {
@@ -39,25 +43,14 @@ export default function Dashboard() {
   const [drafts, setDrafts] = useState<Draft[]>([]);
 
   useEffect(() => {
+    let active = true;
     setUsername(localStorage.getItem("username") || "User");
-
-    try {
-      const savedPapers = JSON.parse(
-        localStorage.getItem("savedPapers") || "[]"
-      );
-      setPapers(Array.isArray(savedPapers) ? savedPapers : []);
-    } catch {
-      setPapers([]);
-    }
-
-    try {
-      const savedDrafts = JSON.parse(
-        localStorage.getItem("paperDrafts") || "[]"
-      );
-      setDrafts(Array.isArray(savedDrafts) ? savedDrafts : []);
-    } catch {
-      setDrafts([]);
-    }
+    Promise.all([
+      fetch("/api/papers", { cache: "no-store" }).then(async (r) => { const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message); return (d.papers || []).map((row: any) => ({ ...row.paperData, id: row.id, title: row.title, createdAt: row.createdAt, paperData: row.paperData })); }),
+      fetch("/api/drafts", { cache: "no-store" }).then(async (r) => { const d = await r.json(); if (!r.ok || !d.success) throw new Error(d.message); return d.drafts || []; }),
+    ]).then(([savedPapers, savedDrafts]) => { if (active) { setPapers(savedPapers as SavedPaper[]); setDrafts(savedDrafts as Draft[]); } })
+      .catch((error) => console.error("DASHBOARD DATA LOAD ERROR:", error));
+    return () => { active = false; };
   }, []);
 
   const papersThisMonth = useMemo(() => {
@@ -84,12 +77,13 @@ export default function Dashboard() {
   }, [papers]);
 
   const openPaper = (paper: SavedPaper) => {
-    localStorage.setItem("paperData", JSON.stringify(paper));
+    localStorage.setItem("paperData", JSON.stringify(paper.paperData || paper));
     window.location.href = "/builders/preview";
   };
 
   const resumeDraft = (draft: Draft) => {
-    localStorage.setItem("resumeDraft", JSON.stringify(draft));
+    localStorage.setItem("paperDraft", JSON.stringify(draft.draftData || draft));
+    localStorage.setItem("paperDraftId", String(draft.id || ""));
     window.location.href = "/builders";
   };
 
@@ -409,7 +403,7 @@ export default function Dashboard() {
                   Paper Tree Educational Studio
                 </p>
                 <p className="mt-3 text-xs leading-relaxed text-[#51463C]">
-                  Have a question about the Test Generator? Contact our team.
+                  Have a question about Paper Setter? Contact our team.
                 </p>
                 <div className="mt-4 space-y-2.5">
                   <a

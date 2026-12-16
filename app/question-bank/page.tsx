@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
-import { courses } from "@/lib/courseData";
 import {
   BookOpen,
   ChevronLeft,
@@ -11,85 +10,122 @@ import {
 } from "lucide-react";
 
 export default function QuestionBankPage() {
-  const [course, setCourse] = useState("cbse");
+  const [course, setCourse] = useState("");
   const [className, setClassName] = useState("");
   const [subject, setSubject] = useState("");
   const [search, setSearch] = useState("");
   const [selectedChapter, setSelectedChapter] = useState("");
 
   const [questions, setQuestions] = useState<any[]>([]);
+  const [catalog, setCatalog] = useState<any[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+  const [totalQuestions, setTotalQuestions] = useState(0);
+  const [loadingQuestions, setLoadingQuestions] = useState(false);
 
+  // Load only the metadata allowed by the user's subscription.
   useEffect(() => {
-    if (!className || !subject) { setQuestions([]); return; }
-    const params = new URLSearchParams({ board: course.toUpperCase(), class: className.replace(/\D/g, ""), subject, pageSize: "100" });
-    fetch(`/api/questions?${params}`).then((response) => response.ok ? response.json() : Promise.reject()).then((data) => setQuestions(data.questions || [])).catch(() => setQuestions([]));
-  }, [course, className, subject]);
-
-  const classes = useMemo(() => {
-    return courses.find((c) => c.id === course)?.classes || [];
-  }, [course]);
-
-  const subjects = useMemo(() => {
-    const selectedClass = classes.find(
-      (c) => c.name === className
-    );
-
-    return selectedClass?.subjects || [];
-  }, [classes, className]);
-
-  const chapters = useMemo(() => {
-    const chapterSet = new Set<string>();
-
-    questions
-      .filter((q) => {
-        const questionClass = String(q.class ?? "");
-
-        const selectedClassNumber =
-          className.replace(/\D/g, "");
-
-        return (
-          questionClass === selectedClassNumber &&
-          q.subject === subject
-        );
+    fetch("/api/questions?metadata=true", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load subjects.");
+        return response.json();
       })
-      .forEach((q) => {
-        const chapter = q.chapter?.title;
+      .then((data) => setCatalog(data.catalog || []))
+      .catch(() => setCatalog([]));
+  }, []);
 
-        if (chapter) {
-          chapterSet.add(chapter);
+  // Load one page of questions for the selected chapter.
+  useEffect(() => {
+    if (!course || !className || !subject || !selectedChapter) {
+      setQuestions([]);
+      setTotalQuestions(0);
+      setTotalPages(0);
+      return;
+    }
+
+    const controller = new AbortController();
+
+    const params = new URLSearchParams({
+      board: course,
+      class: className,
+      subject,
+      chapter: selectedChapter,
+      page: String(page),
+      pageSize: "25",
+    });
+
+    setLoadingQuestions(true);
+
+    fetch(`/api/questions?${params}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load questions.");
+        return response.json();
+      })
+      .then((data) => {
+        setQuestions(data.questions || []);
+        setTotalQuestions(data.total || 0);
+        setTotalPages(data.totalPages || 0);
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          setQuestions([]);
+          setTotalQuestions(0);
+          setTotalPages(0);
         }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingQuestions(false);
       });
 
-    return Array.from(chapterSet);
-  }, [questions, className, subject]);
+    return () => controller.abort();
+  }, [course, className, subject, selectedChapter, page]);
+
+  const boards = useMemo(
+    () => [...new Set(catalog.map((item) => item.board).filter(Boolean))],
+    [catalog]
+  );
+
+  const classes = useMemo(
+    () => [...new Set(
+      catalog.filter((item) => item.board === course)
+        .map((item) => String(item.class))
+    )],
+    [catalog, course]
+  );
+
+  const subjects = useMemo(
+    () => [...new Set(
+      catalog.filter((item) =>
+        item.board === course && String(item.class) === className
+      ).map((item) => item.subject)
+    )],
+    [catalog, course, className]
+  );
+
+  const chapters = useMemo(
+    () => [...new Set(
+      catalog.filter((item) =>
+        item.board === course &&
+        String(item.class) === className &&
+        item.subject === subject
+      ).map((item) => item.chapter).filter(Boolean)
+    )],
+    [catalog, course, className, subject]
+  );
+
+
 
   const filteredChapters = chapters.filter((chapter) =>
     chapter.toLowerCase().includes(search.toLowerCase())
   );
 
-  const chapterQuestions = useMemo(() => {
-    if (!selectedChapter) return [];
-
-    return questions.filter((q) => {
-      const questionClass = String(q.class ?? "");
-
-      const selectedClassNumber =
-        className.replace(/\D/g, "");
-
-      return (
-        questionClass === selectedClassNumber &&
-        q.subject === subject &&
-        q.chapter?.title === selectedChapter
-      );
-    });
-  }, [
-    questions,
-    className,
-    subject,
-    selectedChapter,
-  ]);
+  const chapterQuestions = questions;
 
   const handleBoardChange = (value: string) => {
+    setPage(1);
     setCourse(value);
     setClassName("");
     setSubject("");
@@ -97,12 +133,14 @@ export default function QuestionBankPage() {
   };
 
   const handleClassChange = (value: string) => {
+    setPage(1);
     setClassName(value);
     setSubject("");
     setSelectedChapter("");
   };
 
   const handleSubjectChange = (value: string) => {
+    setPage(1);
     setSubject(value);
     setSelectedChapter("");
   };
@@ -155,12 +193,9 @@ export default function QuestionBankPage() {
                 }
                 className="w-full rounded-[8px] border border-[var(--color-border-strong)] bg-[var(--color-paper-0)] px-3 py-2.5 text-sm outline-none focus:border-[var(--color-brand)]"
               >
-                {courses.map((c) => (
-                  <option
-                    key={c.id}
-                    value={c.id}
-                  >
-                    {c.name}
+                {boards.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
                   </option>
                 ))}
               </select>
@@ -183,12 +218,9 @@ export default function QuestionBankPage() {
                   Select Class
                 </option>
 
-                {classes.map((c) => (
-                  <option
-                    key={c.name}
-                    value={c.name}
-                  >
-                    {c.name}
+                {classes.map((item) => (
+                  <option key={item} value={item}>
+                    Class {item}
                   </option>
                 ))}
               </select>
@@ -378,7 +410,7 @@ export default function QuestionBankPage() {
               </h2>
 
               <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                {chapterQuestions.length} questions
+                {totalQuestions} questions · Page {page} of {totalPages || 1}
               </p>
 
             </div>
@@ -475,6 +507,44 @@ export default function QuestionBankPage() {
               )}
 
             </div>
+
+            {loadingQuestions && (
+              <p className="mt-4 text-sm text-[var(--color-text-muted)]">
+                Loading questions...
+              </p>
+            )}
+
+            {!loadingQuestions && chapterQuestions.length === 0 && (
+              <p className="mt-4 text-sm text-[var(--color-text-muted)]">
+                No questions found in this chapter.
+              </p>
+            )}
+
+            {totalPages > 1 && (
+              <div className="mt-6 flex items-center justify-between">
+                <button
+                  type="button"
+                  disabled={page <= 1 || loadingQuestions}
+                  onClick={() => setPage((current) => Math.max(1, current - 1))}
+                  className="rounded-[8px] border border-[var(--color-border)] px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Previous
+                </button>
+
+                <span className="text-sm text-[var(--color-text-muted)]">
+                  Page {page} of {totalPages}
+                </span>
+
+                <button
+                  type="button"
+                  disabled={page >= totalPages || loadingQuestions}
+                  onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+                  className="rounded-[8px] border border-[var(--color-border)] px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Next
+                </button>
+              </div>
+            )}
 
           </div>
 

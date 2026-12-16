@@ -188,6 +188,8 @@ function normalizeTemplate(value: any): Template {
 }
 
 export default function TemplatesPage() {
+  const [todayLabel, setTodayLabel] = useState("");
+  useEffect(() => { setTodayLabel(new Date().toLocaleDateString("en-IN")); }, []);
   const [template, setTemplate] =
     useState<Template>(DEFAULT_TEMPLATE);
 
@@ -2339,7 +2341,7 @@ export default function TemplatesPage() {
                                 }
                                 className="text-sm"
                               >
-                                Date: 08/08/2026
+                                Date: {todayLabel || "—"}
                               </div>
                             );
                           }

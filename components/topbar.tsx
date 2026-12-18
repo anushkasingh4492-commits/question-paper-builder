@@ -59,6 +59,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
           type="button"
           onClick={() => setOpen((value) => !value)}
           className="flex items-center gap-2 rounded-[10px] px-2 py-1.5 hover:bg-[var(--color-surface-muted)] transition"
+          aria-label="User menu"
           aria-expanded={open}
         >
           <UserCircle size={32} className="text-[var(--color-brand)]" />

@@ -10,17 +10,33 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{
+    instituteCode?: string;
+    email?: string;
+    password?: string;
+  }>({});
   const handleLogin = async (event?: FormEvent) => {
     event?.preventDefault();
     const cleanEmail = email.trim();
     const cleanInstituteCode = instituteCode.trim();
     const cleanPassword = password.trim();
 
-    if (!cleanEmail || !cleanInstituteCode || !cleanPassword) {
-      setError("Enter your institute code, email address and password.");
+    setFieldErrors({});
+
+    if (!cleanInstituteCode) {
+      setFieldErrors((prev) => ({ ...prev, instituteCode: "Institute code is required." }));
       return;
     }
-    setError("");
+
+    if (!cleanEmail) {
+      setFieldErrors((prev) => ({ ...prev, email: "Email address is required." }));
+      return;
+    }
+
+    if (!cleanPassword) {
+      setFieldErrors((prev) => ({ ...prev, password: "Password is required." }));
+      return;
+    }
 
     setLoading(true);
 
@@ -47,8 +63,6 @@ export default function LoginPage() {
       localStorage.setItem("username", data.user.name);
       localStorage.setItem("email", data.user.email || cleanEmail);
       localStorage.setItem("instituteCode", data.user.instituteCode);
-      localStorage.setItem("userId", data.user.id);
-      localStorage.setItem("userRole", data.user.role);
       window.location.assign(data.user.role === "admin" ? "/admin" : "/dashboard");
     } catch (error) {
       console.error("LOGIN ERROR:", error);
@@ -109,7 +123,7 @@ export default function LoginPage() {
             </h2>
 
             <p
-              className="mt-2 text-[14px] text-white/75"
+              className="mt-2 text-[14px] text-white"
               style={{ fontFamily: "Source Serif 4, Georgia, serif" }}
             >
               Use your institute details to access Test Generator.
@@ -135,6 +149,10 @@ export default function LoginPage() {
               />
               </div>
 
+            {fieldErrors.instituteCode && (
+              <p className="mt-2 text-xs text-red-500">{fieldErrors.instituteCode}</p>
+            )}
+
             <div className="mt-6">
               <label
                 htmlFor="email"
@@ -145,13 +163,17 @@ export default function LoginPage() {
               <input
                 id="email"
                 name="email"
-                autoComplete="email"
+                autoComplete="username"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter email address"
                 className="w-full h-[50px] rounded-[9px] border border-white/25 bg-white/10 px-4 text-[14px] text-white placeholder:text-white/55 outline-none focus:border-white/70"
+                onInvalid={(e) => e.preventDefault()}
               />
+              {fieldErrors.email && (
+                <p className="mt-2 text-xs text-red-500">{fieldErrors.email}</p>
+              )}
             </div>
 
             <div className="mt-6">
@@ -171,6 +193,9 @@ export default function LoginPage() {
                 placeholder="Enter your password"
                 className="w-full h-[50px] rounded-[9px] border border-white/25 bg-white/10 px-4 text-[14px] text-white placeholder:text-white/55 outline-none focus:border-white/70"
               />
+              {fieldErrors.password && (
+                <p className="mt-2 text-xs text-red-500">{fieldErrors.password}</p>
+              )}
             </div>
 
             <button
@@ -189,7 +214,7 @@ export default function LoginPage() {
 
             <a
               href="tel:+918869036903"
-              className="mt-4 inline-flex items-center gap-2 text-[13px] text-white/80 hover:text-white hover:underline"
+              className="mt-4 inline-flex items-center gap-2 text-[13px] text-white hover:text-white hover:underline"
             >
               <Phone size={15} />
               Need help? Call +91 88690 36903

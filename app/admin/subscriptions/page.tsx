@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
+import { useToast } from "@/components/ui/toast";
 
 export default function SubscriptionPage() {
   const courses = [
@@ -27,6 +28,7 @@ export default function SubscriptionPage() {
   ];
 
   const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
+  const { show: showToast } = useToast();
 
   useEffect(() => {
     const saved = JSON.parse(
@@ -50,8 +52,7 @@ export default function SubscriptionPage() {
       "allowedCourses",
       JSON.stringify(selectedCourses)
     );
-
-    alert("Subscriptions Saved!");
+    showToast("Subscriptions saved successfully.");
   };
 
   return (

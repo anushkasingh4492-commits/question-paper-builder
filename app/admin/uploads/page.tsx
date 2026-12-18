@@ -39,11 +39,54 @@ const courses = [
 ];
 
 const classes = [
+  "8",
   "9",
   "10",
   "11",
   "12",
 ];
+
+const subjects = [
+  "Mathematics",
+  "Science",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "English",
+  "History",
+  "Geography",
+  "Computer Science",
+  "Commerce",
+  "Accountancy",
+  "Business Studies",
+  "Economics",
+  "Social Science",
+  "Languages",
+  "Hindi",
+  "Sanskrit",
+  "Environmental Studies",
+];
+
+const sampleJson = JSON.stringify({
+  schema_version: "1.0",
+  course: "CBSE",
+  class: "9",
+  subject: "Mathematics",
+  records: [
+    {
+      chapter: "Number Systems",
+      chapter_name: "Number Systems",
+      chapterName: "Number Systems",
+      subject: "Mathematics",
+      options: [
+        { id: "A", text: "Option A" },
+        { id: "B", text: "Option B" }
+      ],
+      answer: "A",
+      marks: 1
+    }
+  ]
+}, null, 2);
 
 export default function UploadPage() {
   const [dataset, setDataset] = useState<Dataset | null>(null);
@@ -312,7 +355,7 @@ export default function UploadPage() {
               htmlFor="course"
               className="block font-medium text-[#2f261f] mb-2"
             >
-              Course / Board
+              Course
             </label>
 
             <select
@@ -368,17 +411,21 @@ export default function UploadPage() {
             >
               Subject
             </label>
-
-            <input
+            <select
               id="subject"
-              type="text"
               value={subject}
-              onChange={(e) =>
-                setSubject(e.target.value)
-              }
-              placeholder="e.g. Mathematics"
+              onChange={(e) => setSubject(e.target.value)}
               className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
-            />
+            >
+              <option value="">
+                Select subject
+              </option>
+              {subjects.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* JSON upload */}
@@ -532,6 +579,14 @@ export default function UploadPage() {
                 </div>
               )}
 
+
+
+              {/* Sample JSON format guide */}
+              <div className='mt-4 rounded-sm bg-[#f5eee4] p-3 text-xs overflow-x-auto whitespace-pre break-all'>
+                <strong>Sample JSON format:</strong>
+                <pre id='sample-json'>{sampleJson}</pre>
+                <button className='mt-2 text-[var(--color-brand)] text-xs underline cursor-pointer' onClick={() => navigator.clipboard.writeText(sampleJson)} title='Copy sample JSON to clipboard'>Copy</button>
+              </div>
             </div>
           )}
 

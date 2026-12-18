@@ -1,5 +1,5 @@
 export const defaultTemplate = {
-  schoolName: "ABC Public School",
+  schoolName: "",
   headerColor: "#2563eb",
   fontFamily: "Times New Roman",
   questionFont: 14,

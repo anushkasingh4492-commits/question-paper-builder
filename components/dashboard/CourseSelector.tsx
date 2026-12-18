@@ -2,6 +2,7 @@
 "use client";
 
 import { Check, Lock } from "lucide-react";
+import { useToast } from "@/components/ui/toast";
 
 interface Props {
   courses: string[];
@@ -16,6 +17,8 @@ export default function CourseSelector({
   selected,
   onSelect,
 }: Props) {
+  const { show: showToast } = useToast();
+
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {courses.map((course) => {
@@ -33,7 +36,7 @@ export default function CourseSelector({
               if (subscribed) {
                 onSelect(course);
               } else {
-                alert("You are not subscribed to this course.");
+                showToast("You are not subscribed to this course.");
               }
             }}
             className={`rounded-[8px] border p-4 text-left transition-colors duration-150 ${

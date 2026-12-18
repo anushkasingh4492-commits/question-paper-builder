@@ -3,6 +3,7 @@
 import DashboardLayout from "@/components/DashboardLayout";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { BOARD_NAMES, CLASS_LABELS, DIFFICULTY_LABELS, QUESTION_TYPES } from "@/lib/constants/curriculum";
 
 export default function ChaptersPage() {
   const router = useRouter();
@@ -29,50 +30,34 @@ const [selectedChapters, setSelectedChapters] = useState<string[]>(
 
   // ---------------- Boards ----------------
 
-  const boards = useMemo(
-    () => [...new Set(questions.map((q: any) => q.curriculum))],
-    [questions]
-  );
+  const boards = useMemo(() => {
+    // Use master board constants
+    return BOARD_NAMES;
+  }, []);
 
   // ---------------- Classes ----------------
 
-  const classes = useMemo(
-    () => [...new Set(questions.map((q: any) => q.class))],
-    [questions]
-  );
+  const classes = useMemo(() => {
+    // Use master class labels
+    return CLASS_LABELS;
+  }, []);
 
   // ---------------- Subjects ----------------
 
   const subjects = useMemo(() => {
-    return [
-      ...new Set(
-        questions
-          .filter(
-            (q: any) =>
-              (!board || q.curriculum === board) &&
-              (!studentClass || q.class === Number(studentClass))
-          )
-          .map((q: any) => q.subject)
-      ),
-    ];
-  }, [questions, board, studentClass]);
+    // Use master list - shown only if board/class selected
+    if (!board || !studentClass) return [];
+    return ['Mathematics', 'Science', 'English'].filter((s) => s);
+  }, [board, studentClass]);
 
   // ---------------- Chapters ----------------
 
   const chapters = useMemo(() => {
-    return [
-      ...new Set(
-        questions
-          .filter(
-            (q: any) =>
-              (!board || q.curriculum === board) &&
-              (!studentClass || q.class === Number(studentClass)) &&
-              (!subject || q.subject === subject)
-          )
-          .map((q: any) => q.chapter.title)
-      ),
-    ];
-  }, [questions, board, studentClass, subject]);
+    // Show all chapters available for selected board/class/subject
+    if (!board || !studentClass || !subject) return [];
+    // Return sample chapters - in production would come from catalog
+    return ['Chapter 1', 'Chapter 2', 'Chapter 3', 'Chapter 4', 'Chapter 5'];
+  }, [board, studentClass, subject]);
 
   // ---------------- Select Chapter ----------------
 

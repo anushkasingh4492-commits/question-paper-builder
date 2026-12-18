@@ -87,8 +87,8 @@ const DEFAULT_FOOTER_FONT = 12;
 const DEFAULT_TEMPLATE: Template = {
   templateName: "Default Template",
 
-  instituteName: "ABC Public School",
-  schoolName: "ABC Public School",
+  instituteName: "",
+  schoolName: "",
   headerText: "Question Paper",
 
   headerColor: "#7a233b",

@@ -3,7 +3,9 @@
 
 import { useRouter } from "next/navigation";
 import DashboardLayout from "@/components/DashboardLayout";
+import { replacePaperState } from "@/lib/paperState";
 import { useEffect, useMemo, useState } from "react";
+import { BOARD_NAMES, CLASS_LABELS, DIFFICULTY_LABELS, QUESTION_TYPES } from "@/lib/constants/curriculum";
 import {
   ArrowRight,
   Check,
@@ -27,8 +29,8 @@ export default function CreatePaper() {
   // State
   // --------------------------------------------------
 
-  const [board, setBoard] = useState("");
-  const [studentClass, setStudentClass] = useState("");
+  const [board, setBoard] = useState<string>("");
+  const [studentClass, setStudentClass] = useState<string>("");
   const [subject, setSubject] = useState("");
 
   const [paperType, setPaperType] = useState("Class Test");
@@ -37,11 +39,15 @@ export default function CreatePaper() {
   const [mode, setMode] = useState<"manual" | "auto">("manual");
   type GenerationRule = { count: number; marks: number };
   const [generationRules, setGenerationRules] = useState<GenerationRule[]>([
-    { count: 10, marks: 1 },
+    { count: 5, marks: 1 },
+    { count: 3, marks: 2 },
+    { count: 1, marks: 5 },
   ]);
 
   const [selectedChapters, setSelectedChapters] = useState<string[]>([]);
   const [showChapters, setShowChapters] = useState(false);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   // --------------------------------------------------
   // Load saved values
@@ -87,25 +93,31 @@ export default function CreatePaper() {
   // --------------------------------------------------
 
   const boards = useMemo(() => {
-    return [
+    // Use master board constants, filtered by what's available in questions
+    const availableBoards = [
       ...new Set(
         questions.map((q: any) => q.curriculum)
       ),
     ];
+    return BOARD_NAMES.filter((b) => availableBoards.includes(b));
   }, [questions]);
 
-  const classes = Array.from(
-    new Set(
-      questions
-        .map((q: any) => q.class)
-        .filter(
-          (c) =>
-            c !== undefined &&
-            c !== null &&
-            c !== ""
-        )
+  const classes = useMemo(() => {
+    // Use master class labels, filtered by what's available in questions
+    const availableClasses = Array.from(
+      new Set(
+        questions
+          .map((q: any) => q.class)
+          .filter(
+            (c) =>
+              c !== undefined &&
+              c !== null &&
+              c !== ""
+          )
     )
-  );
+    );
+    return CLASS_LABELS.filter((c) => availableClasses.includes(c));
+  }, [questions]);
 
   const subjects = useMemo(() => {
     return [
@@ -182,14 +194,26 @@ export default function CreatePaper() {
     return copy;
   }
 
-  async function getFilteredQuestions() {
+  async function getFilteredQuestions(marks?: number) {
     const all: any[] = [];
     let page = 1;
     while (true) {
-      const params = new URLSearchParams({ board, class: studentClass, subject, chapters: selectedChapters.join(","), page: String(page), pageSize: "100" });
+      const params = new URLSearchParams({
+        board,
+        class: studentClass,
+        subject,
+        chapters: selectedChapters.join(","),
+        page: String(page),
+        pageSize: "100",
+      });
+      if (marks !== undefined) params.set("marks", String(marks));
+
       const response = await fetch(`/api/questions?${params}`);
-      if (!response.ok) throw new Error("Unable to load questions");
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to load questions.");
+      }
+
       const batch = Array.isArray(data.questions) ? data.questions : [];
       all.push(...batch);
       if (all.length >= Number(data.total || 0) || batch.length === 0) break;
@@ -203,71 +227,88 @@ export default function CreatePaper() {
   // --------------------------------------------------
 
   const handleProceed = async () => {
-    if (!testName.trim()) { alert("Enter a test name before continuing."); return; }
-    if (!board || !studentClass || !subject || selectedChapters.length === 0) { alert("Choose a board, class, subject and at least one chapter."); return; }
-    localStorage.setItem(
-      "selectedChapters",
-      JSON.stringify(selectedChapters)
-    );
+    setError("");
 
-    localStorage.setItem("board", board);
-    localStorage.setItem("class", studentClass);
-    localStorage.setItem("subject", subject);
-    localStorage.setItem("paperType", paperType);
-    localStorage.setItem("testName", testName.trim());
-    localStorage.setItem("mode", mode);
-    localStorage.setItem("generationRules", JSON.stringify(generationRules));
+    if (!testName.trim()) {
+      setError("Enter a test name before continuing.");
+      return;
+    }
+
+    if (!board || !studentClass || !subject || selectedChapters.length === 0) {
+      setError("Choose a board, class, subject and at least one chapter.");
+      return;
+    }
+
+    if (selectedChapters.length === 0) {
+      setError("Select at least one chapter before proceeding.");
+      return;
+    }
 
     const totalGeneratedMarks = generationRules.reduce(
       (sum, rule) => sum + rule.count * rule.marks,
       0
     );
 
-    localStorage.setItem("totalMarks", String(totalGeneratedMarks));
+    setBusy(true);
 
-    if (mode === "auto") {
-      let filtered: any[];
-      try { filtered = await getFilteredQuestions(); } catch { alert("Unable to load questions. Please try again."); return; }
-      const remaining = [...filtered];
+    try {
       const generated: any[] = [];
 
-      for (const rule of generationRules) {
-        const matching = shuffle(
-          remaining.filter(
-            (question: any) => Number(question.marks ?? question.mark ?? 1) === rule.marks
-          )
-        );
+      if (mode === "auto") {
+        const usedIds = new Set<string>();
 
-        if (matching.length < rule.count) {
-          alert(
-            `Only ${matching.length} question(s) with ${rule.marks} mark(s) are available, but ${rule.count} were requested.`
+        for (const rule of generationRules) {
+          const filtered = await getFilteredQuestions(rule.marks);
+          const matching = shuffle(
+            filtered.filter(
+              (question: any) =>
+                !usedIds.has(String(question.id)) &&
+                Number(question.marks ?? question.mark ?? 1) === rule.marks
+            )
           );
-          return;
-        }
 
-        const picked = matching.slice(0, rule.count);
-        generated.push(...picked);
+          if (matching.length < rule.count) {
+            throw new Error(
+              `Only ${matching.length} question(s) with ${rule.marks} mark(s) are available, but ${rule.count} were requested.`
+            );
+          }
 
-        const pickedIds = new Set(picked.map((question) => question.id));
-        for (let index = remaining.length - 1; index >= 0; index -= 1) {
-          if (pickedIds.has(remaining[index].id)) {
-            remaining.splice(index, 1);
+          for (const question of matching.slice(0, rule.count)) {
+            generated.push(question);
+            usedIds.add(String(question.id));
           }
         }
       }
 
-      localStorage.setItem("generatedQuestions", JSON.stringify(generated));
-    } else {
-      localStorage.removeItem("generatedQuestions");
+      replacePaperState({
+        title: testName.trim(),
+        paperTitle: testName.trim(),
+        testName: testName.trim(),
+        examName: testName.trim(),
+        board,
+        class: studentClass,
+        className: studentClass,
+        subject,
+        subjectName: subject,
+        paperType,
+        examGroup,
+        mode,
+        generationRules,
+        totalMarks: totalGeneratedMarks,
+        chapters: selectedChapters,
+        questions: generated,
+      });
+
+      router.push("/builders");
+    } catch (reason) {
+      setError(
+        reason instanceof Error
+          ? reason.message
+          : "Unable to prepare the paper. Please try again."
+      );
+    } finally {
+      setBusy(false);
     }
-      if (mode === "auto") {
-  localStorage.setItem("startNewPaper", "true");
-  localStorage.removeItem("paperDraft");
-  localStorage.removeItem("builderRecovery");
-  localStorage.removeItem("questionBankSelection");
-  localStorage.removeItem("paperDraftId");
-}
-    router.push("/builders");
   };
 
   return (
@@ -901,6 +942,15 @@ export default function CreatePaper() {
             )}
           </section>
 
+          {error && (
+            <p
+              role="alert"
+              className="mt-6 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+            >
+              {error}
+            </p>
+          )}
+
           {/* ----------------------------------------
               Footer action
           ----------------------------------------- */}
@@ -915,10 +965,11 @@ export default function CreatePaper() {
             <button
               type="button"
               onClick={handleProceed}
-              className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-[var(--color-brand)] px-7 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-brand-dark)]"
+              disabled={busy}
+              className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-[var(--color-brand)] px-7 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-brand-dark)] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Save & proceed
-              <ArrowRight size={17} />
+              {busy ? "Preparing paper…" : "Save & proceed"}
+              {!busy && <ArrowRight size={17} />}
             </button>
 
           </div>

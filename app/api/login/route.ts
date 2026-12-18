@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
-import { ensureAppUserSchema } from "@/lib/userSchema";
+import { ensureCoreSchema } from "@/lib/dbSchema";
 import { createSession, sessionCookie } from "@/lib/auth";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
 export async function POST(request: Request) {
   try {
-    await ensureAppUserSchema();
+    await ensureCoreSchema();
 
     const body = await request.json();
 

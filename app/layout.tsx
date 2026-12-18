@@ -1,5 +1,8 @@
 import "./globals.css";
 
+import { ToastProvider } from "@/components/ui/toast";
+import { Metadata } from "next";
+
 export const metadata = {
   title: "Paper Setter | Paper Tree Educational Studio",
   description: "Create, manage and print board-pattern assessment papers.",
@@ -13,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        {children}
+        <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
   );

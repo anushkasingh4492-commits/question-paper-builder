@@ -1,3 +1,4 @@
+import "server-only";
 import cbseData from "@/data/datasets/class9/CBSE_Class_IX_NCERT_MCQs.json";
 import mhtData from "@/data/datasets/mht-cet/physics/question_bank_v1.1.2.json";
 

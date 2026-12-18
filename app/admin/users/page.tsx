@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
+import { useToast } from "@/components/ui/toast";
 
 type User = {
   id: string;
@@ -23,6 +24,7 @@ export default function AdminUsersPage() {
   const [editingId, setEditingId] = useState("");
   const [editingEmail, setEditingEmail] = useState("");
   const [error, setError] = useState("");
+  const { show: showToast, remove: removeToast } = useToast();
 
   async function loadUsers() {
     try {
@@ -125,28 +127,105 @@ export default function AdminUsersPage() {
   }
 
   async function deleteUser(id: string) {
-    if (!window.confirm("Are you sure you want to delete this user?")) {
-      return;
-    }
-
-    try {
-      const response = await fetch(
-        `/api/users?id=${encodeURIComponent(id)}`,
-        { method: "DELETE" }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Failed to delete user.");
+    const toastId = showToast("Are you sure you want to delete this user?", {
+      persistent: true,
+      action: {
+        label: "Delete",
+        onClick: async () => {
+          removeToast(toastId);
+          try {
+            const response = await fetch(
+              `/api/users?id=${encodeURIComponent(id)}`,
+              { method: "DELETE" }
+            );
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+              throw new Error(data.message || "Failed to delete user.");
+            }
+            await loadUsers();
+            showToast("User deleted successfully.", {
+              action: { label: "Undo", onClick: () => {
+                showToast("Restore user (not implemented yet).");
+              }}
+            });
+          } catch (error: any) {
+            showToast("Unable to delete user: " + error.message, {
+              action: { label: "OK", onClick: () => removeToast(toastId) }
+            });
+          }
+        }
       }
-
-      await loadUsers();
-    } catch (error: any) {
-      console.error(error);
-      setError(error.message || "Unable to delete user.");
-    }
+    });
   }
+
+  const courses = [
+    "Mathematics",
+    "Science",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "English",
+    "History",
+    "Geography",
+    "Computer Science",
+    "Commerce",
+    "Accountancy",
+    "Business Studies",
+    "Economics",
+    "Social Science",
+    "Languages",
+    "Hindi",
+    "Sanskrit",
+    "Environmental Studies",
+  ];
+
+  const classes = [
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+  ];
+
+  const subjects = [
+    "Mathematics",
+    "Science",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "English",
+    "History",
+    "Geography",
+    "Computer Science",
+    "Commerce",
+    "Accountancy",
+    "Business Studies",
+    "Economics",
+    "Social Science",
+    "Languages",
+    "Hindi",
+    "Sanskrit",
+    "Environmental Studies",
+  ];
+
+  useEffect(() => {
+    const saved = JSON.parse(
+      localStorage.getItem("allowedCourses") || "[]"
+    );
+    setSelectedCourses(saved);
+  }, []);
+
+  const toggleCourse = (course: string) => {
+    if (selectedCourses.includes(course)) {
+      setSelectedCourses(
+        selectedCourses.filter((c) => c !== course)
+      );
+    } else {
+      setSelectedCourses([...selectedCourses, course]);
+    }
+  };
+
+  const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
 
   return (
     <DashboardLayout>
@@ -297,6 +376,7 @@ export default function AdminUsersPage() {
                     type="button"
                     onClick={() => deleteUser(user.id)}
                     className="bg-red-600 text-white px-4 py-2 rounded-lg"
+                    aria-label={`Delete user ${user.name}`}
                   >
                     Delete
                   </button>

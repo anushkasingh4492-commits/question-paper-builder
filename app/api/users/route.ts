@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
-import { ensureAppUserSchema } from "@/lib/userSchema";
+import { ensureCoreSchema } from "@/lib/dbSchema";
 import { requireUser } from "@/lib/auth";
 import { hashPassword } from "@/lib/password";
 
 export async function GET() {
   try {
     if (!(await requireUser("admin"))) return NextResponse.json({ success: false, message: "Administrator access required." }, { status: 403 });
-    await ensureAppUserSchema();
+    await ensureCoreSchema();
 
     const result = await pool.query(`
       SELECT
@@ -41,7 +41,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     if (!(await requireUser("admin"))) return NextResponse.json({ success: false, message: "Administrator access required." }, { status: 403 });
-    await ensureAppUserSchema();
+    await ensureCoreSchema();
 
     const body = await request.json();
 
@@ -58,6 +58,27 @@ export async function POST(request: Request) {
             "Name, email address, institute code and password are required.",
         },
         { status: 400 }
+      );
+    }
+
+    const duplicate = await pool.query(
+      `
+      SELECT "id"
+      FROM "AppUser"
+      WHERE LOWER("email") = LOWER($1)
+        OR LOWER("instituteCode") = LOWER($2)
+      LIMIT 1
+      `,
+      [email, instituteCode]
+    );
+
+    if (duplicate.rowCount) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "That email address or institute code is already in use.",
+        },
+        { status: 409 }
       );
     }
 
@@ -84,14 +105,19 @@ export async function POST(request: Request) {
       success: true,
       user: result.rows[0],
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("USER CREATE ERROR:", error);
 
-    if (error.code === "23505") {
+    const code =
+      typeof error === "object" && error !== null && "code" in error
+        ? String((error as { code?: unknown }).code)
+        : "";
+
+    if (code === "23505") {
       return NextResponse.json(
         {
           success: false,
-          message: "That institute code is already in use.",
+          message: "That email address or institute code is already in use.",
         },
         { status: 409 }
       );
@@ -110,7 +136,7 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   try {
     if (!(await requireUser("admin"))) return NextResponse.json({ success: false, message: "Administrator access required." }, { status: 403 });
-    await ensureAppUserSchema();
+    await ensureCoreSchema();
 
     const body = await request.json();
     const id = String(body.id || "").trim();
@@ -147,7 +173,7 @@ export async function PATCH(request: Request) {
       success: true,
       user: result.rows[0],
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("USER UPDATE ERROR:", error);
     return NextResponse.json(
       { success: false, message: "Failed to update user." },
@@ -159,6 +185,7 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   try {
     if (!(await requireUser("admin"))) return NextResponse.json({ success: false, message: "Administrator access required." }, { status: 403 });
+    await ensureCoreSchema();
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
 

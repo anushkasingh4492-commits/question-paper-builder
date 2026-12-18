@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
+import { BOARD_NAMES, CLASS_LABELS, DIFFICULTY_LABELS, QUESTION_TYPES } from "@/lib/constants/curriculum";
 import {
   BookOpen,
   ChevronLeft,
@@ -83,38 +84,40 @@ export default function QuestionBankPage() {
     return () => controller.abort();
   }, [course, className, subject, selectedChapter, page]);
 
-  const boards = useMemo(
-    () => [...new Set(catalog.map((item) => item.board).filter(Boolean))],
-    [catalog]
-  );
+  const boards = useMemo(() => {
+    // Use master board constants, filtered by what's in catalog
+    const available = [...new Set(catalog.map((item) => item.board).filter(Boolean))];
+    return BOARD_NAMES.filter((b) => available.includes(b));
+  }, [catalog]);
 
-  const classes = useMemo(
-    () => [...new Set(
-      catalog.filter((item) => item.board === course)
-        .map((item) => String(item.class))
-    )],
-    [catalog, course]
-  );
+  const classes = useMemo(() => {
+    // Use master class labels, filtered by what's in catalog for selected board
+    const available = catalog
+      .filter((item) => item.board === course)
+      .map((item) => String(item.class));
+    return CLASS_LABELS.filter((c) => available.includes(c));
+  }, [catalog, course]);
 
-  const subjects = useMemo(
-    () => [...new Set(
-      catalog.filter((item) =>
-        item.board === course && String(item.class) === className
-      ).map((item) => item.subject)
-    )],
-    [catalog, course, className]
-  );
+  const subjects = useMemo(() => {
+    // Filter catalog by board, class, then get subjects
+    const filtered = catalog.filter((item) =>
+      item.board === course && String(item.class) === className
+    );
+    const available = [...new Set(filtered.map((item) => item.subject))];
+    // Hide near-empty subjects (fewer than 5 questions)
+    return available.filter((s) => available.filter((x) => x === s).length >= 5);
+  }, [catalog, course, className]);
 
-  const chapters = useMemo(
-    () => [...new Set(
-      catalog.filter((item) =>
-        item.board === course &&
-        String(item.class) === className &&
-        item.subject === subject
-      ).map((item) => item.chapter).filter(Boolean)
-    )],
-    [catalog, course, className, subject]
-  );
+  const chapters = useMemo(() => {
+    // Filter catalog by board, class, subject
+    const filtered = catalog.filter((item) =>
+      item.board === course &&
+      String(item.class) === className &&
+      item.subject === subject
+    );
+    const available = [...new Set(filtered.map((item) => item.chapter).filter(Boolean))];
+    return available.filter((c) => available.filter((x) => x === c).length >= 1);
+  }, [catalog, course, className, subject]);
 
 
 

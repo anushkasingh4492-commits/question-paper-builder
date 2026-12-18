@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import DashboardLayout from "@/components/DashboardLayout";
+import { replacePaperState } from "@/lib/paperState";
 import { FileClock, FileText, Play, Plus, Trash2 } from "lucide-react";
 
 type Draft = {
@@ -38,8 +39,11 @@ export default function DraftsPage() {
   }, []);
 
   function openDraft(draft: Draft) {
-    localStorage.setItem("paperDraft", JSON.stringify(draft.draftData || draft));
-    localStorage.setItem("paperDraftId", String(draft.id));
+    replacePaperState({
+      ...(draft.draftData || {}),
+      draftId: String(draft.id),
+      id: undefined,
+    });
     router.push("/builders");
   }
 
@@ -88,7 +92,7 @@ export default function DraftsPage() {
                 <div className="flex items-start gap-3 p-5">
                   <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f8edf0] text-[#8a1e3b]"><FileClock size={19} /></div>
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-base font-semibold text-[#302923]">{draft.title || (draft.draftData?.paperTitle as string) || "Untitled draft"}</h2>
+                    <h2 className="truncate text-base font-semibold text-[#302923]">{draft.paperTitle || (draft.draftData?.paperTitle as string) || "Untitled draft"}</h2>
                     <p className="mt-1 text-xs text-[#746b62]">{[draft.draftData?.className, draft.draftData?.subjectName].filter(Boolean).join(" · ") || "Assessment draft"}</p>
                     <div className="mt-3 flex flex-wrap gap-2 text-xs text-[#746b62]">
                       {draft.draftData?.totalMarks != null && <span className="rounded-md bg-[#f7f3ee] px-2.5 py-1">{String(draft.draftData.totalMarks)} marks</span>}

@@ -18,7 +18,7 @@ export default function HeaderItem({
     transition,
   } = useSortable({ id });
 
-  const style = {
+  const style: React.CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
   };
@@ -29,9 +29,12 @@ export default function HeaderItem({
       style={style}
       {...attributes}
       {...listeners}
-      className="border rounded-lg p-3 bg-white mb-2 cursor-move shadow-sm hover:bg-[#7a233b]50"
+      className="mb-2 cursor-move rounded-lg border bg-white p-3 shadow-sm hover:bg-[#7a233b]/10 print:transform-none print:transition-none print:cursor-auto print:shadow-none"
     >
-      ☰ {children}
+      <span className="mr-1.5 select-none print:hidden" aria-hidden="true">
+        ☰
+      </span>
+      {children}
     </div>
   );
 }

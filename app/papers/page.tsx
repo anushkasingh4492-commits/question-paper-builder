@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import DashboardLayout from "@/components/DashboardLayout";
+import { replacePaperState } from "@/lib/paperState";
 import { CalendarDays, Copy, FileText, Plus, Trash2, Eye } from "lucide-react";
 
 type SavedPaper = {
@@ -18,6 +19,7 @@ type SavedPaper = {
 
 export default function PapersPage() {
   const [papers, setPapers] = useState<SavedPaper[]>([]);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -27,7 +29,7 @@ export default function PapersPage() {
         if (!response.ok || !data.success) throw new Error(data.message || "Unable to load papers.");
         if (active) setPapers((data.papers || []).map((row: any) => ({ ...row.paperData, id: row.id, title: row.title, createdAt: row.createdAt, paperData: row.paperData })));
       })
-      .catch((error) => console.error("PAPERS LOAD ERROR:", error));
+      .catch((reason) => setError(reason instanceof Error ? reason.message : "Unable to load papers."));
     return () => { active = false; };
   }, []);
 
@@ -37,22 +39,35 @@ export default function PapersPage() {
   );
 
   function openPaper(paper: SavedPaper) {
-    localStorage.setItem("paperData", JSON.stringify(paper));
+    replacePaperState({
+      ...(paper.paperData || paper),
+      id: paper.id,
+      draftId: undefined,
+      title: paper.title || (paper.paperData?.title as string) || "Untitled paper",
+    });
     window.location.href = "/builders/preview";
   }
 
   async function deletePaper(id: SavedPaper["id"]) {
+    setError("");
     const response = await fetch(`/api/papers?id=${encodeURIComponent(String(id))}`, { method: "DELETE" });
-    const data = await response.json();
-    if (!response.ok || !data.success) { window.alert(data.message || "Paper could not be deleted."); return; }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success) {
+      setError(data.message || "Paper could not be deleted.");
+      return;
+    }
     setPapers((current) => current.filter((paper) => paper.id !== id));
   }
 
   async function duplicatePaper(paper: SavedPaper) {
+    setError("");
     const duplicate = { ...(paper.paperData || paper), id: crypto.randomUUID(), title: `${paper.title || "Untitled paper"} (Copy)` };
     const response = await fetch("/api/papers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: duplicate.id, title: duplicate.title, paperData: duplicate }) });
-    const data = await response.json();
-    if (!response.ok || !data.success) { window.alert(data.message || "Paper could not be duplicated."); return; }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success) {
+      setError(data.message || "Paper could not be duplicated.");
+      return;
+    }
     setPapers((current) => [{ ...duplicate, createdAt: new Date().toISOString() }, ...current]);
   }
 
@@ -84,6 +99,10 @@ export default function PapersPage() {
             <p className="mt-3 text-base font-semibold text-[#302923]">{papers[0]?.createdAt || "No papers yet"}</p>
           </div>
         </div>
+
+        {error && (
+          <p role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>
+        )}
 
         {papers.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-[#d9cbbb] bg-white px-6 py-16 text-center shadow-sm">

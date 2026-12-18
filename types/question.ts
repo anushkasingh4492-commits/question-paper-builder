@@ -48,8 +48,13 @@ export interface Question {
   question_number?: number;
   type?: string;
   marks?: number;
+  mark?: number;
   section?: string;
   source?: any;
+  source_type?: string;
+  question_type?: string;
+  pyq_year?: string | number | null;
+  pyq_exam?: string;
   answer?: Answer;
   metadata?: any;
 }

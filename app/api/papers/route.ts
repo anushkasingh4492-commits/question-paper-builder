@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
+import { ensureCoreSchema } from "@/lib/dbSchema";
 
 export async function POST(request: Request) {
   try {
@@ -16,6 +17,8 @@ export async function POST(request: Request) {
         { status: 503 }
       );
     }
+
+    await ensureCoreSchema();
 
     const body = await request.json();
 
@@ -45,7 +48,8 @@ export async function POST(request: Request) {
         "title" = EXCLUDED."title",
         "createdBy" = EXCLUDED."createdBy",
         "instituteCode" = EXCLUDED."instituteCode",
-        "paperData" = EXCLUDED."paperData"
+        "paperData" = EXCLUDED."paperData",
+        "updatedAt" = NOW()
       WHERE "Paper"."instituteCode" = $4
       `,
       [
@@ -90,6 +94,8 @@ export async function GET() {
       );
     }
 
+    await ensureCoreSchema();
+
     const result = await pool.query(`
       SELECT
         "id",
@@ -123,7 +129,14 @@ export async function GET() {
 export async function DELETE(request: Request) {
   const user = await requireUser();
   if (!user) return NextResponse.json({ success: false, message: "Authentication required." }, { status: 401 });
+  if (!process.env.DATABASE_URL?.trim()) {
+    return NextResponse.json(
+      { success: false, message: "The database is not configured. Set DATABASE_URL on the server and restart the app." },
+      { status: 503 }
+    );
+  }
   try {
+    await ensureCoreSchema();
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
     if (!id) return NextResponse.json({ success: false, message: "Paper ID is required." }, { status: 400 });

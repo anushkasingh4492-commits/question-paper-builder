@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/components/ui/toast";
 import { ArrowRight, Check, ChevronDown, Trash2 } from "lucide-react";
 
 export default function SubscriptionPage() {
   const router = useRouter();
   const [catalog, setCatalog] = useState<Record<string, Record<string, string[]>>>({});
+  const { show: showToast, remove: removeToast } = useToast();
 
   useEffect(() => {
     fetch("/api/questions?metadata=true")
@@ -77,7 +79,10 @@ export default function SubscriptionPage() {
 
   const saveSubscription = async () => {
     if (selectedCourses.length === 0) {
-      alert("Select at least one class and subject before continuing.");
+      const toastId = showToast("Select at least one class and subject before continuing.");
+      setTimeout(() => {
+        removeToast(toastId);
+      }, 5000);
       return;
     }
 
@@ -101,7 +106,10 @@ export default function SubscriptionPage() {
       localStorage.setItem("allowedCourses", JSON.stringify(selectedCourses));
       router.push("/dashboard");
     } catch (error) {
-      alert(error instanceof Error ? error.message : "Could not save your subscriptions.");
+      const toastId = showToast(error instanceof Error ? error.message : "Could not save your subscriptions.");
+      setTimeout(() => {
+        removeToast(toastId);
+      }, 5000);
       setIsSaving(false);
     }
   };

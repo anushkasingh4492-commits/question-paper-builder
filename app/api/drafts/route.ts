@@ -1,22 +1,14 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-
-async function ensureDraftSchema() {
-  await pool.query(`CREATE TABLE IF NOT EXISTS "PaperDraft" (
-    "id" TEXT PRIMARY KEY,
-    "title" TEXT NOT NULL DEFAULT 'Untitled draft',
-    "createdBy" TEXT NOT NULL,
-    "instituteCode" TEXT NOT NULL,
-    "draftData" JSONB NOT NULL,
-    "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
-  )`);
-}
+import { ensureDraftSchema } from "@/lib/dbSchema";
 
 export async function GET() {
   const user = await requireUser();
   if (!user) return NextResponse.json({ success: false, message: "Authentication required." }, { status: 401 });
+  if (!process.env.DATABASE_URL?.trim()) {
+    return NextResponse.json({ success: false, message: "The database is not configured. Set DATABASE_URL on the server and restart the app." }, { status: 503 });
+  }
   try {
     await ensureDraftSchema();
     const result = await pool.query(
@@ -34,6 +26,9 @@ export async function GET() {
 export async function POST(request: Request) {
   const user = await requireUser();
   if (!user) return NextResponse.json({ success: false, message: "Authentication required." }, { status: 401 });
+  if (!process.env.DATABASE_URL?.trim()) {
+    return NextResponse.json({ success: false, message: "The database is not configured. Set DATABASE_URL on the server and restart the app." }, { status: 503 });
+  }
   try {
     await ensureDraftSchema();
     const body = await request.json();
@@ -58,6 +53,9 @@ export async function POST(request: Request) {
 export async function DELETE(request: Request) {
   const user = await requireUser();
   if (!user) return NextResponse.json({ success: false, message: "Authentication required." }, { status: 401 });
+  if (!process.env.DATABASE_URL?.trim()) {
+    return NextResponse.json({ success: false, message: "The database is not configured. Set DATABASE_URL on the server and restart the app." }, { status: 503 });
+  }
   try {
     await ensureDraftSchema();
     const { searchParams } = new URL(request.url);

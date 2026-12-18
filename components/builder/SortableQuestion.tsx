@@ -34,7 +34,7 @@ export default function SortableQuestion({
           type="button"
           {...listeners}
           {...attributes}
-          className="flex cursor-grab touch-none items-center gap-1 rounded-[7px] border border-[var(--color-border)] bg-white px-2 py-1 active:cursor-grabbing"
+          className="flex cursor-grab touch-none items-center gap-1 rounded-[7px] border border-[var(--color-border)] bg-white px-2 py-1 active:cursor-grabbing print:hidden"
           title="Drag to reorder"
         >
           <GripVertical size={14} />

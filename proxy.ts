@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { validateSessionToken } from "@/lib/auth";
+import { SESSION_COOKIE_NAME, validateSessionToken } from "@/lib/auth";
 
 const PUBLIC_EXACT_PATHS = [
   "/login",
@@ -12,6 +12,7 @@ const PUBLIC_PREFIX_PATHS = ["/_next", "/assets"];
 
 const ADMIN_PATHS = [
   "/admin",
+  "/admin/uploads",
   "/api/users",
   "/api/db-test",
   "/api/datasets",
@@ -37,8 +38,8 @@ export async function proxy(request: NextRequest) {
   let user = null;
 
   try {
-    const token = request.cookies.get("paper_tree_session")?.value;
-    user = await validateSessionToken(token);
+    const cookieValue = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+    user = await validateSessionToken(cookieValue);
   } catch (error) {
     console.error("SESSION VALIDATION ERROR:", error);
 
@@ -71,7 +72,7 @@ export async function proxy(request: NextRequest) {
           { success: false, message: "Administrator access required." },
           { status: 403 }
         )
-      : NextResponse.redirect(new URL("/dashboard", request.url));
+      : new NextResponse("Administrator access required.", { status: 403 });
   }
 
   return NextResponse.next();

@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clearSessionCookie, revokeSession } from "@/lib/auth";
+import {
+  clearSessionCookie,
+  revokeSession,
+  SESSION_COOKIE_NAME,
+} from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
   try {
-    const token = request.cookies.get("paper_tree_session")?.value;
-    await revokeSession(token);
+    const cookieValue = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+    await revokeSession(cookieValue);
 
     const response = NextResponse.json({ success: true });
     response.cookies.set(clearSessionCookie());

@@ -44,6 +44,7 @@ export default function AdminPage() {
               key={card.title}
               href={card.href}
               className="border rounded-xl p-6 hover:bg-[#7a233b]/10 transition"
+              aria-label={card.title}
             >
               <h2 className="text-xl font-semibold">
                 {card.title}

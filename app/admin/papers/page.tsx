@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
+import { replacePaperState } from "@/lib/paperState";
 
 type Paper = {
   id: string;
@@ -47,14 +48,16 @@ export default function AdminPapersPage() {
 
   function openPaper(paper: Paper) {
     if (!paper.paperData) {
-      alert("Paper data is not available.");
+      setError("Paper data is not available.");
       return;
     }
 
-    localStorage.setItem(
-      "paperData",
-      JSON.stringify(paper.paperData)
-    );
+    replacePaperState({
+      ...paper.paperData,
+      id: paper.id,
+      draftId: undefined,
+      title: paper.title || (paper.paperData.title as string) || "Untitled paper",
+    });
 
     window.location.href =
       "/builders/preview";

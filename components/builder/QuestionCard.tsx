@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { GripVertical } from "lucide-react";
 import { useDraggable } from "@dnd-kit/core";
@@ -27,6 +25,8 @@ export default function QuestionCard({ question }: Props) {
     opacity: isDragging ? 0.45 : 1,
   };
 
+  const marks = Number((question as any).marks ?? (question as any).mark ?? 1);
+
   return (
     <article
       ref={setNodeRef}
@@ -38,7 +38,7 @@ export default function QuestionCard({ question }: Props) {
           type="button"
           {...listeners}
           {...attributes}
-          className="mt-0.5 flex h-9 w-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-text-muted)] active:cursor-grabbing"
+          className="mt-0.5 flex h-9 w-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-text-muted)] active:cursor-grabbing print:hidden"
           aria-label="Drag question"
           title="Drag question"
         >
@@ -50,8 +50,8 @@ export default function QuestionCard({ question }: Props) {
             <p className="text-[13px] font-semibold text-[var(--color-brand)]">
               {question.type || "Question"}
             </p>
-            <span className="shrink-0 rounded-full bg-[var(--color-paper-100)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-brand)]">
-              {Number((question as any).marks ?? (question as any).mark ?? 1)} marks
+            <span className="shrink-0 rounded-full bg-[var(--color-paper-100)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-brand)] print:hidden">
+              {marks} {marks === 1 ? "mark" : "marks"}
             </span>
           </div>
 

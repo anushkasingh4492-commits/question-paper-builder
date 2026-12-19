@@ -13,8 +13,6 @@ const menuItems = [
   { title: "Papers", icon: "/assets/ui-design/d8465.svg", href: "/papers" },
   { title: "Question Bank", icon: "/assets/ui-design/8701b.svg", href: "/question-bank" },
   { title: "Templates", icon: "/assets/ui-design/98252.svg", href: "/templates" },
-  { title: "Chapters", icon: Layers3, href: "/chapters" },
-  { title: "Subscription", icon: GraduationCap, href: "/subscription" },
 ];
 
 export default function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {

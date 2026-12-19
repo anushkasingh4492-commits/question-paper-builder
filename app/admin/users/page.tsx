@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
 import { useToast } from "@/components/ui/toast";
+import { SUBJECTS_BY_CLASS } from "@/lib/constants/curriculum";
 
 type User = {
   id: string;
@@ -163,17 +164,9 @@ export default function AdminUsersPage() {
     });
   }
 
-  const boards = [
-    "CBSE",
-    "ICSE",
-    "Maharashtra Board (MSBSHSE)",
-    "MHTCET",
-  ];
+  const boards = ["CBSE", "ICSE", "MHTCET"];
 
   const allClasses = [
-    "Class 5",
-    "Class 6",
-    "Class 7",
     "Class 8",
     "Class 9",
     "Class 10",
@@ -182,24 +175,8 @@ export default function AdminUsersPage() {
   ];
 
   const allSubjects = [
-    "Mathematics",
-    "Science",
-    "Physics",
-    "Chemistry",
-    "Biology",
-    "English",
-    "History",
-    "Geography",
-    "Computer Science",
-    "Commerce",
-    "Accountancy",
-    "Business Studies",
-    "Economics",
-    "Social Science",
-    "Languages",
-    "Hindi",
-    "Sanskrit",
-    "Environmental Studies",
+    "English", "Hindi", "SST", "Science", "Sanskrit", "Marathi", "Mathematics",
+    "Physics", "Chemistry", "Biology", "IT",
   ];
 
   useEffect(() => {
@@ -329,7 +306,7 @@ export default function AdminUsersPage() {
           <div className="mt-4 grid md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium mb-2">
-                Subjects (All Subjects granted for selected boards/classes)
+                Subjects
               </label>
               <div className="space-y-2">
                 {allSubjects.map((subject, index) => (
@@ -425,13 +402,13 @@ export default function AdminUsersPage() {
                     <p className="text-xs text-gray-400 mt-1">
                       Created: {new Date(user.createdAt).toLocaleString()}
                     </p>
-                    <p className="text-xs text-gray-500 mt-2">
+                    <p className="text-xs text-gray-400 mt-2">
                       Boards: {user.subscriptions?.boards?.join(", ") || "—"}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-400">
                       Classes: {user.subscriptions?.classes?.join(", ") || "—"}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-400">
                       Subjects: {user.subscriptions?.subjects?.length > 0 ? user.subscriptions.subjects.join(", ") : "—"}
                     </p>
                   </div>

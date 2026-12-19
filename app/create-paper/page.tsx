@@ -4,8 +4,9 @@
 import { useRouter } from "next/navigation";
 import DashboardLayout from "@/components/DashboardLayout";
 import { replacePaperState } from "@/lib/paperState";
-import { useEffect, useMemo, useState } from "react";
-import { BOARD_NAMES, CLASS_LABELS, DIFFICULTY_LABELS, QUESTION_TYPES } from "@/lib/constants/curriculum";
+import { useEffect, useMemo, useState, useRef } from "react";
+import { currentUser } from "@/lib/auth-client";
+import { BOARD_NAMES, CLASS_LABELS, DIFFICULTY_LABELS, QUESTION_TYPES, SUBJECTS_BY_CLASS } from "@/lib/constants/curriculum";
 import {
   ArrowRight,
   Check,
@@ -23,6 +24,33 @@ export default function CreatePaper() {
       .then((response) => response.ok ? response.json() : Promise.reject(response))
       .then((data) => setQuestions(Array.isArray(data.questions) ? data.questions : []))
       .catch(() => setQuestions([]));
+  }, []);
+
+  // --------------------------------------------------
+  // Load user session & populate dropdowns from subscription
+  // --------------------------------------------------
+
+  const userSubscriptionRef = useRef({
+    boards: [] as string[],
+    classes: [] as string[],
+    subjects: [] as string[],
+  });
+
+  useEffect(() => {
+    (async () => {
+      const user = await currentUser();
+      if (!user) return;
+
+      userSubscriptionRef.current = {
+        boards: user.subscriptions?.boards || [],
+        classes: user.subscriptions?.classes || [],
+        subjects: user.subscriptions?.subjects || [],
+      };
+
+      setBoard(user.subscriptions?.boards[0] || "");
+      setStudentClass(user.subscriptions?.classes[0] || "");
+      setSubject(user.subscriptions?.subjects[0] || "");
+    })();
   }, []);
 
   // --------------------------------------------------
@@ -58,9 +86,9 @@ export default function CreatePaper() {
     const savedBoard = localStorage.getItem("board");
     const savedClass = localStorage.getItem("class");
     const savedSubject = localStorage.getItem("subject");
-    if (savedBoard) setBoard(savedBoard);
-    if (savedClass) setStudentClass(savedClass);
-    if (savedSubject) setSubject(savedSubject);
+    setBoard(prev => prev || (savedBoard || ""));
+    setStudentClass(prev => prev || (savedClass || ""));
+    setSubject(prev => prev || (savedSubject || ""));
     const savedMode = localStorage.getItem("mode");
 
     if (savedMode === "manual" || savedMode === "auto") {
@@ -92,7 +120,12 @@ export default function CreatePaper() {
   // Dropdown data
   // --------------------------------------------------
 
-  const boards = useMemo(() => {
+const boards = useMemo(() => {
+    // Use teacher's assigned boards from subscription, fallback to master constants filtered by questions
+    const assignedBoards = userSubscriptionRef.current.boards;
+    if (assignedBoards && assignedBoards.length > 0) {
+      return assignedBoards.filter((b) => "CBSE" === b || "ICSE" === b || "MHTCET" === b);
+    }
     // Use master board constants, filtered by what's available in questions
     const availableBoards = [
       ...new Set(
@@ -103,6 +136,11 @@ export default function CreatePaper() {
   }, [questions]);
 
   const classes = useMemo(() => {
+    // Use teacher's assigned classes from subscription, fallback to master class labels filtered by questions
+    const assignedClasses = userSubscriptionRef.current.classes;
+    if (assignedClasses && assignedClasses.length > 0) {
+      return CLASS_LABELS.filter((c) => assignedClasses.includes(c));
+    }
     // Use master class labels, filtered by what's available in questions
     const availableClasses = Array.from(
       new Set(
@@ -114,20 +152,30 @@ export default function CreatePaper() {
               c !== null &&
               c !== ""
           )
-    )
+      )
     );
     return CLASS_LABELS.filter((c) => availableClasses.includes(c));
   }, [questions]);
 
   const subjects = useMemo(() => {
+    // Use teacher's assigned subjects, dynamically filtered by chosen class and board
+    const assignedBoards = userSubscriptionRef.current.boards;
+    const assignedClasses = userSubscriptionRef.current.classes;
+    const assignedSubjects = userSubscriptionRef.current.subjects;
+    if (assignedBoards && assignedClasses && assignedBoards.length > 0 && assignedClasses.length > 0) {
+      // Get subjects assigned to the chosen class per SUBJECTS_BY_CLASS
+      const classSpecificSubjects = SUBJECTS_BY_CLASS[studentClass as keyof typeof SUBJECTS_BY_CLASS] || [];
+      // Filter to only show subjects that are in both the class-specific list AND the teacher's assigned subjects
+      return classSpecificSubjects.filter((s: string) => assignedSubjects.includes(s));
+    }
+    // Fallback: filter from questions based on board and class
     return [
       ...new Set(
         questions
           .filter(
             (q: any) =>
               (!board || q.curriculum === board) &&
-              (!studentClass ||
-                q.class === Number(studentClass))
+              (!studentClass || q.class === Number(studentClass))
           )
           .map((q: any) => q.subject)
       ),

@@ -4,8 +4,8 @@ import { ensureCoreSchema } from "@/lib/dbSchema";
 import { requireUser } from "@/lib/auth";
 import { hashPassword } from "@/lib/password";
 
-const BOARD_NAMES = ["CBSE", "ICSE", "Maharashtra Board (MSBSHSE)", "MHTCET"];
-const CLASS_LABELS = ["Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"];
+const BOARD_NAMES = ["CBSE", "ICSE", "MHTCET"];
+const CLASS_LABELS = ["Class 8", "Class 9", "Class 10", "Class 11", "Class 12"];
 
 export async function GET() {
   try {
@@ -241,13 +241,33 @@ export async function DELETE(request: Request) {
       );
     }
 
-    await pool.query(
-      `
-      DELETE FROM "AppUser"
+    // Protect the master-admin account from deletion
+    if (id === "master-admin") {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Cannot delete the master-admin account.",
+        },
+        { status: 403 }
+      );
+    }
+
+    // Delete related UserSession rows first, then delete the user
+    await pool.query(`
+      DELETE FROM public."UserSession" WHERE "userId" = $1
+    `, [id]);
+
+    const result = await pool.query(`
+      DELETE FROM public."AppUser"
       WHERE "id" = $1
-      `,
-      [id]
-    );
+    `, [id]);
+
+    if (result.rows.length === 0) {
+      return NextResponse.json(
+        { success: false, message: "User not found." },
+        { status: 404 }
+      );
+    }
 
     return NextResponse.json({
       success: true,

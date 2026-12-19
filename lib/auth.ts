@@ -7,8 +7,10 @@ import {
 } from "crypto";
 import { cookies } from "next/headers";
 import { pool } from "@/lib/db";
+import { config } from "@/lib/db";
 
 export const SESSION_COOKIE_NAME = "paper_tree_session";
+export { config };
 const MAX_AGE_SECONDS = 60 * 60 * 8;
 
 export type SessionUser = {

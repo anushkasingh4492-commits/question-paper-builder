@@ -21,3 +21,6 @@ export const pool =
 if (process.env.NODE_ENV !== "production") {
   globalForDb.pool = pool;
 }
+
+// Server-only marker to prevent client bundling of pg module
+export const config = { serverOnly: true };

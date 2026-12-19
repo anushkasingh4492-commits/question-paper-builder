@@ -6,8 +6,8 @@ import Link from "next/link";
 import DashboardLayout from "@/components/DashboardLayout";
 import { replacePaperState } from "@/lib/paperState";
 import { FileClock, FileText, Play, Plus, Trash2 } from "lucide-react";
-import { currentUser, requireUser } from "@/lib/auth";
-import type { SessionUser } from "@/lib/auth";
+import { currentUser, requireUser } from "@/lib/auth-client";
+import type { SessionUser } from "@/lib/types/auth";
 
 type Draft = {
   id: number | string;

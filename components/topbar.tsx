@@ -3,7 +3,7 @@
 import { ChevronDown, LogOut, KeyRound, Search, UserCircle, Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { currentUser } from "@/lib/auth";
+import { currentUser } from "@/lib/auth-client";
 
 export default function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
   const [username, setUsername] = useState("User");

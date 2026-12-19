@@ -5,7 +5,8 @@ import Link from "next/link";
 import DashboardLayout from "@/components/DashboardLayout";
 import { replacePaperState } from "@/lib/paperState";
 import { CalendarDays, Copy, FileText, Plus, Trash2, Eye } from "lucide-react";
-import { currentUser, requireUser, type SessionUser } from "@/lib/auth";
+import { currentUser, requireUser } from "@/lib/auth-client";
+import type { SessionUser } from "@/lib/types/auth";
 
 type SavedPaper = {
   id: number | string;

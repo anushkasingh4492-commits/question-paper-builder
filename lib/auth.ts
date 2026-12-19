@@ -1,3 +1,5 @@
+import "server-only";
+
 import {
   createHash,
   createHmac,
@@ -6,25 +8,16 @@ import {
   timingSafeEqual,
 } from "crypto";
 import { cookies } from "next/headers";
+import { Pool } from "pg";
+import { SessionUser } from "@/lib/types/auth";
 import { pool } from "@/lib/db";
 import { config } from "@/lib/db";
 
 export const SESSION_COOKIE_NAME = "paper_tree_session";
 export { config };
-const MAX_AGE_SECONDS = 60 * 60 * 8;
 
-export type SessionUser = {
-  id: string;
-  name: string;
-  email: string;
-  instituteCode: string;
-  role: string;
-  subscriptions: {
-    boards: string[];
-    classes: string[];
-    subjects: string[];
-  };
-};
+export type { SessionUser };
+const MAX_AGE_SECONDS = 60 * 60 * 8;
 
 function hashToken(token: string) {
   return createHash("sha256").update(token).digest("hex");

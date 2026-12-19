@@ -4,55 +4,102 @@ import { useEffect, useState } from "react";
 import DashboardLayout from "@/components/DashboardLayout";
 import { useToast } from "@/components/ui/toast";
 
+type SubscriptionLimits = {
+  boards: string[];
+  classes: string[];
+  subjects: string[];
+};
+
 export default function SubscriptionPage() {
-  const courses = [
-    // School Boards
-    "CBSE (Classes 9–12)",
-    "ICSE (Classes 9–12)",
-    "Maharashtra Board (Classes 9–12)",
-
-    // JEE Main
-    "JEE Main - Class 11",
-    "JEE Main - Class 12",
-    "JEE Main - Class 11 + 12",
-
-    // NEET
-    "NEET - Class 11",
-    "NEET - Class 12",
-    "NEET - Class 11 + 12",
-
-    // MHT CET
-    "MHT CET - Class 11",
-    "MHT CET - Class 12",
-    "MHT CET - Class 11 + 12",
+  const boards = [
+    "CBSE",
+    "ICSE",
+    "Maharashtra Board (MSBSHSE)",
+    "MHTCET",
   ];
 
-  const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
+  const allClasses = [
+    "Class 5",
+    "Class 6",
+    "Class 7",
+    "Class 8",
+    "Class 9",
+    "Class 10",
+    "Class 11",
+    "Class 12",
+  ];
+
+  const allSubjects = [
+    "Mathematics",
+    "Science",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "English",
+    "History",
+    "Geography",
+    "Computer Science",
+    "Commerce",
+    "Accountancy",
+    "Business Studies",
+    "Economics",
+    "Social Science",
+    "Languages",
+    "Hindi",
+    "Sanskrit",
+    "Environmental Studies",
+  ];
+
+  const [selectedBoards, setSelectedBoards] = useState<string[]>([]);
+  const [selectedClasses, setSelectedClasses] = useState<string[]>([]);
+  const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
   const { show: showToast } = useToast();
 
   useEffect(() => {
     const saved = JSON.parse(
-      localStorage.getItem("allowedCourses") || "[]"
+      localStorage.getItem("teacherSubscriptions") || JSON.stringify({
+        boards: [],
+        classes: [],
+        subjects: [],
+      })
     );
-    setSelectedCourses(saved);
+    setSelectedBoards(saved.boards || []);
+    setSelectedClasses(saved.classes || []);
+    setSelectedSubjects(saved.subjects || []);
   }, []);
 
-  const toggleCourse = (course: string) => {
-    if (selectedCourses.includes(course)) {
-      setSelectedCourses(
-        selectedCourses.filter((c) => c !== course)
-      );
+  const saveSubscriptions = () => {
+    const data = {
+      boards: selectedBoards,
+      classes: selectedClasses,
+      subjects: selectedSubjects,
+    };
+    localStorage.setItem("teacherSubscriptions", JSON.stringify(data));
+    showToast("Subscriptions saved successfully.");
+  };
+
+  const toggleBoard = (board: string) => {
+    if (selectedBoards.includes(board)) {
+      setSelectedBoards(selectedBoards.filter((b) => b !== board));
     } else {
-      setSelectedCourses([...selectedCourses, course]);
+      setSelectedBoards([...selectedBoards, board]);
     }
   };
 
-  const saveCourses = () => {
-    localStorage.setItem(
-      "allowedCourses",
-      JSON.stringify(selectedCourses)
-    );
-    showToast("Subscriptions saved successfully.");
+  const toggleClass = (cls: string) => {
+    if (selectedClasses.includes(cls)) {
+      setSelectedClasses(selectedClasses.filter((c) => c !== cls));
+    } else {
+      setSelectedClasses([...selectedClasses, cls]);
+    }
+  };
+
+  const toggleSubject = (subject: string) => {
+    if (selectedSubjects.includes(subject)) {
+      setSelectedSubjects(selectedSubjects.filter((s) => s !== subject));
+    } else {
+      setSelectedSubjects([...selectedSubjects, subject]);
+    }
   };
 
   return (
@@ -60,79 +107,108 @@ export default function SubscriptionPage() {
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8">
 
         <h1 className="text-3xl font-bold mb-2">
-          Course Subscriptions
+          Teacher Course Subscriptions
         </h1>
 
-        <p className="var(--color-text-muted)500 mb-8">
-          Select which courses the user can access.
+        <p className="text-gray-600 mb-8">
+          Select which courses this teacher can access.
         </p>
 
-        {/* School Boards */}
+        {/* Boards */}
+        <div className="mb-6">
 
-        <div className="mb-10">
-
-          <h2 className="text-2xl font-bold text-blue-700 mb-5">
+          <h2 className="text-2xl font-bold text-[#7a233b] mb-3">
             📚 School Boards
           </h2>
 
-          <div className="space-y-3">
-
-            {courses.slice(0, 3).map((course, index) => (
+          <div className="space-y-2">
+            {boards.map((board, index) => (
               <label
-                key={`${course}-${index}`}
-                className="flex items-center justify-between border rounded-xl p-4 hover:bg-[#7a233b]50 cursor-pointer"
+                key={`${board}-${index}`}
+                className="flex items-center justify-between border rounded-xl p-3 hover:bg-[#7a233b]/10 cursor-pointer"
               >
-                <span>{course}</span>
+                <span>{board}</span>
 
                 <input
                   type="checkbox"
-                  checked={selectedCourses.includes(course)}
-                  onChange={() => toggleCourse(course)}
+                  checked={selectedBoards.includes(board)}
+                  onChange={() => toggleBoard(board)}
                   className="w-5 h-5"
                 />
               </label>
             ))}
-
           </div>
 
         </div>
 
-        {/* Competitive Exams */}
+        {/* Classes */}
+        <div className="mb-6">
 
-        <div>
-
-          <h2 className="text-2xl font-bold text-purple-700 mb-5">
-            🏆 Competitive Exams
+          <h2 className="text-2xl font-bold text-[#7a233b] mb-3">
+            📖 Classes
           </h2>
 
-          <div className="space-y-3">
-
-            {courses.slice(3).map((course, index) => (
+          <div className="space-y-2">
+            {allClasses.map((cls, index) => (
               <label
-                key={`${course}-${index}`}
-                className="flex items-center justify-between border rounded-xl p-4 hover:bg-purple-50 cursor-pointer"
+                key={`${cls}-${index}`}
+                className="flex items-center justify-between border rounded-xl p-3 hover:bg-[#7a233b]/10 cursor-pointer"
               >
-                <span>{course}</span>
+                <span>{cls}</span>
 
                 <input
                   type="checkbox"
-                  checked={selectedCourses.includes(course)}
-                  onChange={() => toggleCourse(course)}
+                  checked={selectedClasses.includes(cls)}
+                  onChange={() => toggleClass(cls)}
                   className="w-5 h-5"
                 />
               </label>
             ))}
-
           </div>
 
         </div>
 
-        <button
-          onClick={saveCourses}
-          className="mt-10 bg-[#7a233b]600 hover:bg-[#7a233b]700 text-white px-8 py-3 rounded-xl"
-        >
-          Save Subscriptions
-        </button>
+        {/* Subjects */}
+        <div>
+
+          <h2 className="text-2xl font-bold text-[#7a233b] mb-3">
+            📖 Subjects
+          </h2>
+
+          <p className="text-gray-500 text-sm mb-3">
+            Selecting subjects grants access to those subjects for the chosen boards/classes.
+          </p>
+
+          <div className="space-y-2">
+            {allSubjects.map((subject, index) => (
+              <label
+                key={`${subject}-${index}`}
+                className="flex items-center justify-between border rounded-xl p-3 hover:bg-[#7a233b]/10 cursor-pointer"
+              >
+                <span>{subject}</span>
+
+                <input
+                  type="checkbox"
+                  checked={selectedSubjects.includes(subject)}
+                  onChange={() => toggleSubject(subject)}
+                  className="w-5 h-5"
+                />
+              </label>
+            ))}
+          </div>
+
+        </div>
+
+        <div className="mt-8">
+
+          <button
+            onClick={saveSubscriptions}
+            className="mt-10 bg-[#7a233b]600 hover:bg-[#7a233b]700 text-white px-8 py-3 rounded-xl"
+          >
+            Save Subscriptions
+          </button>
+
+        </div>
 
       </div>
     </DashboardLayout>

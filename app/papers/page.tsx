@@ -5,6 +5,7 @@ import Link from "next/link";
 import DashboardLayout from "@/components/DashboardLayout";
 import { replacePaperState } from "@/lib/paperState";
 import { CalendarDays, Copy, FileText, Plus, Trash2, Eye } from "lucide-react";
+import { currentUser, requireUser, type SessionUser } from "@/lib/auth";
 
 type SavedPaper = {
   id: number | string;
@@ -15,22 +16,60 @@ type SavedPaper = {
   createdAt?: string;
   questions?: unknown[];
   paperData?: any;
+  instituteCode?: string;
+  createdBy?: string;
 };
 
 export default function PapersPage() {
+  const [user, setUser] = useState<SessionUser | null>(null);
   const [papers, setPapers] = useState<SavedPaper[]>([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    let active = true;
-    fetch("/api/papers", { cache: "no-store" })
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.message || "Unable to load papers.");
-        if (active) setPapers((data.papers || []).map((row: any) => ({ ...row.paperData, id: row.id, title: row.title, createdAt: row.createdAt, paperData: row.paperData })));
-      })
-      .catch((reason) => setError(reason instanceof Error ? reason.message : "Unable to load papers."));
-    return () => { active = false; };
+    (async () => {
+      const u = await currentUser();
+      setUser(u);
+
+      if (!user) return;
+
+      let active = true;
+      fetch("/api/papers", { cache: "no-store" })
+        .then(async (response) => {
+          const data = await response.json();
+          if (!response.ok || !data.success) throw new Error(data.message || "Unable to load papers.");
+          
+          let filteredPapers: SavedPaper[] = [];
+          if (user.role === "admin") {
+            filteredPapers = (data.papers || []).map((row: any) => ({
+              ...row.paperData,
+              id: row.id,
+              title: row.title,
+              createdAt: row.createdAt,
+              paperData: row.paperData,
+              instituteCode: row.instituteCode,
+              createdBy: row.createdBy,
+            }));
+          } else {
+            if (user.instituteCode && data.papers) {
+              filteredPapers = (data.papers || [])
+                .filter((row: any) => row.instituteCode === user.instituteCode)
+                .map((row: any) => ({
+                  ...row.paperData,
+                  id: row.id,
+                  title: row.title,
+                  createdAt: row.createdAt,
+                  paperData: row.paperData,
+                  instituteCode: row.instituteCode,
+                  createdBy: row.createdBy,
+                }));
+            }
+          }
+          
+          if (active) setPapers(filteredPapers);
+        })
+        .catch((reason) => setError(reason instanceof Error ? reason.message : "Unable to load papers."));
+      return () => { active = false; };
+    })();
   }, []);
 
   const totalQuestions = useMemo(
@@ -49,6 +88,12 @@ export default function PapersPage() {
   }
 
   async function deletePaper(id: SavedPaper["id"]) {
+    const u = await requireUser();
+    if (!u || u.role !== "admin") {
+      setError("Only admin can permanently delete papers.");
+      return;
+    }
+    
     setError("");
     const response = await fetch(`/api/papers?id=${encodeURIComponent(String(id))}`, { method: "DELETE" });
     const data = await response.json().catch(() => ({}));
@@ -129,8 +174,11 @@ export default function PapersPage() {
                 </div>
                 <footer className="flex flex-wrap gap-2 border-t border-[#eee6de] bg-[#fdfbf8] px-5 py-3">
                   <button onClick={() => openPaper(paper)} className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg bg-[#8a1e3b] px-3 text-xs font-semibold text-white hover:bg-[#74172f]"><Eye size={15} /> Open paper</button>
-                  <button onClick={() => duplicatePaper(paper)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#e4d6d9] bg-[#fbf2f4] px-3 text-xs font-semibold text-[#8a1e3b] hover:bg-[#f5e6eb]"><Copy size={14} /> Duplicate</button>
-                  <button onClick={() => deletePaper(paper.id)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#ead7d5] bg-white px-3 text-xs font-semibold text-[#a33e42] hover:bg-[#fff3f2]"><Trash2 size={14} /> Delete</button>
+                  {user?.role === "admin" ? (
+                    <button onClick={() => deletePaper(paper.id)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#ead7d5] bg-white px-3 text-xs font-semibold text-[#a33e42] hover:bg-[#fff3f2]"><Trash2 size={14} /> Delete</button>
+                  ) : (
+                    <button onClick={() => setError("Only admin can permanently delete papers. Use Archive instead.")} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#ead7d5] bg-white px-3 text-xs font-semibold text-[#a33e42] hover:bg-[#fff3f2]"><Trash2 size={14} /> Archive</button>
+                  )}
                 </footer>
               </article>
             ))}

@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { ensureCoreSchema } from "@/lib/dbSchema";
-import { createSession, sessionCookie } from "@/lib/auth";
+import { createSession, sessionCookie, type SessionUser } from "@/lib/auth";
 import { hashPassword, verifyPassword } from "@/lib/password";
+
+const MASTER_ADMIN_EMAIL = "admin@papertree.com";
+const MASTER_INSTITUTE_CODE = "PAPERTREE-MASTER-2026";
+const MASTER_ADMIN_PASSWORD = "papertree-admin-2026";
 
 export async function POST(request: Request) {
   try {
@@ -24,6 +28,44 @@ export async function POST(request: Request) {
       );
     }
 
+    // Check if this is the master admin login
+    const isMasterAdmin = email === MASTER_ADMIN_EMAIL && instituteCode === MASTER_INSTITUTE_CODE;
+
+    if (isMasterAdmin && password === MASTER_ADMIN_PASSWORD) {
+      // Master admin login - create session with admin role
+      const userId = "master-admin";
+      const response = NextResponse.json({
+        success: true,
+        user: {
+          id: userId,
+          name: "Master Admin",
+          email: MASTER_ADMIN_EMAIL,
+          instituteCode: MASTER_INSTITUTE_CODE,
+          role: "admin",
+          subscriptions: {
+            boards: ["CBSE", "ICSE", "Maharashtra Board (MSBSHSE)", "MHTCET"],
+            classes: ["Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"],
+            subjects: ["Mathematics", "Science", "Physics", "Chemistry", "Biology", "English", "History", "Geography", "Computer Science", "Commerce", "Accountancy", "Business Studies", "Economics", "Social Science", "Languages", "Hindi", "Sanskrit", "Environmental Studies"],
+          },
+        },
+      });
+      const token = await createSession({
+        id: userId,
+        name: "Master Admin",
+        email: MASTER_ADMIN_EMAIL,
+        instituteCode: MASTER_INSTITUTE_CODE,
+        role: "admin",
+        subscriptions: {
+          boards: ["CBSE", "ICSE", "Maharashtra Board (MSBSHSE)", "MHTCET"],
+          classes: ["Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"],
+          subjects: ["Mathematics", "Science", "Physics", "Chemistry", "Biology", "English", "History", "Geography", "Computer Science", "Commerce", "Accountancy", "Business Studies", "Economics", "Social Science", "Languages", "Hindi", "Sanskrit", "Environmental Studies"],
+        },
+      });
+      response.cookies.set(sessionCookie(token));
+      return response;
+    }
+
+    // Regular user login
     const result = await pool.query(
       `
       SELECT
@@ -76,6 +118,15 @@ export async function POST(request: Request) {
         email: user.email,
         instituteCode: user.instituteCode,
         role: user.role,
+        subscriptions:
+          user.subscriptions &&
+          typeof user.subscriptions === "object" && !Array.isArray(user.subscriptions)
+            ? user.subscriptions
+            : {
+                boards: [],
+                classes: [],
+                subjects: [],
+              },
       },
     });
     const token = await createSession({
@@ -84,6 +135,15 @@ export async function POST(request: Request) {
       email: String(user.email || ""),
       instituteCode: String(user.instituteCode),
       role: String(user.role),
+      subscriptions:
+        user.subscriptions &&
+        typeof user.subscriptions === "object" && !Array.isArray(user.subscriptions)
+          ? user.subscriptions
+          : {
+              boards: [],
+              classes: [],
+              subjects: [],
+            },
     });
 
     response.cookies.set(sessionCookie(token));

@@ -3,28 +3,33 @@
 import { ChevronDown, LogOut, KeyRound, Search, UserCircle, Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { currentUser } from "@/lib/auth";
 
 export default function Topbar({ onMenuClick }: { onMenuClick?: () => void }) {
   const [username, setUsername] = useState("User");
-  const [role, setRole] = useState("User");
+  const [role, setRole] = useState("user");
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setUsername(localStorage.getItem("username") || "User");
-    setRole(localStorage.getItem("userRole") || "user");
+    (async () => {
+      const user = await currentUser();
+      if (user) {
+        setUsername(user.name);
+        setRole(user.role);
+      }
+    })();
+  }, []);
 
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target as Node)
-      ) {
-        setOpen(false);
+  useEffect(() => {
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === "username" || event.key === "userRole") {
+        setUsername(localStorage.getItem("username") || "User");
+        setRole(localStorage.getItem("userRole") || "user");
       }
     };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
 
   const logout = () => {

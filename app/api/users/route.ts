@@ -4,6 +4,9 @@ import { ensureCoreSchema } from "@/lib/dbSchema";
 import { requireUser } from "@/lib/auth";
 import { hashPassword } from "@/lib/password";
 
+const BOARD_NAMES = ["CBSE", "ICSE", "Maharashtra Board (MSBSHSE)", "MHTCET"];
+const CLASS_LABELS = ["Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"];
+
 export async function GET() {
   try {
     if (!(await requireUser("admin"))) return NextResponse.json({ success: false, message: "Administrator access required." }, { status: 403 });
@@ -16,7 +19,8 @@ export async function GET() {
         "email",
         "instituteCode",
         "role",
-        "createdAt"
+        "createdAt",
+        "subscriptions"
       FROM "AppUser"
       ORDER BY "createdAt" DESC
     `);
@@ -49,6 +53,10 @@ export async function POST(request: Request) {
     const email = String(body.email || "").trim().toLowerCase();
     const instituteCode = String(body.instituteCode || "").trim();
     const password = String(body.password || "").trim();
+
+    const boards = Array.isArray(body.boards) ? body.boards : [];
+    const classes = Array.isArray(body.classes) ? body.classes : [];
+    const subjects = Array.isArray(body.subjects) ? body.subjects : [];
 
     if (!name || !email || !instituteCode || !password) {
       return NextResponse.json(
@@ -84,21 +92,28 @@ export async function POST(request: Request) {
 
     const id = crypto.randomUUID();
 
+    const subscriptionsJson = JSON.stringify({
+      boards,
+      classes,
+      subjects,
+    });
+
     const result = await pool.query(
       `
       INSERT INTO "AppUser"
-        ("id", "name", "email", "instituteCode", "password", "role")
+        ("id", "name", "email", "instituteCode", "password", "role", "subscriptions")
       VALUES
-        ($1, $2, $3, $4, $5, 'user')
+        ($1, $2, $3, $4, $5, 'user', $6::jsonb)
       RETURNING
         "id",
         "name",
         "email",
         "instituteCode",
         "role",
+        "subscriptions",
         "createdAt"
       `,
-      [id, name, email, instituteCode, await hashPassword(password)]
+      [id, name, email, instituteCode, await hashPassword(password), subscriptionsJson]
     );
 
     return NextResponse.json({
@@ -141,6 +156,9 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const id = String(body.id || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
+    const boards = body.boards;
+    const classes = body.classes;
+    const subjects = body.subjects;
 
     if (!id || !email) {
       return NextResponse.json(
@@ -152,14 +170,38 @@ export async function PATCH(request: Request) {
       );
     }
 
+    const updateFields: string[] = ['"email" = $1'];
+    const params: any[] = [email];
+    let paramCount = 1;
+
+    if (boards && Array.isArray(boards)) {
+      paramCount++;
+      updateFields.push(`"subscriptions"->>'boards' = $${paramCount}`);
+      params.push(JSON.stringify(boards));
+    }
+    if (classes && Array.isArray(classes)) {
+      paramCount++;
+      updateFields.push(`"subscriptions"->>'classes' = $${paramCount}`);
+      params.push(JSON.stringify(classes));
+    }
+    if (subjects && Array.isArray(subjects)) {
+      paramCount++;
+      updateFields.push(`"subscriptions"->>'subjects' = $${paramCount}`);
+      params.push(JSON.stringify(subjects));
+    }
+
+    paramCount++;
+    updateFields.push(`"id" = $${paramCount}`);
+    params.push(id);
+
     const result = await pool.query(
       `
       UPDATE "AppUser"
-      SET "email" = $1
-      WHERE "id" = $2
-      RETURNING "id", "name", "email", "instituteCode", "role", "createdAt"
+      SET ${updateFields.join(", ")}
+      WHERE "id" = $${paramCount + 1}
+      RETURNING "id", "name", "email", "instituteCode", "role", "subscriptions", "createdAt"
       `,
-      [email, id]
+      [...params, id]
     );
 
     if (result.rows.length === 0) {

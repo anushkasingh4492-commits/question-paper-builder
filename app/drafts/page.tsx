@@ -6,6 +6,8 @@ import Link from "next/link";
 import DashboardLayout from "@/components/DashboardLayout";
 import { replacePaperState } from "@/lib/paperState";
 import { FileClock, FileText, Play, Plus, Trash2 } from "lucide-react";
+import { currentUser, requireUser } from "@/lib/auth";
+import type { SessionUser } from "@/lib/auth";
 
 type Draft = {
   id: number | string;
@@ -16,27 +18,51 @@ type Draft = {
   updatedAt?: string;
   createdAt?: string;
   draftData?: Record<string, unknown>;
+  instituteCode?: string;
+  createdBy?: string;
 };
 
 export default function DraftsPage() {
   const router = useRouter();
   const [drafts, setDrafts] = useState<Draft[]>([]);
-
+  const [user, setUser] = useState<SessionUser | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    (async () => {
+      const u = await currentUser();
+      setUser(u);
+    })();
+  }, []);
+
+  useEffect(() => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
     let active = true;
     fetch("/api/drafts", { cache: "no-store" })
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok || !data.success) throw new Error(data.message || "Unable to load drafts.");
-        if (active) setDrafts(Array.isArray(data.drafts) ? data.drafts : []);
+        
+        let filteredDrafts: Draft[] = [];
+        if (user.role === "admin") {
+          filteredDrafts = Array.isArray(data.drafts) ? data.drafts : [];
+        } else {
+          if (user.instituteCode && data.drafts) {
+            filteredDrafts = data.drafts.filter((d: any) => d.instituteCode === user.instituteCode);
+          }
+        }
+        
+        if (active) setDrafts(filteredDrafts as Draft[]);
       })
       .catch((reason) => { if (active) setError(reason.message || "Unable to load drafts."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [user?.instituteCode, user?.role]);
 
   function openDraft(draft: Draft) {
     replacePaperState({
@@ -48,6 +74,12 @@ export default function DraftsPage() {
   }
 
   async function deleteDraft(id: Draft["id"]) {
+    const u = await requireUser();
+    if (!u || u.role !== "admin") {
+      setError("Only admin can permanently delete drafts.");
+      return;
+    }
+    
     const response = await fetch(`/api/drafts?id=${encodeURIComponent(String(id))}`, { method: "DELETE" });
     const data = await response.json();
     if (!response.ok || !data.success) { setError(data.message || "Draft could not be deleted."); return; }
@@ -103,7 +135,11 @@ export default function DraftsPage() {
                 </div>
                 <footer className="flex gap-2 border-t border-[#eee6de] bg-[#fdfbf8] px-5 py-3">
                   <button onClick={() => openDraft(draft)} className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg bg-[#8a1e3b] px-3 text-xs font-semibold text-white hover:bg-[#74172f]"><Play size={14} /> Resume editing</button>
-                  <button onClick={() => deleteDraft(draft.id)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#ead7d5] bg-white px-3 text-xs font-semibold text-[#a33e42] hover:bg-[#fff3f2]"><Trash2 size={14} /> Delete</button>
+                  {user?.role === "admin" ? (
+                    <button onClick={() => deleteDraft(draft.id)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#ead7d5] bg-white px-3 text-xs font-semibold text-[#a33e42] hover:bg-[#fff3f2]"><Trash2 size={14} /> Delete</button>
+                  ) : (
+                    <button onClick={() => setError("Only admin can permanently delete drafts.")} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#ead7d5] bg-white px-3 text-xs font-semibold text-[#a33e42] hover:bg-[#fff3f2]"><Trash2 size={14} /> Archive</button>
+                  )}
                 </footer>
               </article>
             ))}

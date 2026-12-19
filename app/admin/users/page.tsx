@@ -10,6 +10,11 @@ type User = {
   email?: string | null;
   instituteCode: string;
   role: string;
+  subscriptions: {
+    boards: string[];
+    classes: string[];
+    subjects: string[];
+  };
   createdAt: string;
 };
 
@@ -158,36 +163,25 @@ export default function AdminUsersPage() {
     });
   }
 
-  const courses = [
-    "Mathematics",
-    "Science",
-    "Physics",
-    "Chemistry",
-    "Biology",
-    "English",
-    "History",
-    "Geography",
-    "Computer Science",
-    "Commerce",
-    "Accountancy",
-    "Business Studies",
-    "Economics",
-    "Social Science",
-    "Languages",
-    "Hindi",
-    "Sanskrit",
-    "Environmental Studies",
+  const boards = [
+    "CBSE",
+    "ICSE",
+    "Maharashtra Board (MSBSHSE)",
+    "MHTCET",
   ];
 
-  const classes = [
-    "8",
-    "9",
-    "10",
-    "11",
-    "12",
+  const allClasses = [
+    "Class 5",
+    "Class 6",
+    "Class 7",
+    "Class 8",
+    "Class 9",
+    "Class 10",
+    "Class 11",
+    "Class 12",
   ];
 
-  const subjects = [
+  const allSubjects = [
     "Mathematics",
     "Science",
     "Physics",
@@ -292,6 +286,67 @@ export default function AdminUsersPage() {
             </div>
           </div>
 
+          <div className="mt-4 grid md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Boards
+              </label>
+              <div className="space-y-2">
+                {boards.map((board, index) => (
+                  <label key={`${board}-${index}`} className="flex items-center justify-between">
+                    <span className="text-sm text-[var(--color-text)]">{board}</span>
+                    <input
+                      type="checkbox"
+                      checked={selectedCourses.includes(board)}
+                      onChange={() => toggleCourse(board)}
+                      className="w-4 h-4 peer rounded border-gray-300 bg-gray-50 peer-checked:border-brand peer-checked:bg-brand dark:peer-checked:border-dark-700 dark:peer-checked:bg-dark-900"
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Classes
+              </label>
+              <div className="space-y-2">
+                {allClasses.map((cls, index) => (
+                  <label key={`${cls}-${index}`} className="flex items-center justify-between">
+                    <span className="text-sm text-[var(--color-text)]">{cls}</span>
+                    <input
+                      type="checkbox"
+                      checked={selectedCourses.includes(cls)}
+                      onChange={() => toggleCourse(cls)}
+                      className="w-4 h-4 peer rounded border-gray-300 bg-gray-50 peer-checked:border-brand peer-checked:bg-brand dark:peer-checked:border-dark-700 dark:peer-checked:bg-dark-900"
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4 grid md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Subjects (All Subjects granted for selected boards/classes)
+              </label>
+              <div className="space-y-2">
+                {allSubjects.map((subject, index) => (
+                  <label key={`${subject}-${index}`} className="flex items-center justify-between">
+                    <span className="text-sm text-[var(--color-text)]">{subject}</span>
+                    <input
+                      type="checkbox"
+                      checked={selectedCourses.includes(subject)}
+                      onChange={() => toggleCourse(subject)}
+                      className="w-4 h-4 peer rounded border-gray-300 bg-gray-50 peer-checked:border-brand peer-checked:bg-brand dark:peer-checked:border-dark-700 dark:peer-checked:bg-dark-900"
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {error && (
             <div className="border border-red-200 bg-red-50 text-red-700 rounded-lg p-3">
               {error}
@@ -302,7 +357,7 @@ export default function AdminUsersPage() {
             type="button"
             onClick={createUser}
             disabled={saving}
-            className="bg-[#7a233b] text-white px-6 py-3 rounded-lg disabled:opacity-50"
+            className="bg-[#7a233b] text-white px-6 py-3 rounded-lg disabled:opacity-50 w-full"
           >
             {saving ? "Creating..." : "Create User"}
           </button>
@@ -369,6 +424,15 @@ export default function AdminUsersPage() {
                     <p className="text-sm text-gray-500">Role: {user.role}</p>
                     <p className="text-xs text-gray-400 mt-1">
                       Created: {new Date(user.createdAt).toLocaleString()}
+                    </p>
+                    <p className="text-xs text-gray-500 mt-2">
+                      Boards: {user.subscriptions?.boards?.join(", ") || "—"}
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      Classes: {user.subscriptions?.classes?.join(", ") || "—"}
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      Subjects: {user.subscriptions?.subjects?.length > 0 ? user.subscriptions.subjects.join(", ") : "—"}
                     </p>
                   </div>
 

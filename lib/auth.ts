@@ -17,6 +17,11 @@ export type SessionUser = {
   email: string;
   instituteCode: string;
   role: string;
+  subscriptions: {
+    boards: string[];
+    classes: string[];
+    subjects: string[];
+  };
 };
 
 function hashToken(token: string) {
@@ -98,7 +103,8 @@ export async function validateSessionToken(
       u."name",
       u."email",
       u."instituteCode",
-      u."role"
+      u."role",
+      u."subscriptions"
     FROM public."UserSession" s
     INNER JOIN public."AppUser" u
       ON u."id" = s."userId"
@@ -119,6 +125,15 @@ export async function validateSessionToken(
     email: String(user.email || ""),
     instituteCode: String(user.instituteCode),
     role: String(user.role).trim().toLowerCase(),
+    subscriptions:
+      user.subscriptions &&
+      typeof user.subscriptions === "object" && !Array.isArray(user.subscriptions)
+        ? user.subscriptions
+        : {
+            boards: [],
+            classes: [],
+            subjects: [],
+          },
   };
 }
 

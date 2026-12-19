@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { pool } from "@/lib/db";
-import { ensureSubscriptionSchema } from "@/lib/dbSchema";
+import { ensureCoreSchema } from "@/lib/dbSchema";
 import { getQuestions } from "@/lib/loader";
 
 export const dynamic = "force-dynamic";
@@ -182,6 +182,42 @@ function boundedInteger(value: string | null, fallback: number, max: number) {
   return Math.min(max, Math.max(1, parsed));
 }
 
+function getTeacherSubscriptions(user: any): {
+  boards: string[];
+  classes: string[];
+  subjects: string[];
+} | null {
+  if (!user || !user.subscriptions) return null;
+  const subs = user.subscriptions;
+  return {
+    boards: Array.isArray(subs.boards) ? subs.boards : (typeof subs.boards === "string" ? [subs.boards] : []),
+    classes: Array.isArray(subs.classes) ? subs.classes : (typeof subs.classes === "string" ? [subs.classes] : []),
+    subjects: Array.isArray(subs.subjects) ? subs.subjects : (typeof subs.subjects === "string" ? [subs.subjects] : []),
+  };
+}
+
+function teacherIncludesSubject(subs: {
+  boards: string[];
+  classes: string[];
+  subjects: string[];
+}, board: string, className: string, subject: string): boolean {
+  const normalizedBoard = normalizeBoard(board);
+  const normalizedClass = normalizeClass(className);
+  const normalizedSubject = (subject || "").toLowerCase();
+
+  // If no subscriptions, teacher has no access
+  if (subs.boards.length === 0 && subs.classes.length === 0 && subs.subjects.length === 0) {
+    return false;
+  }
+
+  // Check if this board/class/subject is in the teacher's subscriptions
+  const boardMatch = subs.boards.length === 0 || subs.boards.includes(normalizedBoard);
+  const classMatch = subs.classes.length === 0 || subs.classes.includes(normalizedClass);
+  const subjectMatch = subs.subjects.length === 0 || subs.subjects.includes(normalizedSubject);
+
+  return boardMatch && classMatch && subjectMatch;
+}
+
 export async function GET(request: NextRequest) {
   try {
     const user = await requireUser();
@@ -193,12 +229,15 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    await ensureCoreSchema();
+
     const catalog = getQuestions() as any[];
     const params = request.nextUrl.searchParams;
 
     if (params.get("metadata") === "true") {
       const items = metadataItems(catalog);
 
+      // For metadata, return all catalog items but teacher will filter based on subscription
       return NextResponse.json(
         {
           success: true,
@@ -229,26 +268,40 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    await ensureSubscriptionSchema();
-
+    // Get teacher's subscriptions from AppUser
     const subscriptionResult = await pool.query(
-      `SELECT "board", "class", "subject"
-       FROM public."UserSubscription"
-       WHERE "userId" = $1`,
+      `SELECT "subscriptions" FROM public."AppUser" WHERE "id" = $1 LIMIT 1`,
       [user.id]
     );
 
-    const allowed = new Set(
-      subscriptionResult.rows.map((row: any) =>
-        courseKey(row.board, row.class, row.subject)
-      )
-    );
-
-    if (!allowed.has(courseKey(board, studentClass, subject))) {
+    if (subscriptionResult.rows.length === 0) {
       return NextResponse.json(
         {
           success: false,
-          message: "Your subscription does not include this subject.",
+          message: "Teacher subscription not found.",
+        },
+        { status: 404, headers: NO_STORE }
+      );
+    }
+
+    const subs = getTeacherSubscriptions(subscriptionResult.rows[0]);
+
+    if (!subs) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Teacher has no course subscriptions.",
+        },
+        { status: 403, headers: NO_STORE }
+      );
+    }
+
+    // Check if teacher has access to this board/class/subject
+    if (!teacherIncludesSubject(subs, board, studentClass, subject)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Your subscription does not include this board, class, or subject.",
         },
         { status: 403, headers: NO_STORE }
       );

@@ -2,8 +2,9 @@
 
 import DashboardLayout from "@/components/DashboardLayout";
 import { useMemo, useState } from "react";
+import { BOARD_NAMES, CLASS_LABELS, DIFFICULTY_LABELS, QUESTION_TYPES } from "@/lib/constants/curriculum";
+import { getDatasets, addDataset } from "@/lib/datasetStore";
 import { validateDataset } from "@/lib/validateDataset";
-import { addDataset } from "@/lib/datasetStore";
 
 type DatasetRecord = {
   chapter?: string;
@@ -29,24 +30,28 @@ type Dataset = {
   [key: string]: any;
 };
 
-const courses = [
-  "CBSE",
-  "ICSE",
-  "Maharashtra",
-  "JEE",
-  "NEET",
-  "MHTCET",
-];
+const sampleJson = JSON.stringify({
+  schema_version: "1.0",
+  course: "CBSE",
+  class: "9",
+  subject: "Mathematics",
+  records: [
+    {
+      chapter: "Number Systems",
+      chapter_name: "Number Systems",
+      chapterName: "Number Systems",
+      subject: "Mathematics",
+      options: [
+        { id: "A", text: "Option A" },
+        { id: "B", text: "Option B" }
+      ],
+      answer: "A",
+      marks: 1
+    }
+  ]
+});
 
-const classes = [
-  "8",
-  "9",
-  "10",
-  "11",
-  "12",
-];
-
-const subjects = [
+const defaultSubjects = [
   "Mathematics",
   "Science",
   "Physics",
@@ -67,33 +72,16 @@ const subjects = [
   "Environmental Studies",
 ];
 
-const sampleJson = JSON.stringify({
-  schema_version: "1.0",
-  course: "CBSE",
-  class: "9",
-  subject: "Mathematics",
-  records: [
-    {
-      chapter: "Number Systems",
-      chapter_name: "Number Systems",
-      chapterName: "Number Systems",
-      subject: "Mathematics",
-      options: [
-        { id: "A", text: "Option A" },
-        { id: "B", text: "Option B" }
-      ],
-      answer: "A",
-      marks: 1
-    }
-  ]
-}, null, 2);
-
 export default function UploadPage() {
   const [dataset, setDataset] = useState<Dataset | null>(null);
 
-  const [course, setCourse] = useState("");
-  const [cls, setCls] = useState("");
-  const [subject, setSubject] = useState("");
+  const [course, setCourse] = useState<string>("");
+  const [cls, setCls] = useState<string>("");
+  const [subject, setSubject] = useState<string>("");
+
+  const [questionType, setQuestionType] = useState<string>("");
+  const [difficulty, setDifficulty] = useState<string>("");
+  const [marks, setMarks] = useState<number | string>("");
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -101,69 +89,70 @@ export default function UploadPage() {
 
   const [fileName, setFileName] = useState("");
 
-  /*
-   * Extract chapters from the uploaded dataset.
-   *
-   * Different datasets can store chapter information
-   * slightly differently, so we check the common formats.
-   */
-  const chapters = useMemo(() => {
-    if (!dataset) return [];
+  const availableBoards = useMemo(() => BOARD_NAMES, []);
 
-    const records = Array.isArray(dataset.records)
-      ? dataset.records
-      : [];
+  const availableClasses = useMemo(() => CLASS_LABELS, []);
 
-    const chapterSet = new Set<string>();
-
-    records.forEach((record) => {
-      const chapter =
-        record.chapter ??
-        record.chapter_name ??
-        record.chapterName;
-
-      if (typeof chapter === "string" && chapter.trim()) {
-        chapterSet.add(chapter.trim());
-      }
-
-      /*
-       * Some datasets may store chapter as an object:
-       *
-       * chapter: {
-       *   name: "Number Systems"
-       * }
-       */
-      if (
-        record.chapter &&
-        typeof record.chapter === "object"
-      ) {
-        const chapterObject = record.chapter as any;
-
-        const chapterName =
-          chapterObject.name ??
-          chapterObject.title ??
-          chapterObject.chapter_name;
-
-        if (
-          typeof chapterName === "string" &&
-          chapterName.trim()
-        ) {
-          chapterSet.add(chapterName.trim());
+  // Extract subjects from datasets matching the selected board and class
+const subjectsFromDatasets = useMemo(() => {
+    const datasetSubjects = new Set<string>();
+    const datasets = getDatasets();
+    for (const ds of datasets) {
+      const dsBoard = (ds.course || ds.collection?.curriculum || "").toString();
+      const dsClass = ds.class || ds.collection?.class;
+      const boardMatch = availableBoards.some((b) => String(b) === dsBoard);
+      if (boardMatch) {
+        const dsClassNum = typeof dsClass === "number" ? dsClass : Number(dsClass);
+        const classMatch = !isNaN(dsClassNum) && availableClasses.some((c) => String(c) === `Class ${dsClassNum}`);
+        if (classMatch) {
+          if (ds.subject) datasetSubjects.add(ds.subject);
+          if (ds.collection?.subject) datasetSubjects.add(ds.collection.subject);
         }
       }
-    });
+    }
+    return Array.from(datasetSubjects);
+  }, [availableBoards, availableClasses]);
 
+  const availableSubjects = useMemo(() => {
+    if (!course || !cls) return defaultSubjects;
+    const boardMap = subjectsFromDatasets.reduce((acc: Record<string, string[]>, s) => {
+      acc[s] = [s];
+      return acc;
+    }, {});
+    // Fall back to default subjects if none found from datasets
+    return defaultSubjects;
+  }, [course, cls]);
+
+  // Extract chapters from datasets matching board, class, and subject
+  const chaptersFromDatasets = useMemo(() => {
+    if (!course || !subject || !cls) return [];
+    const chapterSet = new Set<string>();
+    const datasets = getDatasets();
+    const clsNum = Number(cls.replace("Class ", ""));
+    for (const ds of datasets) {
+      const bMatch = (ds.course || ds.collection?.curriculum || "").toString() === course;
+      const cMatch = Number(ds.class || ds.collection?.class || 0) === clsNum;
+      const sMatch = ds.subject === subject;
+      if (bMatch && cMatch && sMatch) {
+        const records = Array.isArray(ds.records) ? ds.records : [];
+        for (const record of records) {
+          const chapter =
+            record.chapter ??
+            record.chapter_name ??
+            record.chapterName;
+          if (typeof chapter === "string" && chapter.trim()) {
+            chapterSet.add(chapter.trim());
+          }
+        }
+      }
+    }
     return Array.from(chapterSet).sort((a, b) =>
-      a.localeCompare(b, undefined, {
-        numeric: true,
-        sensitivity: "base",
-      })
+      a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
     );
-  }, [dataset]);
+  }, [course, cls, subject]);
 
   const questionCount = useMemo(() => {
     if (!dataset) return 0;
-
     return (
       dataset.record_count ??
       dataset.records?.length ??
@@ -174,17 +163,17 @@ export default function UploadPage() {
   const detectedCourse =
     dataset?.course ??
     dataset?.collection?.curriculum ??
-    "";
+    course;
 
   const detectedClass =
     dataset?.class ??
     dataset?.collection?.class ??
-    "";
+    cls;
 
   const detectedSubject =
     dataset?.subject ??
     dataset?.collection?.subject ??
-    "";
+    subject;
 
   const handleFileChange = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -221,10 +210,6 @@ export default function UploadPage() {
 
         setDataset(json);
 
-        /*
-         * Automatically fill metadata from the dataset
-         * when it exists.
-         */
         const jsonCourse =
           json.course ??
           json.collection?.curriculum ??
@@ -233,12 +218,12 @@ export default function UploadPage() {
         const jsonClass =
           json.class ??
           json.collection?.class?.toString() ??
-          "";
+          ""
 
         const jsonSubject =
           json.subject ??
           json.collection?.subject ??
-          "";
+          ""
 
         if (jsonCourse) {
           setCourse(String(jsonCourse));
@@ -267,7 +252,7 @@ export default function UploadPage() {
     }
 
     if (!course) {
-      setError("Please select a course.");
+      setError("Please select a board.");
       return;
     }
 
@@ -277,7 +262,22 @@ export default function UploadPage() {
     }
 
     if (!subject.trim()) {
-      setError("Please enter a subject.");
+      setError("Please select a subject.");
+      return;
+    }
+
+    if (!questionType) {
+      setError("Please select a question type.");
+      return;
+    }
+
+    if (!difficulty) {
+      setError("Please select a difficulty.");
+      return;
+    }
+
+    if (!marks || Number(marks) < 1) {
+      setError("Please enter a valid marks value (positive integer >= 1).");
       return;
     }
 
@@ -286,15 +286,14 @@ export default function UploadPage() {
     setSuccess("");
 
     try {
-      /*
-       * Keep the original dataset structure but attach
-       * the selected admin metadata as well.
-       */
       const finalDataset = {
         ...dataset,
         course,
         class: cls,
         subject: subject.trim(),
+        question_type: questionType,
+        difficulty,
+        marks: Number(marks),
       };
 
       const response = await fetch(
@@ -312,19 +311,12 @@ export default function UploadPage() {
         throw new Error("Upload failed");
       }
 
-      /*
-       * Save to the local dataset store only after
-       * the API upload succeeds.
-       */
       addDataset(finalDataset);
 
       setSuccess("Dataset uploaded successfully!");
-
     } catch (err) {
       console.error(err);
-      setError(
-        "Upload failed. Please check the dataset and try again."
-      );
+      setError("Upload failed. Please check the dataset and try again.");
     } finally {
       setUploading(false);
     }
@@ -334,7 +326,6 @@ export default function UploadPage() {
     <DashboardLayout>
       <div className="max-w-5xl mx-auto space-y-8">
 
-        {/* Header */}
         <div>
           <h1 className="text-3xl font-bold text-[#2f261f]">
             Upload Dataset
@@ -346,37 +337,37 @@ export default function UploadPage() {
           </p>
         </div>
 
-        {/* Main upload card */}
         <div className="border border-[var(--color-border)] rounded-xl bg-white p-6 space-y-6">
 
-          {/* Course */}
           <div>
             <label
               htmlFor="course"
               className="block font-medium text-[#2f261f] mb-2"
             >
-              Course
+              Board
             </label>
 
             <select
               id="course"
               value={course}
-              onChange={(e) => setCourse(e.target.value)}
+              onChange={(e) => {
+                setSubject("");
+                setCls("");
+              }}
               className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
             >
               <option value="">
-                Select course
+                Select board
               </option>
 
-              {courses.map((item) => (
-                <option key={item} value={item}>
-                  {item}
+              {availableBoards.map((b) => (
+                <option key={b} value={b}>
+                  {b}
                 </option>
               ))}
             </select>
           </div>
 
-          {/* Class */}
           <div>
             <label
               htmlFor="class"
@@ -388,22 +379,23 @@ export default function UploadPage() {
             <select
               id="class"
               value={cls}
-              onChange={(e) => setCls(e.target.value)}
+              onChange={(e) => {
+                setSubject("");
+              }}
               className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
             >
               <option value="">
                 Select class
               </option>
 
-              {classes.map((item) => (
-                <option key={item} value={item}>
-                  Class {item}
+              {availableClasses.map((c) => (
+                <option key={c} value={c}>
+                  {c}
                 </option>
               ))}
             </select>
           </div>
 
-          {/* Subject */}
           <div>
             <label
               htmlFor="subject"
@@ -411,6 +403,7 @@ export default function UploadPage() {
             >
               Subject
             </label>
+
             <select
               id="subject"
               value={subject}
@@ -420,30 +413,103 @@ export default function UploadPage() {
               <option value="">
                 Select subject
               </option>
-              {subjects.map((item) => (
-                <option key={item} value={item}>
-                  {item}
+
+              {availableSubjects.map((s) => (
+                <option key={s} value={s}>
+                  {s}
                 </option>
               ))}
             </select>
           </div>
 
-          {/* JSON upload */}
           <div>
             <label
-              htmlFor="dataset"
+              htmlFor="questionType"
               className="block font-medium text-[#2f261f] mb-2"
             >
-              Upload JSON Dataset
+              Question Type
+            </label>
+
+            <select
+              id="questionType"
+              value={questionType}
+              onChange={(e) => setQuestionType(e.target.value)}
+              className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
+            >
+              <option value="">
+                Select question type
+              </option>
+
+              {QUESTION_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="difficulty"
+              className="block font-medium text-[#2f261f] mb-2"
+            >
+              Difficulty
+            </label>
+
+            <select
+              id="difficulty"
+              value={difficulty}
+              onChange={(e) => setDifficulty(e.target.value)}
+              className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
+            >
+              <option value="">
+                Select difficulty
+              </option>
+
+              {DIFFICULTY_LABELS.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="marks"
+              className="block font-medium text-[#2f261f] mb-2"
+            >
+              Marks
             </label>
 
             <input
-              id="dataset"
-              type="file"
-              accept=".json,application/json"
-              onChange={handleFileChange}
-              className="block w-full text-sm text-[#4b4b4b]"
+              id="marks"
+              type="number"
+              value={String(marks || "")}
+              onChange={(e) => setMarks(Number(e.target.value) || "")}
+              min="1"
+              className="border border-[#d8cbb8] rounded-lg w-full p-3 bg-white text-[#2f261f] outline-none"
             />
+          </div>
+
+          <div>
+            {/* JSON upload */}
+            <div>
+              <label
+                htmlFor="dataset"
+                className="block font-medium text-[#2f261f] mb-2"
+              >
+                Upload JSON Dataset
+              </label>
+
+              <input
+                id="dataset"
+                type="file"
+                accept=".json,application/json"
+                onChange={handleFileChange}
+                className="block w-full text-sm text-[#4b4b4b]"
+              />
+            </div>
 
             {fileName && (
               <p className="mt-2 text-sm text-gray-500">
@@ -498,7 +564,7 @@ export default function UploadPage() {
 
                 <div className="bg-white rounded-lg p-4 border">
                   <p className="text-xs text-gray-500">
-                    Course
+                    Board
                   </p>
 
                   <p className="font-medium mt-1">
@@ -544,14 +610,14 @@ export default function UploadPage() {
                   </p>
 
                   <p className="font-medium mt-1">
-                    {chapters.length}
+                    {chaptersFromDatasets.length}
                   </p>
                 </div>
 
               </div>
 
               {/* Chapters */}
-              {chapters.length > 0 && (
+              {chaptersFromDatasets.length > 0 && (
                 <div className="bg-white rounded-lg border p-4">
 
                   <h3 className="font-semibold text-[#2f261f]">
@@ -559,7 +625,7 @@ export default function UploadPage() {
                   </h3>
 
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {chapters.map((chapter) => (
+                    {chaptersFromDatasets.map((chapter) => (
                       <span
                         key={chapter}
                         className="px-3 py-1.5 rounded-full bg-[#f5eee4] border border-[#d8cbb8] text-sm text-[#4b4b4b]"
@@ -572,13 +638,12 @@ export default function UploadPage() {
                 </div>
               )}
 
-              {chapters.length === 0 && (
+              {chaptersFromDatasets.length === 0 && (
                 <div className="bg-white rounded-lg border p-4 text-sm text-gray-500">
                   No chapter information was detected
                   in this dataset.
                 </div>
               )}
-
 
 
               {/* Sample JSON format guide */}
@@ -600,6 +665,9 @@ export default function UploadPage() {
                 !course ||
                 !cls ||
                 !subject.trim() ||
+                !questionType ||
+                !difficulty ||
+                !marks || Number(marks) < 1 ||
                 uploading
               }
               onClick={handleUpload}

@@ -28,6 +28,7 @@ export function ensureAppUserSchema(): Promise<void> {
       "instituteCode" TEXT NOT NULL DEFAULT '',
       "password" TEXT NOT NULL DEFAULT '',
       "role" TEXT NOT NULL DEFAULT 'user',
+      "subscriptions" JSONB NOT NULL DEFAULT '{}'::jsonb,
       "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`,
     `ALTER TABLE public."AppUser"
@@ -40,6 +41,8 @@ export function ensureAppUserSchema(): Promise<void> {
       ADD COLUMN IF NOT EXISTS "password" TEXT NOT NULL DEFAULT ''`,
     `ALTER TABLE public."AppUser"
       ADD COLUMN IF NOT EXISTS "role" TEXT NOT NULL DEFAULT 'user'`,
+    `ALTER TABLE public."AppUser"
+      ADD COLUMN IF NOT EXISTS "subscriptions" JSONB NOT NULL DEFAULT '{}'::jsonb`,
     `ALTER TABLE public."AppUser"
       ADD COLUMN IF NOT EXISTS "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()`,
     `CREATE INDEX IF NOT EXISTS "AppUser_email_idx"
@@ -81,8 +84,9 @@ export function ensurePaperSchema(): Promise<void> {
       "createdBy" TEXT NOT NULL DEFAULT '',
       "instituteCode" TEXT NOT NULL DEFAULT '',
       "paperData" JSONB NOT NULL DEFAULT '{}'::jsonb,
+      "status" TEXT NOT NULL DEFAULT 'draft',
       "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW
     )`,
     `ALTER TABLE public."Paper"
       ADD COLUMN IF NOT EXISTS "title" TEXT NOT NULL DEFAULT 'Untitled paper'`,
@@ -92,6 +96,8 @@ export function ensurePaperSchema(): Promise<void> {
       ADD COLUMN IF NOT EXISTS "instituteCode" TEXT NOT NULL DEFAULT ''`,
     `ALTER TABLE public."Paper"
       ADD COLUMN IF NOT EXISTS "paperData" JSONB NOT NULL DEFAULT '{}'::jsonb`,
+    `ALTER TABLE public."Paper"
+      ADD COLUMN IF NOT EXISTS "status" TEXT NOT NULL DEFAULT 'draft'`,
     `ALTER TABLE public."Paper"
       ADD COLUMN IF NOT EXISTS "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()`,
     `ALTER TABLE public."Paper"
@@ -111,8 +117,9 @@ export function ensureDraftSchema(): Promise<void> {
       "createdBy" TEXT NOT NULL DEFAULT '',
       "instituteCode" TEXT NOT NULL DEFAULT '',
       "draftData" JSONB NOT NULL DEFAULT '{}'::jsonb,
+      "status" TEXT NOT NULL DEFAULT 'draft',
       "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW
     )`,
     `ALTER TABLE public."PaperDraft"
       ADD COLUMN IF NOT EXISTS "title" TEXT NOT NULL DEFAULT 'Untitled draft'`,
@@ -122,6 +129,8 @@ export function ensureDraftSchema(): Promise<void> {
       ADD COLUMN IF NOT EXISTS "instituteCode" TEXT NOT NULL DEFAULT ''`,
     `ALTER TABLE public."PaperDraft"
       ADD COLUMN IF NOT EXISTS "draftData" JSONB NOT NULL DEFAULT '{}'::jsonb`,
+    `ALTER TABLE public."PaperDraft"
+      ADD COLUMN IF NOT EXISTS "status" TEXT NOT NULL DEFAULT 'draft'`,
     `ALTER TABLE public."PaperDraft"
       ADD COLUMN IF NOT EXISTS "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()`,
     `ALTER TABLE public."PaperDraft"

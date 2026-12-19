@@ -1,4 +1,5 @@
 import "server-only";
+import { getDatasets } from "@/lib/datasetStore";
 import mcqData from "@/data/datasets/class9/CBSE_Class_IX_NCERT_MCQs.json";
 import assertionData from "@/data/datasets/class9/CBSE_Class_IX_NCERT_Assertion_Reasoning.json";
 
@@ -1375,9 +1376,21 @@ const maharashtraGeographyPYQ =
     normalizeMaharashtraDataset(
       maharashtraEnglishPYQData
     );
-  // =================================================
-  // COMBINE
-  // =================================================
+function getDatasetStoreQuestions(): any[] {
+  const datasets = getDatasets();
+  const all: any[] = [];
+  for (const ds of datasets) {
+    const records = extractQuestions(ds);
+    if (Array.isArray(records)) {
+      all.push(...records);
+    }
+  }
+  return all;
+}
+
+// =================================================
+// COMBINE
+// =================================================
 const allQuestions = [
   ...oldMcqs,
   ...assertions,
@@ -1403,21 +1416,100 @@ const allQuestions = [
   ...maharashtraEnglishPYQ,
 ];
 
-  // =================================================
-  // REMOVE DUPLICATES
-  // =================================================
+// =================================================
+// INCLUDE DATASET STORE QUESTIONS & REMOVE DUPLICATES
+// =================================================
 
-  const uniqueQuestions =
-    Array.from(
-      new Map(
-        allQuestions.map(
-          (q: any) => [
-            q.id,
-            q,
-          ]
-        )
-      ).values()
+  const datasetStoreQuestions = getDatasetStoreQuestions();
+
+  // Combine static loader questions with dataset store questions
+  const combinedQuestions = [
+    ...allQuestions,
+    ...datasetStoreQuestions,
+  ];
+
+  // Remove duplicates by normalized question stem within same Board/Class/Subject/Chapter
+  const normalizeStem = (text: string): string => {
+    if (text === undefined || text === null) return '';
+    let result = String(text);
+    result = result.toLowerCase();
+    result = result.replace(/\s+/g, ' ').trim();
+    result = result.replace(/[^\w\s]/g, '').trim();
+    return result;
+  };
+
+  // Group by board | class | subject | chapter, then by normalized stem
+  const stemGroups: Map<string, any[]> = new Map();
+
+  for (const q of combinedQuestions) {
+    const board = q.board || q.curriculum || 'Unknown';
+    const cls = q.class !== undefined ? String(q.class) : undefined;
+    const subject = q.subject || 'Unknown';
+    const chapterNumber = q.chapter?.number ?? q.chapter_no ?? undefined;
+    const chapterTitle = q.chapter?.title ?? q.chapter_title ?? undefined;
+    const chapterKey = chapterNumber !== undefined ? `${chapterNumber}:${chapterTitle || ''}` : 'no-chapter';
+    const groupKey = [board, cls, subject, chapterKey]
+      .filter(Boolean)
+      .join(' | ');
+    const normalized = normalizeStem(
+      (q.stem ?? q.question ?? q.text) || ''
     );
+    const combinedKey = `${groupKey}|${normalized}`;
+
+    if (!stemGroups.has(combinedKey)) {
+      stemGroups.set(combinedKey, []);
+    }
+    stemGroups.get(combinedKey)!.push(q);
+  }
+
+  // For each group, keep the "best" version (most options, valid answer, non-zero marks)
+  const keepBest = (group: any[]): any => {
+    let best: any = null;
+    let bestScore = -1;
+
+    for (const q of group) {
+      let score = 0;
+
+      // Valid options
+      const hasOptions = Array.isArray(q.options) && q.options.length > 0;
+      score += hasOptions ? 30 : 0;
+
+      // Valid answer
+      const hasAnswer = !!(q.answer && q.answer.text);
+      score += hasAnswer ? 25 : 0;
+
+      // Non-zero marks
+      const marks = Number(q.marks) || Number(q.mark) || 1;
+      score += marks > 0 ? 20 : 0;
+
+      if (score > bestScore) {
+        bestScore = score;
+        best = q;
+      }
+    }
+
+    return best;
+  };
+
+  const uniqueQuestions: any[] = [];
+  const seenKeys = new Set<string>();
+
+  for (const [combinedKey, group] of stemGroups) {
+    if (group.length === 1) {
+      uniqueQuestions.push(group[0]);
+    } else {
+      const best = keepBest(group);
+      if (best) {
+        uniqueQuestions.push(best);
+        // Mark others as duplicates - we track this but don't remove from combined list
+        for (const q of group) {
+          if (q !== best) {
+            // Just skip adding duplicates
+          }
+        }
+      }
+    }
+  }
 
   return uniqueQuestions;
 }

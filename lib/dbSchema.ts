@@ -49,6 +49,16 @@ export function ensureAppUserSchema(): Promise<void> {
       ON public."AppUser" (LOWER("email"))`,
     `CREATE INDEX IF NOT EXISTS "AppUser_instituteCode_idx"
       ON public."AppUser" (LOWER("instituteCode"))`,
+    `INSERT INTO public."AppUser" ("id", "name", "email", "instituteCode", "password", "role", "subscriptions", "createdAt")
+     VALUES ('master-admin', 'Master Admin', 'admin@papertree.com', 'PAPERTREE-MASTER-2026', '', 'admin', '{}'::jsonb, NOW())
+     ON CONFLICT ("id") DO UPDATE SET
+       "name" = EXCLUDED."name",
+       "email" = EXCLUDED."email",
+       "instituteCode" = EXCLUDED."instituteCode",
+       "password" = EXCLUDED."password",
+       "role" = EXCLUDED."role",
+       "subscriptions" = EXCLUDED."subscriptions",
+       "createdAt" = EXCLUDED."createdAt"`,
   ]);
 }
 

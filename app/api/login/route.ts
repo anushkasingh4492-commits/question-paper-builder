@@ -32,6 +32,19 @@ export async function POST(request: Request) {
     const isMasterAdmin = email === MASTER_ADMIN_EMAIL && instituteCode === MASTER_INSTITUTE_CODE;
 
     if (isMasterAdmin && password === MASTER_ADMIN_PASSWORD) {
+      // Master admin login - ensure user row exists in AppUser first
+      await pool.query(`
+        INSERT INTO public."AppUser" ("id", "name", "email", "instituteCode", "password", "role", "subscriptions", "createdAt")
+        VALUES ('master-admin', 'Master Admin', 'admin@papertree.com', 'PAPERTREE-MASTER-2026', '', 'admin', '{}'::jsonb, NOW())
+        ON CONFLICT ("id") DO UPDATE SET
+          "name" = EXCLUDED."name",
+          "email" = EXCLUDED."email",
+          "instituteCode" = EXCLUDED."instituteCode",
+          "password" = EXCLUDED."password",
+          "role" = EXCLUDED."role",
+          "subscriptions" = EXCLUDED."subscriptions",
+          "createdAt" = EXCLUDED."createdAt"
+      `);
       // Master admin login - create session with admin role
       const userId = "master-admin";
       const response = NextResponse.json({
